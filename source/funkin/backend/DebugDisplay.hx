@@ -7,8 +7,12 @@ import openfl.text.TextFormat;
 import openfl.Assets;
 import openfl.display.Sprite;
 
+import funkin.input.Controls;
+
 import flixel.util.FlxStringUtil;
 import flixel.FlxG;
+
+import external.memory.Memory.MemoryT;
 
 /**
  * enum that handles the display type of the FPS counter.
@@ -85,7 +89,7 @@ class DebugDisplay extends Sprite
 	/**
 	 * The bg for the text
 	 */
-	final textUnderlay:Bitmap;
+	public final textUnderlay:Bitmap;
 	
 	/**
 	 * If disabled, the fps counter will no longer update visually
@@ -103,11 +107,9 @@ class DebugDisplay extends Sprite
 	public var gcMemory(get, never):Float;
 	
 	/**
-	 * The current memory usage of the entire program.
-	 * 
-	 * Only supported on `Windows` currently
-	 */
-	public var taskMemory(get, never):Float;
+		The current memory usage of the entire program.
+	**/
+	public var taskMemory(get, never):MemoryT;
 	
 	public var displayType:Int = FpsDisplayMode.SIMPLE;
 	
@@ -161,6 +163,12 @@ class DebugDisplay extends Sprite
 		while (times[0] < now - 1000)
 			times.shift();
 			
+		if (Controls.instance.SWITCH_DEBUG_DISPLAY)
+		{
+			final fpsTypeArray:Array<String> = ['Simple', 'Advanced', 'Disabled'];
+			ClientPrefs.fpsDisplayType = fpsTypeArray[FlxMath.wrap(fpsTypeArray.indexOf(ClientPrefs.fpsDisplayType) + 1, 0, fpsTypeArray.length - 1)];
+		}
+		
 		// prevents the overlay from updating every frame, why would you need to anyways @crowplexus
 		if (deltaTimeout < 100)
 		{
@@ -185,14 +193,15 @@ class DebugDisplay extends Sprite
 	function __updateText()
 	{
 		displayType = FpsDisplayMode.fromString(ClientPrefs.fpsDisplayType);
+		
+		if (!canUpdate || !visible) return;
+		
 		visible = displayType != FpsDisplayMode.DISABLED;
 		
-		if (!canUpdate || (displayType == FpsDisplayMode.DISABLED)) return;
-		
 		#if cpp
-		var str = 'FPS: $currentFPS • [GC: ${FlxStringUtil.formatBytes(gcMemory)} | Task: ${FlxStringUtil.formatBytes(taskMemory)}]';
+		var str = 'FPS: $currentFPS • [GC: ${CoolUtil.formatBytes(cast gcMemory)} | Task: ${CoolUtil.formatBytes(taskMemory)}]';
 		#else
-		var str = 'FPS: $currentFPS • GC: ${FlxStringUtil.formatBytes(gcMemory)}';
+		var str = 'FPS: $currentFPS • GC: ${CoolUtil.formatBytes(cast gcMemory)}';
 		#end
 		
 		if (displayType == FpsDisplayMode.ADVANCED)
@@ -238,7 +247,7 @@ class DebugDisplay extends Sprite
 		#end
 	}
 	
-	inline function get_taskMemory():Float
+	inline function get_taskMemory():MemoryT
 	{
 		return external.Native.getTaskMemory();
 	}

@@ -25,8 +25,8 @@ class OptionsState extends MusicBeatState
 	
 	private static var curSelected:Int = 0;
 	public static var menuBG:FlxSprite;
-
-    var justLeftSubState = false;
+	
+	var justLeftSubState = false;
 	
 	public function openSelectedSubstate(label:String)
 	{
@@ -35,8 +35,7 @@ class OptionsState extends MusicBeatState
 			case 'Notes':
 				openSubState(new funkin.states.options.NoteSettingsSubState());
 			case 'Controls':
-                final gamepad = FlxG.gamepads.getFirstActiveGamepad();
-				openSubState(new funkin.states.options.ControlsSubState(gamepad != null ? Gamepad(gamepad.id) : Keys));
+				openSubState(new funkin.states.options.ControlsSubState());
 			case 'Graphics':
 				openSubState(new funkin.states.options.GraphicsSettingsSubState());
 			case 'Visuals and UI':
@@ -45,6 +44,8 @@ class OptionsState extends MusicBeatState
 				openSubState(new funkin.states.options.GameplaySettingsSubState());
 			case 'Misc':
 				openSubState(new funkin.states.options.MiscSubState());
+			case 'Mods':
+				openSubState(new funkin.states.options.ModOptionsSubState());
 			case 'Adjust Delay and Combo':
 				FlxG.switchState(funkin.states.options.NoteOffsetState.new);
 		}
@@ -57,29 +58,34 @@ class OptionsState extends MusicBeatState
 	{
 		DiscordClient.changePresence("Options Menu");
 		
+		// if(funkin.data.ModOptions.options.)
+		
 		initStateScript();
 		
 		var bg:FlxSprite = new FlxSprite().loadGraphic(Paths.image('menus/menuDesat'));
 		bg.color = 0xFFea71fd;
 		bg.updateHitbox();
-		
 		bg.screenCenter();
 		add(bg);
+		
+		scriptGroup.set('bg', bg);
 		
 		grpOptions = new FlxTypedGroup<Alphabet>();
 		add(grpOptions);
 		
+		if (funkin.data.ModOptions.list.length > 0) options.insert(options.indexOf('Misc'), 'Mods');
+		
 		for (i in 0...options.length)
 		{
-			var optionText:Alphabet = new Alphabet(0, 0, options[i], true, false);
+			var optionText:Alphabet = new Alphabet(0, 0, options[i], true);
 			optionText.screenCenter();
 			optionText.y += (100 * (i - (options.length / 2))) + 50;
 			grpOptions.add(optionText);
 		}
 		
-		selectorLeft = new Alphabet(0, 0, '>', true, false);
+		selectorLeft = new Alphabet(0, 0, '>', true);
 		add(selectorLeft);
-		selectorRight = new Alphabet(0, 0, '<', true, false);
+		selectorRight = new Alphabet(0, 0, '<', true);
 		add(selectorRight);
 		
 		changeSelection();
@@ -94,7 +100,7 @@ class OptionsState extends MusicBeatState
 		ClientPrefs.flush();
 		
 		super.closeSubState();
-        justLeftSubState = true;
+		justLeftSubState = true;
 	}
 	
 	override function update(elapsed:Float)
@@ -127,7 +133,7 @@ class OptionsState extends MusicBeatState
 		}
 		
 		scriptGroup.call('onUpdatePost', [elapsed]);
-        justLeftSubState = false;
+		justLeftSubState = false;
 	}
 	
 	function changeSelection(diff:Int = 0)

@@ -1,9 +1,18 @@
 package funkin.utils;
 
+import funkin.data.FunkinTransitionState;
+
+import flixel.util.typeLimit.NextState;
+
 import openfl.display.BlendMode;
 
 import flixel.addons.transition.FlxTransitionableState;
 import flixel.FlxG;
+import flixel.math.FlxMath;
+
+import haxe.Int64;
+
+private typedef BytesType = #if (cpp && !mac) cpp.SizeT #elseif hl UInt #else Int64; #end
 
 /**
 	General Utility class
@@ -17,6 +26,22 @@ class CoolUtil
 		capitalizes the first letter of a given `String`
 	**/
 	public static inline function capitalize(text:String):String return text.charAt(0).toUpperCase() + text.substr(1).toLowerCase();
+	
+	public static function formatBytes(Bytes:BytesType, Precision:Int = 2)
+	{
+		final mult:Int = cast Math.pow(10, Precision);
+		Bytes *= mult;
+		
+		var units:Array<String> = ["Bytes", "kB", "MB", "GB", "TB", "PB"];
+		var curUnit = 0;
+		while (Bytes >= (1024 * mult) && curUnit < units.length - 1)
+		{
+			Bytes = cast(Bytes / 1024);
+			curUnit++;
+		}
+		
+		return FlxMath.roundDecimal(cast(Bytes : Float) / mult, Precision) + units[curUnit];
+	}
 	
 	/**
 		Helper Function to Fix Save Files for Flixel 5
@@ -256,5 +281,35 @@ class CoolUtil
 			@:nullSafety(Off)
 			FlxG.sound.music.fadeTween = null;
 		}
+	}
+	
+	/**
+	 * Attempts to switch from the current game state to `nextState`.
+	 * The state switch is successful if `switchTo()` of the current `state` returns `true`.
+	 * @param   nextState  A constructor for the initial state, ex: `PlayState.new` or `()->new PlayState()`.
+	 *                     Note: Before Flixel 5.6.0, this took a `FlxState` instance,
+	 *                     this is still available, for backwards compatibility.
+	 * @param transition Custom transition to use for this state switch.
+	 */
+	public static function switchState(next:NextState, transition:FunkinTransitionState = ENGINE_DEFAULT)
+	{
+		if (transition == ENGINE_DEFAULT)
+		{
+			FlxG.switchState(next);
+			return;
+		}
+		
+		var _lastIn = MusicBeatState.transitionInState;
+		var _lastOut = MusicBeatState.transitionOutState;
+		
+		MusicBeatState.transitionInState = transition;
+		MusicBeatState.transitionOutState = transition;
+		
+		FlxG.switchState(next);
+		
+		FlxG.signals.postStateSwitch.addOnce(() -> {
+			MusicBeatState.transitionInState = _lastIn;
+			MusicBeatState.transitionOutState = _lastOut;
+		});
 	}
 }

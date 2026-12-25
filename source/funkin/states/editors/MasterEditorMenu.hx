@@ -29,8 +29,24 @@ typedef EditorEntry =
 
 class MasterEditorMenu extends MusicBeatState
 {
+<<<<<<< HEAD
 	static inline var BOTTOM_BAR_H:Int = 48;
 	static inline var MOD_ARROW_W:Int = 72;
+=======
+	var options:Array<String> = [
+		'Chart Editor',
+		'Character Editor',
+		'Note Skin Editor',
+		'Chart Converter',
+		"Metadata Editor",
+		'Mods Manager',
+		'Week Editor',
+		'Menu Character Editor',
+		'New Chart Editor (Unfinished)',
+	];
+	private var grpTexts:FlxTypedGroup<Alphabet>;
+	private var directories:Array<String> = [null];
+>>>>>>> upstream/dev
 	
 	static var curSelected:Int = 0;
 	
@@ -155,12 +171,29 @@ class MasterEditorMenu extends MusicBeatState
 		
 		for (i => entry in options)
 		{
+<<<<<<< HEAD
 			var row = new MasterEditorOption(entry, optionHeight);
 			row.y = i * optionHeight;
 			row.selected = (i == curSelected);
 			row.selectionLerp = row.selected ? 1 : 0;
 			add(row);
 			rows.push(row);
+=======
+			var leText:Alphabet = new Alphabet(0, (70 * i) + 30, options[i], true);
+			leText.isMenuItem = true;
+			leText.targetY = i;
+			grpTexts.add(leText);
+			if (leText.width > 980) // we need to rewrite alphabet bad
+			{
+				var textScale:Float = 980 / leText.width;
+				leText.scale.x = textScale;
+				for (letter in leText.lettersArray)
+				{
+					letter.x *= textScale;
+					letter.offset.x *= textScale;
+				}
+			}
+>>>>>>> upstream/dev
 		}
 		
 		var initCol = options[curSelected].accent;
@@ -303,7 +336,38 @@ class MasterEditorMenu extends MusicBeatState
 		
 		if (controls.ACCEPT)
 		{
+<<<<<<< HEAD
 			openSelected();
+=======
+			var muteMusic:Bool = true;
+			switch (options[curSelected])
+			{
+				case 'Mods Manager':
+					FlxG.switchState(() -> new ModsState());
+				case 'Character Editor':
+					FlxG.switchState(() -> new CharacterEditorState(Character.DEFAULT_CHARACTER, false));
+				case 'Week Editor':
+					FlxG.switchState(() -> new WeekEditorState());
+				case 'Metadata Editor':
+					openSubState(new SongMetaEditor());
+					muteMusic = false;
+				case 'Menu Character Editor':
+					FlxG.switchState(() -> new MenuCharacterEditorState());
+				case 'Chart Editor': // felt it would be cool maybe
+					FlxG.switchState(OLDChartEditorState.new);
+				// case 'Note Skin Editor':
+				// 	FlxG.switchState(() -> new NoteSkinEditor('default'));
+				case 'Chart Converter':
+					FlxG.switchState(() -> new ChartConverterState());
+				case "New Chart Editor (Unfinished)":
+					FlxG.switchState(ChartEditorState.new);
+			}
+			if (muteMusic)
+			{
+				if (FlxG.sound.music != null) FlxG.sound.music.volume = 0;
+				FreeplayState.destroyFreeplayVocals();
+			}
+>>>>>>> upstream/dev
 		}
 	}
 	

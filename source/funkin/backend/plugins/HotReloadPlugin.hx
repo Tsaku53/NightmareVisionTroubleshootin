@@ -2,6 +2,8 @@ package funkin.backend.plugins;
 
 import flixel.addons.transition.FlxTransitionableState;
 
+import funkin.input.Controls;
+
 /**
  * Plugin that allows easy state reloading
  * 
@@ -13,11 +15,18 @@ import flixel.addons.transition.FlxTransitionableState;
 @:nullSafety
 class HotReloadPlugin extends FlxBasic
 {
-	static var instance:Null<HotReloadPlugin> = null;
+	@:nullSafety(Off)
+	static var instance:HotReloadPlugin;
 	
 	public static function init()
 	{
-		if (instance == null) FlxG.plugins.addPlugin(instance = new HotReloadPlugin());
+		if (instance == null)
+		{
+			FlxG.plugins.addPlugin(instance = new HotReloadPlugin());
+			#if debug
+			FlxG.console.registerClass(HotReloadPlugin);
+			#end
+		}
 	}
 	
 	public function new()
@@ -34,7 +43,7 @@ class HotReloadPlugin extends FlxBasic
 		if (!ClientPrefs.inDevMode) return;
 		#end
 		
-		if (FlxG.keys.justPressed.F5)
+		if (Controls.instance.SOFT_RELOAD)
 		{
 			FlxTransitionableState.skipNextTransIn = FlxTransitionableState.skipNextTransOut = true;
 			FlxG.resetState();
@@ -42,13 +51,15 @@ class HotReloadPlugin extends FlxBasic
 			Mods.applyModConfig();
 		}
 		
-		if (FlxG.keys.justPressed.F6)
+		if (Controls.instance.HARD_RELOAD)
 		{
+			// crowplexus.iris.Iris.destroyAll();
+			
 			FlxG.signals.preStateCreate.addOnce((state) -> {
 				FunkinAssets.cache.clearStoredMemory();
 				FunkinAssets.cache.clearUnusedMemory();
 			});
-			funkin.scripting.PluginsManager.populate();
+			ModPlugin.instance.populate();
 			
 			FlxTransitionableState.skipNextTransIn = FlxTransitionableState.skipNextTransOut = true;
 			FlxG.resetState();

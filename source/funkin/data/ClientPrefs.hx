@@ -36,6 +36,8 @@ class ClientPrefs
 	// debug ------------------------------------------------------------------------//
 	@saveVar public static var inDevMode:Bool = false;
 	
+	@saveVar public static var discordEnabled:Bool = true;
+	
 	@saveVar public static var fpsDisplayType:String = 'Simple';
 	
 	@saveVar public static var streamedMusic:Bool = false;
@@ -55,10 +57,10 @@ class ClientPrefs
 	
 	@saveVar public static var framerate:Int = 60;
 	
-	// visuals ------------------------------------------------------------------------//
-	@saveVar public static var jumpGhosts:Bool = false;
+	@saveVar public static var vsyncMode:VsyncMode = OFF;
 	
-	@saveVar public static var noteSplashes:Bool = true;
+	// visuals ------------------------------------------------------------------------//
+	@saveVar public static var noteSplashType:String = 'Both';
 	
 	@saveVar public static var hideHud:Bool = false;
 	
@@ -73,8 +75,6 @@ class ClientPrefs
 	@saveVar public static var scoreZoom:Bool = true;
 	
 	@saveVar public static var healthBarAlpha:Float = 1;
-	
-	@saveVar public static var pauseMusic:String = 'Tea Time';
 	
 	@saveVar public static var camFollowsCharacters:Bool = true;
 	
@@ -200,7 +200,7 @@ class ClientPrefs
 		'note_down' => [S, DOWN],
 		'note_up' => [W, UP],
 		'note_right' => [D, RIGHT],
-		'dodge' => [SPACE, NONE],
+		'note_dodge' => [SPACE, NONE],
 		'ui_left' => [A, LEFT],
 		'ui_down' => [S, DOWN],
 		'ui_up' => [W, UP],
@@ -209,11 +209,15 @@ class ClientPrefs
 		'back' => [BACKSPACE, ESCAPE],
 		'pause' => [ENTER, ESCAPE],
 		'reset' => [R, NONE],
+		'fullscreen' => [F11, NONE],
 		'volume_mute' => [ZERO, NONE],
 		'volume_up' => [NUMPADPLUS, PLUS],
 		'volume_down' => [NUMPADMINUS, MINUS],
 		'debug_1' => [SEVEN, NONE],
-		'debug_2' => [EIGHT, NONE]
+		'debug_2' => [EIGHT, NONE],
+		'soft_reload' => [F5, NONE],
+		'hard_reload' => [F6, NONE],
+		'switch_debug_display' => [F3, NONE]
 	];
 	
 	public static var defaultKeys:Map<Action, Array<FlxKey>> = null;
@@ -223,9 +227,64 @@ class ClientPrefs
 		'note_down' => [DPAD_DOWN, A],
 		'note_left' => [DPAD_LEFT, X],
 		'note_right' => [DPAD_RIGHT, B],
+		'note_dodge' => [GUIDE],
+		//
+		'ui_left' => [LEFT_STICK_DIGITAL_LEFT, DPAD_LEFT],
+		'ui_down' => [LEFT_STICK_DIGITAL_DOWN, DPAD_DOWN],
+		'ui_up' => [LEFT_STICK_DIGITAL_UP, DPAD_UP],
+		'ui_right' => [LEFT_STICK_DIGITAL_RIGHT, DPAD_RIGHT],
+		//
+		'accept' => [A, START],
+		'back' => [B, BACK],
+		'pause' => [START, NONE],
+		'reset' => [LEFT_STICK_CLICK, NONE]
 	];
 	
+	// using a separate map for custom binds to ensure the engine doesnt get confused on what binds are real and temporary
+	@saveVar(false, false) public static var customKeys:Map<Action, Array<FlxKey>> = [];
+	@saveVar(false, false) public static var customPad:Map<Action, Array<FlxGamepadInputID>> = [];
+	
 	public static var defaultGamepadBinds:Map<Action, Array<FlxGamepadInputID>> = null;
+	
+	public static function addCustomKey(name:String, keys:Array<FlxKey>)
+	{
+		if (name.length >= 1 && keys != null)
+		{
+			var tempKeys = keys;
+			while (tempKeys.length < 2)
+				tempKeys.push(NONE);
+				
+			customKeys.set(name, keyBinds.exists(name) ? keyBinds.get(name) : tempKeys);
+			defaultKeys.set(name, tempKeys);
+		}
+		
+		for (key in customKeys.keys())
+		{
+			final binds = customKeys.get(key);
+			
+			if (binds != null && binds.length >= 2 && !keyBinds.exists(key)) keyBinds.set(key, binds);
+		}
+	}
+	
+	public static function addCustomGamepad(name:String, pads:Array<FlxGamepadInputID>)
+	{
+		if (name.length >= 1 && pads != null)
+		{
+			var tempPads = pads;
+			while (tempPads.length < 2)
+				tempPads.push(NONE);
+				
+			customPad.set(name, gamepadBinds.exists(name) ? gamepadBinds.get(name) : tempPads);
+			defaultGamepadBinds.set(name, tempPads);
+		}
+		
+		for (key in customPad.keys())
+		{
+			final binds = customPad.get(key);
+			
+			if (binds != null && binds.length >= 2 && !gamepadBinds.exists(key)) gamepadBinds.set(key, binds);
+		}
+	}
 	
 	public static function loadDefaultKeys()
 	{
@@ -280,6 +339,8 @@ class ClientPrefs
 		save.data.customControls = keyBinds;
 		save.data.customGamepadControls = gamepadBinds;
 		save.close();
+		
+		ModOptions.flush();
 	}
 	
 	public static function tryBindingSave(name:String = 'funkin')
@@ -319,6 +380,8 @@ class ClientPrefs
 		
 		changeFps(framerate);
 		
+		refreshVSyncMode();
+		
 		var save:FlxSave = new FlxSave();
 		save.bind('controls_v2');
 		if (save != null && save.data.customControls != null) CoolUtil.copyMapValues(save.data.customControls, keyBinds);
@@ -328,6 +391,11 @@ class ClientPrefs
 		save = FlxDestroyUtil.destroy(save);
 	}
 	
+	/**
+	 * Helper function to change the games framerate.
+	 * 
+	 * If `ClientPrefs.unlockedFramerate`, this will do nothing but uncap the framerate (if it hasnt been already).
+	 */
 	public static function changeFps(fps:Int = 60)
 	{
 		fps = unlockedFramerate ? 0 : Std.int(FlxMath.bound(fps, 60, 400));
@@ -342,6 +410,14 @@ class ClientPrefs
 			FlxG.drawFramerate = fps;
 			FlxG.updateFramerate = fps;
 		}
+	}
+	
+	/**
+	 * Updates the windows Vsync mode to match `vsyncMode`
+	 */
+	public static function refreshVSyncMode()
+	{
+		FlxG.stage.window.setVSyncMode(ClientPrefs.vsyncMode);
 	}
 	
 	inline public static function getGameplaySetting(name:String, defaultValue:Dynamic):Dynamic

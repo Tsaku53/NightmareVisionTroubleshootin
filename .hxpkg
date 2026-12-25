@@ -5,7 +5,7 @@
             {
                 "name": "flixel",
                 "link": "https://github.com/FunkinCrew/flixel",
-                "branch": "622bb65e7f49f0e1a03826b6593369d3ad5e54fa"
+                "branch": "6fb97f4d9498c734b1cd8adbb3305e8bf1c6ad5e"
             },
             {
                 "name": "flixel-addons",
@@ -19,7 +19,7 @@
             {
                 "name": "flixel-animate",
                 "link": "https://github.com/MaybeMaru/flixel-animate",
-                "branch": "4fb307acac9379966dfa0b7619b37036fcd39b32"
+                "branch": "c63a38782272ce7e8abb9bef28d6bb9decd9afd8"
             },
             {
                 "name": "hscript",
@@ -37,11 +37,11 @@
             {
                 "name": "hxcpp",
                 "link": "https://github.com/FunkinCrew/hxcpp",
-                "branch": "bfe01edc20cdc54fe7f54f1f2124b8959646144c"
+                "branch": "18204eaae3d7693ff04c224d73adc5da90512b87"
             },
             {
                 "name": "hxvlc",
-                "version": "2.2.6"
+                "version": "2.3.0"
             },
             {
                 "name": "lime",
@@ -51,11 +51,11 @@
             {
                 "name": "openfl",
                 "link": "https://github.com/FunkinCrew/openfl",
-                "branch": "a85b45f21c7e1a4c19663a193bf4ea961faf0dfa"
+                "branch": "b5565adc75511b3e4c8b384ee25ce7401b11ef32"
             },
             {
                 "name": "hxdiscord_rpc",
-                "version": "1.2.4"
+                "version": "1.3.0"
             },
             {
                 "name": "haxeui-flixel",

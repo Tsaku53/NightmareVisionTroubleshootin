@@ -1,5 +1,7 @@
 package funkin.states;
 
+import funkin.backend.plugins.ModPlugin;
+
 import flixel.FlxG;
 import flixel.FlxSprite;
 import flixel.addons.transition.FlxTransitionableState;
@@ -40,9 +42,12 @@ class TitleState extends MusicBeatState
 		FunkinAssets.cache.clearStoredMemory();
 		FunkinAssets.cache.clearUnusedMemory();
 		
+<<<<<<< HEAD
 		funkin.scripting.PluginsManager.prepareSignals();
 		funkin.scripting.PluginsManager.populate();
 		
+=======
+>>>>>>> upstream/dev
 		if (FlxG.save.data.flashing == null && !FlashingState.leftState)
 		{
 			CoolUtil.setTransSkip();
@@ -184,9 +189,13 @@ class TitleState extends MusicBeatState
 		
 		final pressedEnter:Bool = FlxG.gamepads.lastActive?.justPressed.START || FlxG.keys.justPressed.ENTER || controls.ACCEPT;
 		
+<<<<<<< HEAD
 		if (!transitioning)
+=======
+		if (skippedIntro)
+>>>>>>> upstream/dev
 		{
-			if (pressedEnter && scriptGroup.call('onEnter', []) != ScriptConstants.STOP_FUNC)
+			if (pressedEnter && scriptGroup.call('onEnter', []) != ScriptConstants.STOP_FUNC && !transitioning)
 			{
 				FlxG.camera.flash(ClientPrefs.flashing ? FlxColor.WHITE : 0x4CFFFFFF, 1);
 				transitioning = true;
@@ -202,6 +211,12 @@ class TitleState extends MusicBeatState
 					FlxG.switchState(MainMenuState.new);
 					closedState = true;
 				});
+			}
+			else if (pressedEnter && transitioning)
+			{
+				CoolUtil.setTransSkip(true, false);
+				FlxG.switchState(MainMenuState.new);
+				closedState = true;
 			}
 		}
 		
