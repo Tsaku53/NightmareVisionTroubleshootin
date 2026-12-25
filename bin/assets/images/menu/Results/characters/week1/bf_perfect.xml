@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="bf_perfect.png">
+	<!-- Created with Adobe Animate version 24.0.4.28 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="Excellent0000" x="0" y="0" width="611" height="731" frameX="0" frameY="0" frameWidth="1300" frameHeight="2127"/>
+	<SubTexture name="Excellent0001" x="0" y="0" width="611" height="731" frameX="0" frameY="0" frameWidth="1300" frameHeight="2127"/>
+	<SubTexture name="Excellent0002" x="611" y="0" width="648" height="800" frameX="-282" frameY="-543" frameWidth="1300" frameHeight="2127"/>
+	<SubTexture name="Excellent0003" x="611" y="0" width="648" height="800" frameX="-282" frameY="-543" frameWidth="1300" frameHeight="2127"/>
+	<SubTexture name="Excellent0004" x="1259" y="0" width="721" height="968" frameX="-410" frameY="-1075" frameWidth="1300" frameHeight="2127"/>
+	<SubTexture name="Excellent0005" x="1259" y="0" width="721" height="968" frameX="-410" frameY="-1075" frameWidth="1300" frameHeight="2127"/>
+	<SubTexture name="Excellent0006" x="1980" y="0" width="651" height="581" frameX="-649" frameY="-1546" frameWidth="1300" frameHeight="2127"/>
+	<SubTexture name="Excellent0007" x="1980" y="0" width="651" height="581" frameX="-649" frameY="-1546" frameWidth="1300" frameHeight="2127"/>
+	<SubTexture name="Excellent0008" x="2631" y="0" width="586" height="647" frameX="-654" frameY="-1480" frameWidth="1300" frameHeight="2127"/>
+	<SubTexture name="Excellent0009" x="2631" y="0" width="586" height="647" frameX="-654" frameY="-1480" frameWidth="1300" frameHeight="2127"/>
+	<SubTexture name="Excellent0010" x="3217" y="0" width="586" height="651" frameX="-651" frameY="-1476" frameWidth="1300" frameHeight="2127"/>
+	<SubTexture name="Excellent0011" x="3217" y="0" width="586" height="651" frameX="-651" frameY="-1476" frameWidth="1300" frameHeight="2127"/>
+	<SubTexture name="Excellent0012" x="3217" y="0" width="586" height="651" frameX="-651" frameY="-1476" frameWidth="1300" frameHeight="2127"/>
+	<SubTexture name="Excellent0013" x="3217" y="0" width="586" height="651" frameX="-651" frameY="-1476" frameWidth="1300" frameHeight="2127"/>
+	<SubTexture name="Excellent0014" x="0" y="968" width="594" height="626" frameX="-663" frameY="-1501" frameWidth="1300" frameHeight="2127"/>
+	<SubTexture name="Excellent0015" x="0" y="968" width="594" height="626" frameX="-663" frameY="-1501" frameWidth="1300" frameHeight="2127"/>
+	<SubTexture name="Excellent0016" x="594" y="968" width="541" height="660" frameX="-623" frameY="-1467" frameWidth="1300" frameHeight="2127"/>
+	<SubTexture name="Excellent0017" x="594" y="968" width="541" height="660" frameX="-623" frameY="-1467" frameWidth="1300" frameHeight="2127"/>
+	<SubTexture name="Excellent0018" x="1135" y="968" width="540" height="724" frameX="-525" frameY="-1401" frameWidth="1300" frameHeight="2127"/>
+	<SubTexture name="Excellent0019" x="1135" y="968" width="540" height="724" frameX="-525" frameY="-1401" frameWidth="1300" frameHeight="2127"/>
+	<SubTexture name="Excellent0020" x="1675" y="968" width="547" height="730" frameX="-514" frameY="-1395" frameWidth="1300" frameHeight="2127"/>
+	<SubTexture name="Excellent0021" x="1675" y="968" width="547" height="730" frameX="-514" frameY="-1395" frameWidth="1300" frameHeight="2127"/>
+	<SubTexture name="Excellent0022" x="2222" y="968" width="488" height="734" frameX="-582" frameY="-1391" frameWidth="1300" frameHeight="2127"/>
+	<SubTexture name="Excellent0023" x="2222" y="968" width="488" height="734" frameX="-582" frameY="-1391" frameWidth="1300" frameHeight="2127"/>
+	<SubTexture name="Excellent0024" x="2710" y="968" width="589" height="667" frameX="-589" frameY="-1459" frameWidth="1300" frameHeight="2127"/>
+	<SubTexture name="Excellent0025" x="2710" y="968" width="589" height="667" frameX="-589" frameY="-1459" frameWidth="1300" frameHeight="2127"/>
+	<SubTexture name="Excellent0026" x="3299" y="968" width="565" height="700" frameX="-561" frameY="-1426" frameWidth="1300" frameHeight="2127"/>
+	<SubTexture name="Excellent0027" x="3299" y="968" width="565" height="700" frameX="-561" frameY="-1426" frameWidth="1300" frameHeight="2127"/>
+	<SubTexture name="Excellent0028" x="0" y="1702" width="565" height="703" frameX="-560" frameY="-1423" frameWidth="1300" frameHeight="2127"/>
+	<SubTexture name="Excellent0029" x="0" y="1702" width="565" height="703" frameX="-560" frameY="-1423" frameWidth="1300" frameHeight="2127"/>
+	<SubTexture name="Excellent0030" x="0" y="1702" width="565" height="703" frameX="-560" frameY="-1423" frameWidth="1300" frameHeight="2127"/>
+	<SubTexture name="Excellent0031" x="0" y="1702" width="565" height="703" frameX="-560" frameY="-1423" frameWidth="1300" frameHeight="2127"/>
+	<SubTexture name="Excellent0032" x="0" y="1702" width="565" height="703" frameX="-560" frameY="-1423" frameWidth="1300" frameHeight="2127"/>
+	<SubTexture name="Excellent0033" x="0" y="1702" width="565" height="703" frameX="-560" frameY="-1423" frameWidth="1300" frameHeight="2127"/>
+	<SubTexture name="Excellent0034" x="0" y="1702" width="565" height="703" frameX="-560" frameY="-1423" frameWidth="1300" frameHeight="2127"/>
+	<SubTexture name="Excellent0035" x="0" y="1702" width="565" height="703" frameX="-560" frameY="-1423" frameWidth="1300" frameHeight="2127"/>
+	<SubTexture name="Excellent0036" x="0" y="1702" width="565" height="703" frameX="-560" frameY="-1423" frameWidth="1300" frameHeight="2127"/>
+	<SubTexture name="Excellent0037" x="0" y="1702" width="565" height="703" frameX="-560" frameY="-1423" frameWidth="1300" frameHeight="2127"/>
+	<SubTexture name="Excellent0038" x="0" y="1702" width="565" height="703" frameX="-560" frameY="-1423" frameWidth="1300" frameHeight="2127"/>
+	<SubTexture name="Excellent0039" x="565" y="1702" width="565" height="699" frameX="-562" frameY="-1427" frameWidth="1300" frameHeight="2127"/>
+	<SubTexture name="Excellent0040" x="565" y="1702" width="565" height="699" frameX="-562" frameY="-1427" frameWidth="1300" frameHeight="2127"/>
+	<SubTexture name="Excellent0041" x="1130" y="1702" width="574" height="684" frameX="-565" frameY="-1442" frameWidth="1300" frameHeight="2127"/>
+	<SubTexture name="Excellent0042" x="1130" y="1702" width="574" height="684" frameX="-565" frameY="-1442" frameWidth="1300" frameHeight="2127"/>
+	<SubTexture name="Excellent0043" x="1704" y="1702" width="574" height="682" frameX="-566" frameY="-1444" frameWidth="1300" frameHeight="2127"/>
+	<SubTexture name="Excellent0044" x="1704" y="1702" width="574" height="682" frameX="-566" frameY="-1444" frameWidth="1300" frameHeight="2127"/>
+	<SubTexture name="Excellent0045" x="2278" y="1702" width="574" height="686" frameX="-564" frameY="-1440" frameWidth="1300" frameHeight="2127"/>
+	<SubTexture name="Excellent0046" x="2278" y="1702" width="574" height="686" frameX="-564" frameY="-1440" frameWidth="1300" frameHeight="2127"/>
+	<SubTexture name="Excellent0047" x="2852" y="1702" width="565" height="700" frameX="-561" frameY="-1426" frameWidth="1300" frameHeight="2127"/>
+	<SubTexture name="Excellent0048" x="2852" y="1702" width="565" height="700" frameX="-561" frameY="-1426" frameWidth="1300" frameHeight="2127"/>
+	<SubTexture name="Excellent0049" x="0" y="1702" width="565" height="703" frameX="-560" frameY="-1423" frameWidth="1300" frameHeight="2127"/>
+	<SubTexture name="Excellent0050" x="0" y="1702" width="565" height="703" frameX="-560" frameY="-1423" frameWidth="1300" frameHeight="2127"/>
+</TextureAtlas>

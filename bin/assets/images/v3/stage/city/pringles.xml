@@ -1,0 +1,83 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="pringles.png">
+	<!-- Created with Adobe Animate version 24.0.4.28 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="PRINGLES ANIMATION0000" x="741" y="665" width="455" height="305" frameX="0" frameY="-202" frameWidth="992" frameHeight="698"/>
+	<SubTexture name="PRINGLES ANIMATION0001" x="1201" y="665" width="515" height="361" frameX="0" frameY="-147" frameWidth="992" frameHeight="698"/>
+	<SubTexture name="PRINGLES ANIMATION0002" x="1721" y="665" width="582" height="389" frameX="0" frameY="-118" frameWidth="992" frameHeight="698"/>
+	<SubTexture name="PRINGLES ANIMATION0003" x="2308" y="665" width="679" height="508" frameX="0" frameY="0" frameWidth="992" frameHeight="698"/>
+	<SubTexture name="PRINGLES ANIMATION0004" x="2992" y="665" width="687" height="477" frameX="0" frameY="-30" frameWidth="992" frameHeight="698"/>
+	<SubTexture name="PRINGLES ANIMATION0005" x="5" y="1178" width="696" height="479" frameX="0" frameY="-29" frameWidth="992" frameHeight="698"/>
+	<SubTexture name="PRINGLES ANIMATION0006" x="706" y="1178" width="705" height="455" frameX="0" frameY="-52" frameWidth="992" frameHeight="698"/>
+	<SubTexture name="PRINGLES ANIMATION0007" x="1416" y="1178" width="501" height="354" frameX="0" frameY="-154" frameWidth="992" frameHeight="698"/>
+	<SubTexture name="PRINGLES ANIMATION0008" x="1922" y="1178" width="456" height="303" frameX="0" frameY="-204" frameWidth="992" frameHeight="698"/>
+	<SubTexture name="PRINGLES ANIMATION0009" x="2383" y="1178" width="839" height="335" frameX="0" frameY="-173" frameWidth="992" frameHeight="698"/>
+	<SubTexture name="PRINGLES ANIMATION0010" x="5" y="1662" width="891" height="324" frameX="0" frameY="-183" frameWidth="992" frameHeight="698"/>
+	<SubTexture name="PRINGLES ANIMATION0011" x="901" y="1662" width="899" height="323" frameX="0" frameY="-185" frameWidth="992" frameHeight="698"/>
+	<SubTexture name="PRINGLES ANIMATION0012" x="1805" y="1662" width="962" height="391" frameX="0" frameY="-185" frameWidth="992" frameHeight="698"/>
+	<SubTexture name="PRINGLES ANIMATION0013" x="2772" y="1662" width="992" height="513" frameX="0" frameY="-185" frameWidth="992" frameHeight="698"/>
+	<SubTexture name="PRINGLES ANIMATION0014" x="5" y="2180" width="376" height="346" frameX="0" frameY="-161" frameWidth="992" frameHeight="698"/>
+	<SubTexture name="PRINGLES ANIMATION0015" x="386" y="2180" width="375" height="346" frameX="0" frameY="-162" frameWidth="992" frameHeight="698"/>
+	<SubTexture name="PRINGLES ANIMATION0016" x="766" y="2180" width="375" height="345" frameX="0" frameY="-162" frameWidth="992" frameHeight="698"/>
+	<SubTexture name="PRINGLES ANIMATION0017" x="386" y="2180" width="375" height="346" frameX="0" frameY="-162" frameWidth="992" frameHeight="698"/>
+	<SubTexture name="PRINGLES ANIMATION0018" x="1146" y="2180" width="375" height="337" frameX="0" frameY="-170" frameWidth="992" frameHeight="698"/>
+	<SubTexture name="PRINGLES ANIMATION0019" x="1526" y="2180" width="375" height="346" frameX="0" frameY="-162" frameWidth="992" frameHeight="698"/>
+	<SubTexture name="PRINGLES ANIMATION0020" x="1906" y="2180" width="375" height="337" frameX="0" frameY="-170" frameWidth="992" frameHeight="698"/>
+	<SubTexture name="PRINGLES ANIMATION0021" x="2286" y="2180" width="375" height="346" frameX="0" frameY="-162" frameWidth="992" frameHeight="698"/>
+	<SubTexture name="PRINGLES ANIMATION0022" x="1146" y="2180" width="375" height="337" frameX="0" frameY="-170" frameWidth="992" frameHeight="698"/>
+	<SubTexture name="PRINGLES ANIMATION0023" x="2286" y="2180" width="375" height="346" frameX="0" frameY="-162" frameWidth="992" frameHeight="698"/>
+	<SubTexture name="PRINGLES ANIMATION0024" x="2666" y="2180" width="375" height="345" frameX="0" frameY="-162" frameWidth="992" frameHeight="698"/>
+	<SubTexture name="PRINGLES ANIMATION0025" x="3046" y="2180" width="375" height="346" frameX="0" frameY="-162" frameWidth="992" frameHeight="698"/>
+	<SubTexture name="PRINGLES ANIMATION0026" x="3426" y="2180" width="380" height="336" frameX="0" frameY="-171" frameWidth="992" frameHeight="698"/>
+	<SubTexture name="PRINGLES ANIMATION0027" x="5" y="2531" width="388" height="328" frameX="0" frameY="-180" frameWidth="992" frameHeight="698"/>
+	<SubTexture name="PRINGLES ANIMATION0028" x="398" y="2531" width="370" height="347" frameX="0" frameY="-160" frameWidth="992" frameHeight="698"/>
+	<SubTexture name="PRINGLES ANIMATION0029" x="773" y="2531" width="371" height="344" frameX="0" frameY="-164" frameWidth="992" frameHeight="698"/>
+	<SubTexture name="PRINGLES ANIMATION0030" x="1149" y="2531" width="367" height="342" frameX="0" frameY="-165" frameWidth="992" frameHeight="698"/>
+	<SubTexture name="PRINGLES ANIMATION0031" x="1521" y="2531" width="363" height="343" frameX="0" frameY="-165" frameWidth="992" frameHeight="698"/>
+	<SubTexture name="PRINGLES ANIMATION0032" x="1889" y="2531" width="363" height="342" frameX="0" frameY="-165" frameWidth="992" frameHeight="698"/>
+	<SubTexture name="PRINGLES ANIMATION0033" x="1521" y="2531" width="363" height="343" frameX="0" frameY="-165" frameWidth="992" frameHeight="698"/>
+	<SubTexture name="PRINGLES ANIMATION0034" x="1889" y="2531" width="363" height="342" frameX="0" frameY="-165" frameWidth="992" frameHeight="698"/>
+	<SubTexture name="PRINGLES ANIMATION0035" x="1521" y="2531" width="363" height="343" frameX="0" frameY="-165" frameWidth="992" frameHeight="698"/>
+	<SubTexture name="PRINGLES ANIMATION0036" x="1889" y="2531" width="363" height="342" frameX="0" frameY="-165" frameWidth="992" frameHeight="698"/>
+	<SubTexture name="PRINGLES ANIMATION0037" x="1521" y="2531" width="363" height="343" frameX="0" frameY="-165" frameWidth="992" frameHeight="698"/>
+	<SubTexture name="PRINGLES ANIMATION0038" x="1889" y="2531" width="363" height="342" frameX="0" frameY="-165" frameWidth="992" frameHeight="698"/>
+	<SubTexture name="PRINGLES FULL0000" x="5" y="5" width="350" height="297" frameX="0" frameY="-9" frameWidth="350" frameHeight="306"/>
+	<SubTexture name="PRINGLES FULL0001" x="360" y="5" width="350" height="302" frameX="0" frameY="-4" frameWidth="350" frameHeight="306"/>
+	<SubTexture name="PRINGLES FULL0002" x="715" y="5" width="350" height="305" frameX="0" frameY="-1" frameWidth="350" frameHeight="306"/>
+	<SubTexture name="PRINGLES FULL0003" x="1070" y="5" width="350" height="306"/>
+	<SubTexture name="PRINGLES FULL0004" x="1425" y="5" width="350" height="306"/>
+	<SubTexture name="PRINGLES FULL0005" x="1780" y="5" width="350" height="305" frameX="0" frameY="-1" frameWidth="350" frameHeight="306"/>
+	<SubTexture name="PRINGLES FULL0006" x="2135" y="5" width="350" height="299" frameX="0" frameY="-7" frameWidth="350" frameHeight="306"/>
+	<SubTexture name="PRINGLES FULL0007" x="2490" y="5" width="350" height="304" frameX="0" frameY="-2" frameWidth="350" frameHeight="306"/>
+	<SubTexture name="PRINGLES FULL0008" x="2845" y="5" width="350" height="305" frameX="0" frameY="-1" frameWidth="350" frameHeight="306"/>
+	<SubTexture name="PRINGLES FULL0009" x="3200" y="5" width="350" height="306"/>
+	<SubTexture name="PRINGLES FULL0010" x="3555" y="5" width="350" height="306"/>
+	<SubTexture name="PRINGLES FULL0011" x="5" y="316" width="350" height="303" frameX="0" frameY="-3" frameWidth="350" frameHeight="306"/>
+	<SubTexture name="PRINGLES SAD0000" x="2257" y="2531" width="361" height="291" frameX="0" frameY="-3" frameWidth="361" frameHeight="294"/>
+	<SubTexture name="PRINGLES SAD0001" x="2623" y="2531" width="361" height="292" frameX="0" frameY="-2" frameWidth="361" frameHeight="294"/>
+	<SubTexture name="PRINGLES SAD0002" x="2989" y="2531" width="361" height="293" frameX="0" frameY="-1" frameWidth="361" frameHeight="294"/>
+	<SubTexture name="PRINGLES SAD0003" x="3355" y="2531" width="361" height="294"/>
+	<SubTexture name="PRINGLES SAD0004" x="3721" y="2531" width="361" height="294"/>
+	<SubTexture name="PRINGLES SAD0005" x="3721" y="2531" width="361" height="294"/>
+	<SubTexture name="PRINGLES SAD0006" x="3721" y="2531" width="361" height="294"/>
+	<SubTexture name="PRINGLES SAD0007" x="3721" y="2531" width="361" height="294"/>
+	<SubTexture name="PRINGLES SAD0008" x="3721" y="2531" width="361" height="294"/>
+	<SubTexture name="TORRENT FULL0000" x="360" y="316" width="363" height="325" frameX="0" frameY="-19" frameWidth="363" frameHeight="344"/>
+	<SubTexture name="TORRENT FULL0001" x="728" y="316" width="363" height="324" frameX="0" frameY="-20" frameWidth="363" frameHeight="344"/>
+	<SubTexture name="TORRENT FULL0002" x="1096" y="316" width="363" height="336" frameX="0" frameY="-8" frameWidth="363" frameHeight="344"/>
+	<SubTexture name="TORRENT FULL0003" x="1464" y="316" width="363" height="342" frameX="0" frameY="-2" frameWidth="363" frameHeight="344"/>
+	<SubTexture name="TORRENT FULL0004" x="1832" y="316" width="363" height="344"/>
+	<SubTexture name="TORRENT FULL0005" x="2200" y="316" width="363" height="342" frameX="0" frameY="-2" frameWidth="363" frameHeight="344"/>
+	<SubTexture name="TORRENT FULL0006" x="2568" y="316" width="363" height="332" frameX="0" frameY="-12" frameWidth="363" frameHeight="344"/>
+	<SubTexture name="TORRENT FULL0007" x="2936" y="316" width="363" height="334" frameX="0" frameY="-10" frameWidth="363" frameHeight="344"/>
+	<SubTexture name="TORRENT FULL0008" x="3304" y="316" width="363" height="341" frameX="0" frameY="-3" frameWidth="363" frameHeight="344"/>
+	<SubTexture name="TORRENT FULL0009" x="3672" y="316" width="363" height="343" frameX="0" frameY="-1" frameWidth="363" frameHeight="344"/>
+	<SubTexture name="TORRENT FULL0010" x="5" y="665" width="363" height="344"/>
+	<SubTexture name="TORRENT FULL0011" x="373" y="665" width="363" height="341" frameX="0" frameY="-3" frameWidth="363" frameHeight="344"/>
+	<SubTexture name="TORRENT SAD0000" x="5" y="2883" width="363" height="343"/>
+	<SubTexture name="TORRENT SAD0001" x="373" y="2883" width="363" height="343"/>
+	<SubTexture name="TORRENT SAD0002" x="5" y="2883" width="363" height="343"/>
+	<SubTexture name="TORRENT SAD0003" x="373" y="2883" width="363" height="343"/>
+	<SubTexture name="TORRENT SAD0004" x="5" y="2883" width="363" height="343"/>
+	<SubTexture name="TORRENT SAD0005" x="373" y="2883" width="363" height="343"/>
+</TextureAtlas>

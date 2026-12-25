@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="bf_good.png">
+	<!-- Created with Adobe Animate version 24.0.4.28 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="Good0000" x="2" y="2" width="865" height="628" frameX="-817" frameY="-118" frameWidth="1682" frameHeight="766"/>
+	<SubTexture name="Good0001" x="2" y="2" width="865" height="628" frameX="-817" frameY="-118" frameWidth="1682" frameHeight="766"/>
+	<SubTexture name="Good0002" x="869" y="2" width="763" height="618" frameX="-289" frameY="-128" frameWidth="1682" frameHeight="766"/>
+	<SubTexture name="Good0003" x="869" y="2" width="763" height="618" frameX="-289" frameY="-128" frameWidth="1682" frameHeight="766"/>
+	<SubTexture name="Good0004" x="1634" y="2" width="860" height="622" frameX="-154" frameY="-124" frameWidth="1682" frameHeight="766"/>
+	<SubTexture name="Good0005" x="1634" y="2" width="860" height="622" frameX="-154" frameY="-124" frameWidth="1682" frameHeight="766"/>
+	<SubTexture name="Good0006" x="2496" y="2" width="874" height="631" frameX="-146" frameY="-115" frameWidth="1682" frameHeight="766"/>
+	<SubTexture name="Good0007" x="2496" y="2" width="874" height="631" frameX="-146" frameY="-115" frameWidth="1682" frameHeight="766"/>
+	<SubTexture name="Good0008" x="3372" y="2" width="694" height="634" frameX="-143" frameY="-112" frameWidth="1682" frameHeight="766"/>
+	<SubTexture name="Good0009" x="3372" y="2" width="694" height="634" frameX="-143" frameY="-112" frameWidth="1682" frameHeight="766"/>
+	<SubTexture name="Good0010" x="3372" y="2" width="694" height="634" frameX="-143" frameY="-112" frameWidth="1682" frameHeight="766"/>
+	<SubTexture name="Good0011" x="3372" y="2" width="694" height="634" frameX="-143" frameY="-112" frameWidth="1682" frameHeight="766"/>
+	<SubTexture name="Good0012" x="3372" y="2" width="694" height="634" frameX="-143" frameY="-112" frameWidth="1682" frameHeight="766"/>
+	<SubTexture name="Good0013" x="3372" y="2" width="694" height="634" frameX="-143" frameY="-112" frameWidth="1682" frameHeight="766"/>
+	<SubTexture name="Good0014" x="3372" y="2" width="694" height="634" frameX="-143" frameY="-112" frameWidth="1682" frameHeight="766"/>
+	<SubTexture name="Good0015" x="3372" y="2" width="694" height="634" frameX="-143" frameY="-112" frameWidth="1682" frameHeight="766"/>
+	<SubTexture name="Good0016" x="3372" y="2" width="694" height="634" frameX="-143" frameY="-112" frameWidth="1682" frameHeight="766"/>
+	<SubTexture name="Good0017" x="3372" y="2" width="694" height="634" frameX="-143" frameY="-112" frameWidth="1682" frameHeight="766"/>
+	<SubTexture name="Good0018" x="3372" y="2" width="694" height="634" frameX="-143" frameY="-112" frameWidth="1682" frameHeight="766"/>
+	<SubTexture name="Good0019" x="2" y="638" width="693" height="604" frameX="-142" frameY="-142" frameWidth="1682" frameHeight="766"/>
+	<SubTexture name="Good0020" x="2" y="638" width="693" height="604" frameX="-142" frameY="-142" frameWidth="1682" frameHeight="766"/>
+	<SubTexture name="Good0021" x="697" y="638" width="573" height="697" frameX="-146" frameY="-49" frameWidth="1682" frameHeight="766"/>
+	<SubTexture name="Good0022" x="697" y="638" width="573" height="697" frameX="-146" frameY="-49" frameWidth="1682" frameHeight="766"/>
+	<SubTexture name="Good0023" x="1272" y="638" width="567" height="740" frameX="-146" frameY="-6" frameWidth="1682" frameHeight="766"/>
+	<SubTexture name="Good0024" x="1272" y="638" width="567" height="740" frameX="-146" frameY="-6" frameWidth="1682" frameHeight="766"/>
+	<SubTexture name="Good0025" x="1841" y="638" width="570" height="746" frameX="-143" frameY="0" frameWidth="1682" frameHeight="766"/>
+	<SubTexture name="Good0026" x="1841" y="638" width="570" height="746" frameX="-143" frameY="0" frameWidth="1682" frameHeight="766"/>
+	<SubTexture name="Good0027" x="2413" y="638" width="721" height="632" frameX="0" frameY="-134" frameWidth="1682" frameHeight="766"/>
+	<SubTexture name="Good0028" x="2413" y="638" width="721" height="632" frameX="0" frameY="-134" frameWidth="1682" frameHeight="766"/>
+	<SubTexture name="Good0029" x="3136" y="638" width="684" height="640" frameX="-23" frameY="-126" frameWidth="1682" frameHeight="766"/>
+	<SubTexture name="Good0030" x="3136" y="638" width="684" height="640" frameX="-23" frameY="-126" frameWidth="1682" frameHeight="766"/>
+	<SubTexture name="Good0031" x="2" y="1386" width="679" height="643" frameX="-28" frameY="-123" frameWidth="1682" frameHeight="766"/>
+	<SubTexture name="Good0032" x="2" y="1386" width="679" height="643" frameX="-28" frameY="-123" frameWidth="1682" frameHeight="766"/>
+	<SubTexture name="Good0033" x="2" y="1386" width="679" height="643" frameX="-28" frameY="-123" frameWidth="1682" frameHeight="766"/>
+	<SubTexture name="Good0034" x="2" y="1386" width="679" height="643" frameX="-28" frameY="-123" frameWidth="1682" frameHeight="766"/>
+	<SubTexture name="Good0035" x="2" y="1386" width="679" height="643" frameX="-28" frameY="-123" frameWidth="1682" frameHeight="766"/>
+	<SubTexture name="Good0036" x="2" y="1386" width="679" height="643" frameX="-28" frameY="-123" frameWidth="1682" frameHeight="766"/>
+	<SubTexture name="Good0037" x="2" y="1386" width="679" height="643" frameX="-28" frameY="-123" frameWidth="1682" frameHeight="766"/>
+	<SubTexture name="Good0038" x="2" y="1386" width="679" height="643" frameX="-28" frameY="-123" frameWidth="1682" frameHeight="766"/>
+	<SubTexture name="Good0039" x="2" y="1386" width="679" height="643" frameX="-28" frameY="-123" frameWidth="1682" frameHeight="766"/>
+	<SubTexture name="Good0040" x="2" y="1386" width="679" height="643" frameX="-28" frameY="-123" frameWidth="1682" frameHeight="766"/>
+	<SubTexture name="Good0041" x="2" y="1386" width="679" height="643" frameX="-28" frameY="-123" frameWidth="1682" frameHeight="766"/>
+	<SubTexture name="Good0042" x="2" y="1386" width="679" height="643" frameX="-28" frameY="-123" frameWidth="1682" frameHeight="766"/>
+	<SubTexture name="Good0043" x="2" y="1386" width="679" height="643" frameX="-28" frameY="-123" frameWidth="1682" frameHeight="766"/>
+	<SubTexture name="Good0044" x="2" y="1386" width="679" height="643" frameX="-28" frameY="-123" frameWidth="1682" frameHeight="766"/>
+	<SubTexture name="Good0045" x="683" y="1386" width="683" height="641" frameX="-24" frameY="-125" frameWidth="1682" frameHeight="766"/>
+	<SubTexture name="Good0046" x="683" y="1386" width="683" height="641" frameX="-24" frameY="-125" frameWidth="1682" frameHeight="766"/>
+	<SubTexture name="Good0047" x="1368" y="1386" width="695" height="630" frameX="-15" frameY="-136" frameWidth="1682" frameHeight="766"/>
+	<SubTexture name="Good0048" x="1368" y="1386" width="695" height="630" frameX="-15" frameY="-136" frameWidth="1682" frameHeight="766"/>
+	<SubTexture name="Good0049" x="2065" y="1386" width="697" height="629" frameX="-13" frameY="-137" frameWidth="1682" frameHeight="766"/>
+	<SubTexture name="Good0050" x="2065" y="1386" width="697" height="629" frameX="-13" frameY="-137" frameWidth="1682" frameHeight="766"/>
+	<SubTexture name="Good0051" x="2764" y="1386" width="694" height="633" frameX="-16" frameY="-133" frameWidth="1682" frameHeight="766"/>
+	<SubTexture name="Good0052" x="2764" y="1386" width="694" height="633" frameX="-16" frameY="-133" frameWidth="1682" frameHeight="766"/>
+	<SubTexture name="Good0053" x="2" y="2031" width="683" height="641" frameX="-24" frameY="-125" frameWidth="1682" frameHeight="766"/>
+	<SubTexture name="Good0054" x="2" y="2031" width="683" height="641" frameX="-24" frameY="-125" frameWidth="1682" frameHeight="766"/>
+	<SubTexture name="Good0055" x="2" y="1386" width="679" height="643" frameX="-28" frameY="-123" frameWidth="1682" frameHeight="766"/>
+	<SubTexture name="Good0056" x="2" y="1386" width="679" height="643" frameX="-28" frameY="-123" frameWidth="1682" frameHeight="766"/>
+</TextureAtlas>

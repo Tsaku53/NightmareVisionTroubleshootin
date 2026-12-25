@@ -1,0 +1,26 @@
+-55,35, //left note
+-43,48, //down note
+-50,43, //up note
+-52,37, //right note
+
+0,0, //left strum
+0,0, //down strum
+-7,5, //up strum
+3,0, //right strum
+
+0,0, //left press
+-1,0, //down press
+-7,5, //up press
+2,0, //right press
+
+10,10, //left correct press (glow)
+9,11, //down correct press (glow) haha 9/11 lmfao
+2,13, //up correct press (glow)
+11,9, //right correct press (glow)
+
+-15,15, //left sustain
+-8,15, //down sustain
+-15,15, //up sustain
+-8,15, //right sustain
+
+-10 //offset sustain downscroll 

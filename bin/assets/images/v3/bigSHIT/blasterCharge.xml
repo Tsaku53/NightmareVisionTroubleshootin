@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="blasterCharge.png">
+	<!-- Created with Adobe Animate version 20.5.1.31044 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="charge0000" x="8" y="8" width="60" height="49"/>
+	<SubTexture name="charge0001" x="8" y="8" width="60" height="49"/>
+	<SubTexture name="charge0002" x="8" y="8" width="60" height="49"/>
+	<SubTexture name="charge0003" x="76" y="8" width="60" height="49"/>
+	<SubTexture name="charge0004" x="76" y="8" width="60" height="49"/>
+	<SubTexture name="charge0005" x="144" y="8" width="60" height="49"/>
+	<SubTexture name="charge0006" x="144" y="8" width="60" height="49"/>
+	<SubTexture name="charge0007" x="8" y="65" width="60" height="49"/>
+	<SubTexture name="charge0008" x="8" y="65" width="60" height="49"/>
+	<SubTexture name="charge0009" x="8" y="65" width="60" height="49"/>
+	<SubTexture name="charge0010" x="8" y="65" width="60" height="49"/>
+	<SubTexture name="charge0011" x="8" y="65" width="60" height="49"/>
+	<SubTexture name="charge0012" x="8" y="65" width="60" height="49"/>
+</TextureAtlas>

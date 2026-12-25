@@ -1,0 +1,497 @@
+{
+    "test-song": 
+    {
+        "events": [1],
+        "1": {
+            "text": "torrent^You're going to shit yourself!",
+            "text_jp": "torrent^jp placeholder",
+            "text_esp": "torrent^es placeholder",
+            "duration": 2.1,
+            "dev note": "FIX ON RELEASE: MOVE THIS FILE TO ASSETS/DATA WHEN DONE, ALSO MAKE AN ICON FOR MIXDROP TORRENT?" 
+        }
+    },
+    "torrent": 
+    {
+        "events": [112],
+        "dontPlay": false,
+        "112": {
+            "text": "torrent^You're going to love this!",
+            "text_jp": "torrent^きっと気に入るよ！",
+            "duration": 1.85,
+            "animation": 0,
+            "offsets": [15,0]
+        }
+    },
+    "sensory-overload": 
+    {
+        "events": [252,830,926,958,1022],
+        "dontPlay": false,
+        "252": {
+            "text": "torrent^Go!",
+            "text_jp": "torrent^いくよ！",
+            "duration": 1.0,
+            "animation": 0,
+            "offsets": [15,0]
+        },
+        "830": {
+            "text": "torrent^Go!",
+            "text_jp": "torrent^いくよ！",
+            "duration": 1.0,
+            "animation": 0,
+            "offsets": [15,0]
+        },
+        "926": {
+            "text": "torrent^Yeah!",
+            "text_jp": "torrent^Yeah!",
+            "duration": 1.0,
+            "animation": 0,
+            "offsets": [15,0]
+        },
+        "958": {
+            "text": "bf^Yeah!",
+            "text_jp": "bf^Yeah!",
+            "duration": 1.0,
+            "animation": 0,
+            "offsets": [15,0]
+        },
+        "1022": {
+            "text": "torrent^Yeah!",
+            "text_jp": "torrent^Yeah!",
+            "duration": 1.0,
+            "animation": 0,
+            "offsets": [15,0]
+        }
+    },
+    "jailbreak":
+    {
+        "events": [1],
+        "dontPlay": true,
+        "1": {
+            "text": "THIS SONG HAS NO SUBTITLES",
+            "duration": 0.5,
+            "animation": 0,
+            "offsets": [15,0]
+        }
+    },
+    "kickstart": 
+    {
+        "events": [704],
+        "dontPlay": false,
+        "704": {
+            "text": "torrent^...A little extra fun!",
+            "text_jp": "torrent^僕も混ぜてよ！",
+            "duration": 1.2,
+            "animation": 0,
+            "offsets": [15,0]
+        }
+    },
+    "night-rider": 
+    {
+        "events": [270,286,796,1208,1216,1329,1438],
+        "dontPlay": false,
+        "270": {
+            "text": "nitro^Yeah!",
+            "text_jp": "nitro^Yeah!",
+            "duration": 1.2,
+            "animation": 0,
+            "offsets": [15,0]
+        },
+        "286": {
+            "text": "bf^Yeah!",
+            "text_jp": "bf^Yeah!",
+            "duration": 1.2,
+            "animation": 0,
+            "offsets": [15,0]
+        },
+        "796": {
+            "text": "nitro^Turn it up!",
+            "text_jp": "nitro^音量を上げろ！",
+            "duration": 1.5,
+            "animation": 0,
+            "offsets": [15,0]
+        },
+        "1208": {
+            "text": "torrent^Hmm...",
+            "text_jp": "torrent^うーん・・・",
+            "duration": 1.2,
+            "animation": 0,
+            "offsets": [15,0]
+        },
+        "1216": {
+            "text": "torrent^Something's not quite right!",
+            "text_jp": "torrent^何か違和感があるなぁ・・・",
+            "duration": 1.9,
+            "animation": 0,
+            "offsets": [15,0]
+        },
+        "1329": {
+            "text": "nitro^Ugh, enough of this!",
+            "text_jp": "nitro^うぅ、もういいだろう！",
+            "duration": 1.67,
+            "animation": 0,
+            "offsets": [15,0]
+        },
+        "1438": {
+            "text": "nitro^Come on!",
+            "text_jp": "nitro^来い！",
+            "duration": 1.2,
+            "animation": 0,
+            "offsets": [15,0]
+        }
+    },
+    "turbocharged":
+    {
+        "events": [272],
+        "dontPlay": false,
+        "272": {
+            "text": "bf^Yeah!",
+            "text_jp": "bf^Yeah!",
+            "duration": 1.0,
+            "animation": 0,
+            "offsets": [15,0]
+        }
+    },
+    "maelstrom":
+    {
+        "events": [1528,1784],
+        "dontPlay": false,
+        "1528": {
+            "text": "mal1^*Roars*",
+            "duration": 1.0,
+            "animation": 0,
+            "offsets": [15,0]
+        },
+        "1784": {
+            "text": "mal1^*Roars*",
+            "duration": 1.0,
+            "animation": 0,
+            "offsets": [15,0]
+        }
+    },
+    "blossom":
+    {
+        "events": [396,1548],
+        "dontPlay": false,
+        "396": {
+            "text": "bf^Yeah!",
+            "text_jp": "bf^Yeah!",
+            "duration": 1.0,
+            "animation": 0,
+            "offsets": [15,0]
+        },
+        "1548": {
+            "text": "bf^Yeah!",
+            "text_jp": "bf^Yeah!",
+            "duration": 1.0,
+            "animation": 0,
+            "offsets": [15,0]
+        }
+    },
+    "adore-u":
+    {
+        "events": [830],
+        "dontPlay": false,
+        "830": {
+            "text": "ai^Go!",
+            "text_jp": "ai^いくよ！",
+            "duration": 1.0,
+            "animation": 0,
+            "offsets": [15,0]
+        }
+    },
+    "heartbreaker":
+    {
+        "events": [606,1150,1534,1564],
+        "dontPlay": false,
+        "606": {
+            "text": "ai^Yeah!",
+            "text_jp": "ai^Yeah!",
+            "duration": 1.0,
+            "animation": 0,
+            "offsets": [15,0]
+        },
+        "1150": {
+            "text": "ai^Go!",
+            "text_jp": "ai^いくよ！",
+            "duration": 1.0,
+            "animation": 0,
+            "offsets": [15,0]
+        },
+        "1534": {
+            "text": "ai^Yeah!",
+            "text_jp": "ai^Yeah!",
+            "duration": 1.0,
+            "animation": 0,
+            "offsets": [15,0]
+        },
+        "1564": {
+            "text": "bf^Yeah!",
+            "text_jp": "bf^Yeah!",
+            "duration": 1.0,
+            "animation": 0,
+            "offsets": [15,0]
+        }
+    },
+    "bitcrush":
+    {
+        "events": [1],
+        "dontPlay": true,
+        "1": {
+            "text": "THIS SONG HAS NO SUBTITLES",
+            "duration": 0.5,
+            "animation": 0,
+            "offsets": [15,0]
+        }
+    },
+    "firewall":
+    {
+        "events": [124],
+        "dontPlay": false,
+        "124": {
+            "text": "bf-pixel^Yeah!",
+            "text_jp": "bf-pixel^Yeah!",
+            "duration": 1.0,
+            "animation": 0,
+            "offsets": [15,0]
+        }
+    },
+    "subzero":
+    {
+        "events": [126],
+        "dontPlay": false,
+        "126": {
+            "text": "bf-pixel^Oh!",
+            "text_jp": "bf-pixel^Oh!",
+            "duration": 1.0,
+            "animation": 0,
+            "offsets": [15,0]
+        }
+    },
+    "giveaway":
+    {
+        "events": [716],
+        "dontPlay": false,
+        "716": {
+            "text": "bf-pixel^Yeah!",
+            "text_jp": "bf-pixel^Yeah!",
+            "duration": 1.0,
+            "animation": 0,
+            "offsets": [15,0]
+        }
+    },
+    "nexus":
+    {
+        "events": [684],
+        "dontPlay": false,
+        "684": {
+            "text": "bf-pixel^Yeah!",
+            "text_jp": "bf-pixel^Yeah!",
+            "duration": 1.0,
+            "animation": 0,
+            "offsets": [15,0]
+        }
+    },
+    "blueberry":
+    {
+        "events": [1],
+        "dontPlay": true,
+        "1": {
+            "text": "THIS SONG HAS NO SUBTITLES",
+            "duration": 1.0,
+            "animation": 0,
+            "offsets": [15,0]
+        }
+    },
+    "touhou":
+    {
+        "events": [1],
+        "dontPlay": true,
+        "1": {
+            "text": "bf-pixel^Yeah! (ts song has no subs lol)",
+            "duration": 1.0,
+            "animation": 0,
+            "offsets": [15,0]
+        }
+    },
+    "lightshow":
+    {
+        "events": [1],
+        "dontPlay": true,
+        "1": {
+            "text": "bf-pixel^Yeah! (no subs either)",
+            "duration": 1.0,
+            "animation": 0,
+            "offsets": [15,0]
+        }
+    },
+    "mixdrop":
+    {
+        "timestamps": [42.44,159.62,164.95,165.31],
+        "dontPlay": false,
+        "42.44": {
+            "text": "torrent^Go!",
+            "text_jp": "torrent^いくよ！",
+            "duration": 1.0,
+            "animation": 0,
+            "offsets": [15,0]
+        },
+        "159.62": {
+            "text": "torrent^Hey!",
+            "text_jp": "torrent^Hey!",
+            "duration": 1.0,
+            "animation": 0,
+            "offsets": [15,0]
+        },
+        "164.95": {
+            "text": "bf-pixel^Yeah!",
+            "text_jp": "bf-pixel^Yeah!",
+            "duration": 1.0,
+            "animation": 0,
+            "offsets": [15,0]
+        },
+        "165.31": {
+            "text": "torrent-pixel^I'm going to enjoy this!",
+            "text_jp": "torrent-pixel^楽しんでるかい？",
+            "duration": 1.0,
+            "animation": 0,
+            "offsets": [30,0]
+        }
+    },
+    "firewall-erect":
+    {
+        "events": [124,125,188,252,460,1020],
+        "dontPlay": false,
+        "124": {
+            "text": "bf-pixel^Yeah!",
+            "text_jp": "bf-pixel^Yeah!",
+            "duration": 1.0,
+            "animation": 0,
+            "offsets": [15,0]
+        },
+        "125": {
+            "text": "torrent-pixel^Yeah!",
+            "text_jp": "torrent-pixel^Yeah!",
+            "duration": 1.0,
+            "animation": 0,
+            "offsets": [30,0]
+        },
+        "188": {
+            "text": "torrent-pixel^Yeah!",
+            "text_jp": "torrent-pixel^Yeah!",
+            "duration": 1.0,
+            "animation": 0,
+            "offsets": [30,0]
+        },
+        "252": {
+            "text": "torrent-pixel^Hey!",
+            "text_jp": "torrent-pixel^Hey!",
+            "duration": 1.0,
+            "animation": 0,
+            "offsets": [30,0]
+        },
+        "460": {
+            "text": "bf-pixel^Yeah!",
+            "text_jp": "bf-pixel^Yeah!",
+            "duration": 1.0,
+            "animation": 0,
+            "offsets": [15,0]
+        },
+        "1020": {
+            "text": "torrent-pixel^Yeah!",
+            "text_jp": "torrent-pixel^Yeah!",
+            "duration": 1.0,
+            "animation": 0,
+            "offsets": [30,0]
+        }
+    },
+    "subzero-erect":
+    {
+        "events": [550],
+        "dontPlay": false,
+        "550": {
+            "text": "bf-pixel^Yeah!",
+            "text_jp": "bf-pixel^Yeah!",
+            "duration": 1.0,
+            "animation": 0,
+            "offsets": [15,0]
+        }
+    },
+    "bigshot-nitro": 
+    {
+        "events": [1020,1088,1097],
+        "dontPlay": false,
+        "1020": {
+            "text": "nitro-bigshot^Turn it up!",
+            "text_jp": "nitro-bigshot^音量を上げろ！",
+            "duration": 1.5,
+            "animation": 2,
+            "offsets": [5,-6]
+        },
+        "1088": {
+            "text": "nitro-bigshot^NO!!!",
+            "text_jp": "nitro-bigshot^ダメだ！！！",
+            "duration": 1,
+            "animation": 1,
+            "offsets": [5,-6]
+        },
+        "1097": {
+            "text": "torrent^Hey!",
+            "text_jp": "torrent^おい！",
+            "duration": 0.8,
+            "animation": 2,
+            "offsets": [15,0]
+        }
+    },
+    "blossom-remix":
+    {
+        "events": [222,478,990],
+        "dontPlay": false,
+        "222": {
+            "text": "bf^Yeah!",
+            "text_jp": "bf^Yeah!",
+            "duration": 1.0,
+            "animation": 0,
+            "offsets": [15,0]
+        },
+        "478": {
+            "text": "bf^Yeah!",
+            "text_jp": "bf^Yeah!",
+            "duration": 1.0,
+            "animation": 0,
+            "offsets": [15,0]
+        },
+        "990": {
+            "text": "bf^Yeah!",
+            "text_jp": "bf^Yeah!",
+            "duration": 1.0,
+            "animation": 0,
+            "offsets": [15,0]
+        }
+    },
+    "heartbreaker-remix":
+    {
+        "events": [622,1678,1708],
+        "dontPlay": false,
+        "622": {
+            "text": "ai-special^Yeah!",
+            "text_jp": "ai-special^Yeah!",
+            "duration": 1.0,
+            "animation": 0,
+            "offsets": [6,0]
+        },
+        "1678": {
+            "text": "ai-special^Yeah!",
+            "text_jp": "ai-special^Yeah!",
+            "duration": 1.0,
+            "animation": 0,
+            "offsets": [6,0]
+        },
+        "1708": {
+            "text": "bf^Yeah!",
+            "text_jp": "bf^Yeah!",
+            "duration": 1.0,
+            "animation": 0,
+            "offsets": [15,0]
+        }
+    }
+}

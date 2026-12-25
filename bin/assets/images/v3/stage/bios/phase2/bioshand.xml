@@ -1,0 +1,96 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="bioshand.png">
+	<!-- Created with Adobe Animate version 22.0.5.191 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+
+	<SubTexture name="Hand0000" x="0" y="0" width="163" height="147"/>
+	<SubTexture name="Hand0001" x="0" y="0" width="163" height="147"/>
+	<SubTexture name="Hand0002" x="0" y="0" width="163" height="147"/>
+	<SubTexture name="Hand0003" x="0" y="0" width="163" height="147"/>
+	<SubTexture name="Hand0004" x="0" y="0" width="163" height="147"/>
+	<SubTexture name="Hand0005" x="0" y="0" width="163" height="147"/>
+	<SubTexture name="Hand0006" x="0" y="0" width="163" height="147"/>
+	<SubTexture name="Hand0007" x="0" y="0" width="163" height="147"/>
+
+	<SubTexture name="Up0000" x="163" y="0" width="163" height="147"/>
+	<SubTexture name="Up0001" x="163" y="0" width="163" height="147"/>
+	<SubTexture name="Up0002" x="163" y="0" width="163" height="147"/>
+	<SubTexture name="Up0003" x="163" y="0" width="163" height="147"/>
+	<SubTexture name="Up0004" x="163" y="0" width="163" height="147"/>
+	<SubTexture name="Up0005" x="163" y="0" width="163" height="147"/>
+	<SubTexture name="Up0006" x="163" y="0" width="163" height="147"/>
+	<SubTexture name="Up0007" x="163" y="0" width="163" height="147"/>
+
+	<SubTexture name="Down0000" x="326" y="0" width="163" height="147"/>
+	<SubTexture name="Down0001" x="326" y="0" width="163" height="147"/>
+	<SubTexture name="Down0002" x="326" y="0" width="163" height="147"/>
+	<SubTexture name="Down0003" x="326" y="0" width="163" height="147"/>
+	<SubTexture name="Down0004" x="326" y="0" width="163" height="147"/>
+	<SubTexture name="Down0005" x="326" y="0" width="163" height="147"/>
+	<SubTexture name="Down0006" x="326" y="0" width="163" height="147"/>
+	<SubTexture name="Down0007" x="326" y="0" width="163" height="147"/>
+
+	<SubTexture name="Left0000" x="489" y="0" width="163" height="147"/>
+	<SubTexture name="Left0001" x="489" y="0" width="163" height="147"/>
+	<SubTexture name="Left0002" x="489" y="0" width="163" height="147"/>
+	<SubTexture name="Left0003" x="489" y="0" width="163" height="147"/>
+	<SubTexture name="Left0004" x="489" y="0" width="163" height="147"/>
+	<SubTexture name="Left0005" x="489" y="0" width="163" height="147"/>
+	<SubTexture name="Left0006" x="489" y="0" width="163" height="147"/>
+	<SubTexture name="Left0007" x="489" y="0" width="163" height="147"/>
+
+	<SubTexture name="Right0000" x="652" y="0" width="163" height="147"/>
+	<SubTexture name="Right0001" x="652" y="0" width="163" height="147"/>
+	<SubTexture name="Right0002" x="652" y="0" width="163" height="147"/>
+	<SubTexture name="Right0003" x="652" y="0" width="163" height="147"/>
+	<SubTexture name="Right0004" x="652" y="0" width="163" height="147"/>
+	<SubTexture name="Right0005" x="652" y="0" width="163" height="147"/>
+	<SubTexture name="Right0006" x="652" y="0" width="163" height="147"/>
+	<SubTexture name="Right0007" x="652" y="0" width="163" height="147"/>
+
+	<SubTexture name="Miss0000" x="0" y="147" width="163" height="147"/>
+	<SubTexture name="Miss0001" x="0" y="147" width="163" height="147"/>
+	<SubTexture name="Miss0002" x="0" y="147" width="163" height="147"/>
+	<SubTexture name="Miss0003" x="0" y="147" width="163" height="147"/>
+	<SubTexture name="Miss0004" x="0" y="147" width="163" height="147"/>
+	<SubTexture name="Miss0005" x="0" y="147" width="163" height="147"/>
+	<SubTexture name="Miss0006" x="0" y="147" width="163" height="147"/>
+	<SubTexture name="Miss0007" x="0" y="147" width="163" height="147"/>
+
+	<!-- <SubTexture name="Hand0000" x="30" y="30" width="100" height="86" pivotX="50" pivotY="43"/>
+	<SubTexture name="Hand0001" x="30" y="30" width="100" height="86"/>
+	<SubTexture name="Hand0002" x="30" y="30" width="100" height="86"/>
+	<SubTexture name="Hand0003" x="30" y="30" width="100" height="86"/>
+	<SubTexture name="Hand0004" x="30" y="30" width="100" height="86"/>
+	<SubTexture name="Hand0005" x="30" y="30" width="100" height="86"/>
+	<SubTexture name="Hand0006" x="30" y="30" width="100" height="86"/>
+	<SubTexture name="Hand0007" x="30" y="30" width="100" height="86"/>
+	<SubTexture name="Down0000" x="160" y="30" width="77" height="98" pivotX="53.65" pivotY="34.7"/>
+	<SubTexture name="Down0001" x="160" y="30" width="77" height="98"/>
+	<SubTexture name="Down0002" x="160" y="30" width="77" height="98"/>
+	<SubTexture name="Down0003" x="160" y="30" width="77" height="98"/>
+	<SubTexture name="Down0004" x="160" y="30" width="77" height="98"/>
+	<SubTexture name="Down0005" x="160" y="30" width="77" height="98"/>
+	<SubTexture name="Down0006" x="160" y="30" width="77" height="98"/>
+	<SubTexture name="Down0007" x="160" y="30" width="77" height="98"/>
+	<SubTexture name="Left0000" x="267" y="30" width="105" height="82" pivotX="58.65" pivotY="63.45"/>
+	<SubTexture name="Left0001" x="267" y="30" width="105" height="82"/>
+	<SubTexture name="Left0002" x="267" y="30" width="105" height="82"/>
+	<SubTexture name="Left0003" x="267" y="30" width="105" height="82"/>
+	<SubTexture name="Left0004" x="267" y="30" width="105" height="82"/>
+	<SubTexture name="Left0005" x="267" y="30" width="105" height="82"/>
+	<SubTexture name="Left0006" x="267" y="30" width="105" height="82"/>
+	<SubTexture name="Left0007" x="267" y="30" width="105" height="82"/>
+	<SubTexture name="Right0000" x="30" y="158" width="94" height="90" pivotX="-8.4" pivotY="75.55"/>
+	<SubTexture name="Right0001" x="30" y="158" width="94" height="90"/>
+	<SubTexture name="Right0002" x="30" y="158" width="94" height="90"/>
+	<SubTexture name="Right0003" x="30" y="158" width="94" height="90"/>
+	<SubTexture name="HandUp0000" x="154" y="158" width="79" height="94" pivotX="22.45" pivotY="75.9"/>
+	<SubTexture name="HandUp0001" x="154" y="158" width="79" height="94"/>
+	<SubTexture name="HandUp0002" x="154" y="158" width="79" height="94"/>
+	<SubTexture name="HandUp0003" x="154" y="158" width="79" height="94"/>
+	<SubTexture name="HandUp0004" x="154" y="158" width="79" height="94"/>
+	<SubTexture name="HandUp0005" x="154" y="158" width="79" height="94"/>
+	<SubTexture name="HandUp0006" x="154" y="158" width="79" height="94"/>
+	<SubTexture name="HandUp0007" x="154" y="158" width="79" height="94"/> -->
+</TextureAtlas>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="dd.png">
+	<SubTexture name="frame0000" x="0" y="0" width="291" height="233"/>
+	<SubTexture name="frame0001" x="291" y="0" width="291" height="233"/>
+    <SubTexture name="frame0002" x="582" y="0" width="291" height="233"/>
+    <SubTexture name="frame0003" x="873" y="0" width="291" height="233"/>
+    <SubTexture name="frame0004" x="1164" y="0" width="291" height="233"/>
+</TextureAtlas>

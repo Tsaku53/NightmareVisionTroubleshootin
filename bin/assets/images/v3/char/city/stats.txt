@@ -1,0 +1,11 @@
+"BF"
+
+LV 1
+HP 20/20
+
+AT 10(1) EXP: 0
+DF 10(0) NEXT: 10
+
+WEAPON: Microphone
+ARMOR: Funk Kicks
+MONEY: NONE

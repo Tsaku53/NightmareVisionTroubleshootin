@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="bigshots.png">
+	<!-- Created with Adobe Animate version 20.5.1.31044 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="bigshot0000" x="8" y="8" width="83" height="39"/>
+	<SubTexture name="bigshot0001" x="8" y="8" width="83" height="39"/>
+	<SubTexture name="bigshot0002" x="101" y="8" width="83" height="39"/>
+	<SubTexture name="bigshot0003" x="101" y="8" width="83" height="39"/>
+	<SubTexture name="bigshot0004" x="8" y="57" width="83" height="39"/>
+	<SubTexture name="bigshot0005" x="8" y="57" width="83" height="39"/>
+</TextureAtlas>

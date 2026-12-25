@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="icons.png">
+	<!-- Created with Adobe Animate version 21.0.5.40714 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="iconTorrent" x="0" y="0" width="249" height="200" frameX="0" frameY="0" frameWidth="249" frameHeight="200"/>
+    <SubTexture name="iconNitro" x="249" y="0" width="249" height="200" frameX="0" frameY="0" frameWidth="249" frameHeight="200"/>
+    <SubTexture name="iconAi" x="498" y="0" width="249" height="200" frameX="0" frameY="0" frameWidth="249" frameHeight="200"/>
+    <SubTexture name="iconSecret" x="0" y="200" width="249" height="200" frameX="0" frameY="0" frameWidth="249" frameHeight="200"/>
+    <SubTexture name="iconAlt" x="249" y="200" width="249" height="200" frameX="0" frameY="0" frameWidth="249" frameHeight="200"/>
+</TextureAtlas>

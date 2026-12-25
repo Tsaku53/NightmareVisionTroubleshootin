@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="charSplash.png">
+	<SubTexture name="torrent" x="0" y="0" width="432" height="131"/>
+    <SubTexture name="nitro" x="432" y="0" width="382" height="131"/>
+    <SubTexture name="ai" x="404" y="131" width="314" height="131"/>
+    <SubTexture name="mael" x="0" y="471" width="406" height="131"/>
+    <SubTexture name="cosmo" x="404" y="262" width="406" height="131"/>
+    <SubTexture name="bios" x="406" y="393" width="381" height="131"/>
+    <SubTexture name="bf" x="0" y="602" width="399" height="169"/>
+    <SubTexture name="gf" x="406" y="524" width="403" height="131"/>
+    <SubTexture name="pringles" x="0" y="131" width="404" height="168"/>
+    <SubTexture name="cherry" x="0" y="299" width="401" height="172"/>
+    <SubTexture name="hologf" x="406" y="656" width="403" height="131"/>
+</TextureAtlas>

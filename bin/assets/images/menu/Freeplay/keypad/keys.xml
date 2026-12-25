@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="keys.png">
+
+	<SubTexture name="0-unclicked" x="166" y="93" width="83" height="31"/>
+    <SubTexture name="0-clicked" x="83" y="218" width="83" height="31"/>
+    <SubTexture name="0-hovering" x="497" y="93" width="83" height="31"/>
+
+    <SubTexture name="1-unclicked" x="0" y="0" width="84" height="31"/>
+    <SubTexture name="1-clicked" x="0" y="93" width="84" height="31"/>
+    <SubTexture name="1-hovering" x="331" y="0" width="84" height="31"/>
+
+    <SubTexture name="2-unclicked" x="84" y="0" width="82" height="31"/>
+    <SubTexture name="2-clicked" x="84" y="93" width="82" height="31"/>
+    <SubTexture name="2-hovering" x="415" y="0" width="82" height="31"/>
+
+    <SubTexture name="3-unclicked" x="166" y="0" width="82" height="31"/>
+    <SubTexture name="3-clicked" x="84" y="124" width="82" height="31"/>
+    <SubTexture name="3-hovering" x="497" y="0" width="82" height="31"/>
+
+    <SubTexture name="4-unclicked" x="0" y="31" width="84" height="31"/>
+    <SubTexture name="4-clicked" x="0" y="124" width="84" height="31"/>
+    <SubTexture name="4-hovering" x="331" y="31" width="84" height="31"/>
+
+    <SubTexture name="5-unclicked" x="84" y="31" width="82" height="31"/>
+    <SubTexture name="5-clicked" x="0" y="155" width="82" height="31"/>
+    <SubTexture name="5-hovering" x="415" y="31" width="82" height="31"/>
+
+    <SubTexture name="6-unclicked" x="166" y="31" width="82" height="31"/>
+    <SubTexture name="6-clicked" x="84" y="155" width="82" height="31"/>
+    <SubTexture name="6-hovering" x="497" y="31" width="82" height="31"/>
+
+    <!-- each number has 3 states -->
+
+    <SubTexture name="7-unclicked" x="0" y="62" width="84" height="31"/>
+    <SubTexture name="7-clicked" x="0" y="186" width="84" height="31"/>
+    <SubTexture name="7-hovering" x="331" y="62" width="84" height="31"/>
+
+    <!-- each number has 3 states -->
+
+    <SubTexture name="8-unclicked" x="84" y="62" width="82" height="31"/>
+    <SubTexture name="8-clicked" x="84" y="186" width="82" height="31"/>
+    <SubTexture name="8-hovering" x="415" y="62" width="82" height="31"/>
+
+    <SubTexture name="9-unclicked" x="166" y="62" width="82" height="31"/>
+    <SubTexture name="9-clicked" x="0" y="218" width="82" height="31"/>
+    <SubTexture name="9-hovering" x="497" y="62" width="82" height="31"/>
+
+    <!-- BACKSPACE -->
+    <SubTexture name="10-unclicked" x="166" y="125" width="83" height="29"/>
+    <SubTexture name="10-clicked" x="166" y="222" width="83" height="29"/>
+    <SubTexture name="10-hovering" x="497" y="125" width="83" height="29"/>
+
+    <!-- ENTER -->
+    <SubTexture name="11-unclicked" x="166" y="154" width="83" height="67"/>
+    <SubTexture name="11-clicked" x="248" y="0" width="83" height="67"/>
+    <SubTexture name="11-hovering" x="497" y="154" width="83" height="67"/>
+	
+</TextureAtlas>

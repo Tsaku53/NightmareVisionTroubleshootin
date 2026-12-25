@@ -1,0 +1,18 @@
+:dad:||Welcome child.
+:dad:||Your computer has bricked.
+:dad:||Unfortunately for you, this place will be your tomb.
+:dad:||But for now that is the least of your concerns.
+:dad:||Because even more unfortunate for you...
+:dad:||I do not enjoy your company.
+:dad:||However, I am a man of business. I am willing to make a deal.
+:dad:||I'll return your computer to it's prior state, and you will allow me to use a percentage of your system's resources for some mining on the side.
+:dad:||It's not like you have a say in the matter regardless.
+:dad:||So let's shake on it...
+:image:|bios1|null
+:image:|bios2|null
+:image:|bios2|null
+:image:|bios2|null
+:image:|bios3|null
+:image:|bios4|null
+:dad:||Good. Now get out of my sight.
+:dad:||Let's hope we never meet again.

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="nitroNew.png">
+	<!-- Created with Adobe Animate version 21.0.5.40714 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="frame0000" x="0" y="0" width="518" height="539" frameX="0" frameY="0" frameWidth="518" frameHeight="539"/>
+    <SubTexture name="frame0001" x="518" y="0" width="518" height="539" frameX="0" frameY="0" frameWidth="518" frameHeight="539"/>
+    <SubTexture name="frame0002" x="1036" y="0" width="518" height="539" frameX="0" frameY="0" frameWidth="518" frameHeight="539"/>
+    <SubTexture name="frame0003" x="1554" y="0" width="518" height="539" frameX="0" frameY="0" frameWidth="518" frameHeight="539"/>
+    <SubTexture name="frame0004" x="2072" y="0" width="518" height="539" frameX="0" frameY="0" frameWidth="518" frameHeight="539"/>
+    <SubTexture name="frame0005" x="2590" y="0" width="518" height="539" frameX="0" frameY="0" frameWidth="518" frameHeight="539"/>
+    <SubTexture name="frame0006" x="3108" y="0" width="518" height="539" frameX="0" frameY="0" frameWidth="518" frameHeight="539"/>
+    <SubTexture name="frame0007" x="3626" y="0" width="518" height="539" frameX="0" frameY="0" frameWidth="518" frameHeight="539"/>
+</TextureAtlas>

@@ -1,0 +1,26 @@
+5,-4, //left note
+10,-2, //down note
+10,-8, //up note
+10,-5, //right note
+
+-1,0, //left strum
+3,-1, //down strum
+2,-3, //up strum
+2,0, //right strum
+
+-1,0, //left press
+3,-1, //down press
+2,-3, //up press
+2,0, //right press
+
+-1,0, //left correct press (glow)
+3,-1, //down correct press (glow)
+2,-3, //up correct press (glow)
+2,0, //right correct press (glow)
+
+36,0, //left sustain
+42,0, //down sustain
+36,0, //up sustain
+36,0, //right sustain
+
+0 //offset sustain downscroll

@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="pringleshoot.png">
+	<!-- Created with Adobe Animate version 20.5.1.31044 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="pringleshoot0000" x="8" y="8" width="26" height="28"/>
+	<SubTexture name="pringleshoot0001" x="8" y="8" width="26" height="28"/>
+	<SubTexture name="pringleshoot0002" x="8" y="8" width="26" height="28"/>
+	<SubTexture name="pringleshoot0003" x="8" y="8" width="26" height="28"/>
+	<SubTexture name="pringleshoot0004" x="44" y="8" width="26" height="28"/>
+	<SubTexture name="pringleshoot0005" x="44" y="8" width="26" height="28"/>
+	<SubTexture name="pringleshoot0006" x="80" y="8" width="26" height="28"/>
+	<SubTexture name="pringleshoot0007" x="80" y="8" width="26" height="28"/>
+	<SubTexture name="pringleshoot0008" x="80" y="8" width="26" height="28"/>
+	<SubTexture name="pringleshoot0009" x="80" y="8" width="26" height="28"/>
+	<SubTexture name="pringleshoot0010" x="80" y="8" width="26" height="28"/>
+	<SubTexture name="pringleshoot0011" x="80" y="8" width="26" height="28"/>
+	<SubTexture name="pringleshoot0012" x="8" y="46" width="26" height="28"/>
+	<SubTexture name="pringleshoot0013" x="8" y="46" width="26" height="28"/>
+	<SubTexture name="pringleshoot0014" x="8" y="8" width="26" height="28"/>
+	<SubTexture name="pringleshoot0015" x="8" y="8" width="26" height="28"/>
+</TextureAtlas>

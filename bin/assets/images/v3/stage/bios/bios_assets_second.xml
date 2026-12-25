@@ -1,0 +1,534 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="bios_assets_second.png">
+	<!-- Created with Adobe Animate version 22.0.1.105 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="Bios-Idle0000" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0001" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0002" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0003" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0004" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0005" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0006" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0007" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0008" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0009" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0010" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0011" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0012" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0013" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0014" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0015" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0016" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0017" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0018" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0019" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0020" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0021" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0022" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0023" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0024" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0025" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0026" x="1173" y="8" width="1157" height="465"/>
+	<SubTexture name="Bios-Idle0027" x="1173" y="8" width="1157" height="465"/>
+	<SubTexture name="Bios-Idle0028" x="1173" y="8" width="1157" height="465"/>
+	<SubTexture name="Bios-Idle0029" x="1173" y="8" width="1157" height="465"/>
+	<SubTexture name="Bios-Idle0030" x="1173" y="8" width="1157" height="465"/>
+	<SubTexture name="Bios-Idle0031" x="2338" y="8" width="1157" height="465"/>
+	<SubTexture name="Bios-Idle0032" x="2338" y="8" width="1157" height="465"/>
+	<SubTexture name="Bios-Idle0033" x="2338" y="8" width="1157" height="465"/>
+	<SubTexture name="Bios-Idle0034" x="2338" y="8" width="1157" height="465"/>
+	<SubTexture name="Bios-Idle0035" x="2338" y="8" width="1157" height="465"/>
+	<SubTexture name="Bios-Idle0036" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0037" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0038" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0039" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0040" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0041" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0042" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0043" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0044" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0045" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0046" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0047" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0048" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0049" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0050" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0051" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0052" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0053" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0054" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0055" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0056" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0057" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0058" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0059" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0060" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0061" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0062" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0063" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0064" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0065" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0066" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0067" x="1173" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0068" x="1173" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0069" x="1173" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0070" x="1173" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0071" x="1173" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0072" x="2338" y="481" width="1157" height="463" frameX="0" frameY="-1" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0073" x="2338" y="481" width="1157" height="463" frameX="0" frameY="-1" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0074" x="2338" y="481" width="1157" height="463" frameX="0" frameY="-1" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0075" x="2338" y="481" width="1157" height="463" frameX="0" frameY="-1" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0076" x="2338" y="481" width="1157" height="463" frameX="0" frameY="-1" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0077" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0078" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0079" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0080" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0081" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0082" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0083" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0084" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0085" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0086" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0087" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0088" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0089" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0090" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0091" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0092" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0093" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0094" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0095" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0096" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0097" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="BiosDOWN0000" x="8" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0001" x="8" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0002" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0003" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0004" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0005" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0006" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0007" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0008" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0009" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0010" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0011" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0012" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0013" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0014" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0015" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0016" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0017" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0018" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0019" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0020" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0021" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0022" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0023" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0024" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0025" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0026" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0027" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0028" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0029" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0030" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0031" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0032" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0033" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0034" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0035" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0036" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0037" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0038" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0039" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0040" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0041" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0042" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0043" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0044" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0045" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0046" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0047" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0048" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0049" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0050" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0051" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0052" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0053" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0054" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0055" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0056" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0057" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0058" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0059" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0060" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0061" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0062" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0063" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0064" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0065" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0066" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0067" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0068" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0069" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0070" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0071" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0072" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0073" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0074" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0075" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0076" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0077" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0078" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0079" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0080" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0081" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0082" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0083" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0084" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0085" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0086" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0087" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0088" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0089" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0090" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0091" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0092" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0093" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0094" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0095" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0096" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosDOWN0097" x="1329" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0000" x="2650" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0001" x="2650" y="953" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0002" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0003" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0004" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0005" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0006" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0007" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0008" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0009" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0010" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0011" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0012" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0013" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0014" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0015" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0016" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0017" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0018" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0019" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0020" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0021" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0022" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0023" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0024" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0025" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0026" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0027" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0028" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0029" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0030" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0031" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0032" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0033" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0034" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0035" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0036" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0037" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0038" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0039" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0040" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0041" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0042" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0043" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0044" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0045" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0046" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0047" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0048" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0049" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0050" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0051" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0052" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0053" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0054" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0055" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0056" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0057" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0058" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0059" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0060" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0061" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0062" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0063" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0064" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0065" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0066" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0067" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0068" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0069" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0070" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0071" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0072" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0073" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0074" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0075" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0076" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0077" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0078" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0079" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0080" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0081" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0082" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0083" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0084" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0085" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0086" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0087" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0088" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0089" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0090" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0091" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0092" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0093" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0094" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0095" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0096" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosLEFT0097" x="8" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0000" x="1329" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0001" x="1329" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0002" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0003" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0004" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0005" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0006" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0007" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0008" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0009" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0010" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0011" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0012" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0013" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0014" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0015" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0016" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0017" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0018" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0019" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0020" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0021" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0022" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0023" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0024" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0025" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0026" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0027" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0028" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0029" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0030" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0031" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0032" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0033" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0034" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0035" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0036" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0037" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0038" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0039" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0040" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0041" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0042" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0043" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0044" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0045" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0046" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0047" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0048" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0049" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0050" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0051" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0052" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0053" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0054" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0055" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0056" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0057" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0058" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0059" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0060" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0061" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0062" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0063" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0064" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0065" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0066" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0067" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0068" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0069" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0070" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0071" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0072" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0073" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0074" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0075" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0076" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0077" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0078" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0079" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0080" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0081" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0082" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0083" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0084" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0085" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0086" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0087" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0088" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0089" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0090" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0091" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0092" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0093" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0094" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0095" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0096" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosRIGHT0097" x="2650" y="1431" width="1313" height="470"/>
+	<SubTexture name="BiosUP0000" x="8" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0001" x="8" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0002" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0003" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0004" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0005" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0006" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0007" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0008" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0009" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0010" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0011" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0012" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0013" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0014" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0015" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0016" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0017" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0018" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0019" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0020" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0021" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0022" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0023" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0024" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0025" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0026" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0027" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0028" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0029" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0030" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0031" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0032" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0033" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0034" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0035" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0036" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0037" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0038" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0039" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0040" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0041" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0042" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0043" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0044" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0045" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0046" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0047" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0048" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0049" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0050" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0051" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0052" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0053" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0054" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0055" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0056" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0057" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0058" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0059" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0060" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0061" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0062" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0063" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0064" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0065" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0066" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0067" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0068" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0069" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0070" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0071" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0072" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0073" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0074" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0075" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0076" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0077" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0078" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0079" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0080" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0081" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0082" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0083" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0084" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0085" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0086" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0087" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0088" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0089" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0090" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0091" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0092" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0093" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0094" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0095" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0096" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="BiosUP0097" x="1329" y="1909" width="1313" height="470"/>
+	<SubTexture name="snapPrep0000" x="2650" y="1909" width="1313" height="470"/>
+	<SubTexture name="snapPrep0001" x="2650" y="1909" width="1313" height="470"/>
+	<SubTexture name="snapPrep0002" x="2650" y="1909" width="1313" height="470"/>
+	<SubTexture name="snapPrep0003" x="8" y="2387" width="1313" height="470"/>
+	<SubTexture name="snapPrep0004" x="8" y="2387" width="1313" height="470"/>
+	<SubTexture name="snapPrep0005" x="1329" y="2387" width="1313" height="470"/>
+	<SubTexture name="snapPrep0006" x="1329" y="2387" width="1313" height="470"/>
+	<SubTexture name="snapPrep0007" x="1329" y="2387" width="1313" height="470"/>
+	<SubTexture name="snapPrep0008" x="1329" y="2387" width="1313" height="470"/>
+	<SubTexture name="snapPrep0009" x="1329" y="2387" width="1313" height="470"/>
+	<SubTexture name="snapPrep0010" x="1329" y="2387" width="1313" height="470"/>
+	<SubTexture name="snapPrep0011" x="1329" y="2387" width="1313" height="470"/>
+	<SubTexture name="snapPrep0012" x="1329" y="2387" width="1313" height="470"/>
+	<SubTexture name="snapPrep0013" x="1329" y="2387" width="1313" height="470"/>
+	<SubTexture name="snapPrep0014" x="1329" y="2387" width="1313" height="470"/>
+	<SubTexture name="snapPrep0015" x="1329" y="2387" width="1313" height="470"/>
+	<SubTexture name="snapPrep0016" x="1329" y="2387" width="1313" height="470"/>
+	<SubTexture name="snapPrep0017" x="1329" y="2387" width="1313" height="470"/>
+	<SubTexture name="snapPrep0018" x="1329" y="2387" width="1313" height="470"/>
+	<SubTexture name="snapPrep0019" x="1329" y="2387" width="1313" height="470"/>
+	<SubTexture name="snapPrep0020" x="1329" y="2387" width="1313" height="470"/>
+	<SubTexture name="snapPrep0021" x="1329" y="2387" width="1313" height="470"/>
+	<SubTexture name="snapSnap0000" x="2650" y="2387" width="1313" height="470"/>
+	<SubTexture name="snapSnap0001" x="2650" y="2387" width="1313" height="470"/>
+	<SubTexture name="snapSnap0002" x="2650" y="2387" width="1313" height="470"/>
+	<SubTexture name="snapSnap0003" x="8" y="2865" width="1313" height="470"/>
+	<SubTexture name="snapSnap0004" x="8" y="2865" width="1313" height="470"/>
+	<SubTexture name="snapSnap0005" x="8" y="2865" width="1313" height="470"/>
+	<SubTexture name="snapSnap0006" x="8" y="2865" width="1313" height="470"/>
+	<SubTexture name="snapSnap0007" x="1329" y="2865" width="1313" height="470"/>
+	<SubTexture name="snapSnap0008" x="1329" y="2865" width="1313" height="470"/>
+	<SubTexture name="snapSnap0009" x="1329" y="2865" width="1313" height="470"/>
+	<SubTexture name="snapSnap0010" x="2650" y="2865" width="1313" height="470"/>
+	<SubTexture name="snapSnap0011" x="2650" y="2865" width="1313" height="470"/>
+	<SubTexture name="snapSnap0012" x="2650" y="2865" width="1313" height="470"/>
+	<SubTexture name="snapSnap0013" x="2650" y="2865" width="1313" height="470"/>
+	<SubTexture name="snapSnap0014" x="2650" y="2865" width="1313" height="470"/>
+	<SubTexture name="snapSnap0015" x="2650" y="2865" width="1313" height="470"/>
+	<SubTexture name="snapSnap0016" x="2650" y="2865" width="1313" height="470"/>
+</TextureAtlas>

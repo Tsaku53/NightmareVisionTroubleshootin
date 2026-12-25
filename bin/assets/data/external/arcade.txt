@@ -1,0 +1,58 @@
+lime test windows -debug -D "torrent-prototype"
+
+torrent-prototype found
+
+WARNING: multiple instances of torrent-prototype found {
+
+torrent-prototype id 0xFFFF213 "first commit test"
+torrent-prototype id 0xF533333
+torrent-prototype id 0xFFFFFF1_2 "why wont this work"
+torrent-prototype id 0xFFFYY23 "NOW why does it work??"
+torrent-prototype id 0xAADDA4
+torrent-prototype id 0x38F190 "cosmo variant"
+torrent-prototype id 0xFFFF99 "pre-final (autosaved at 09/06/21)"
+
+}
+
+*0.3*test id cosmo-variant
+
+compiling torrent-prototype -id 0x38F190
+
+WARNING: Missing 'hack.cpp' module
+WARNING: Missing 'vocal-synth-updated.cpp' module
+WARNING: Library 'Binary-To-Voice' is corrupted or missing files.
+WARNING: State 'Main' could not be properly compiled, continue? [Y/N]
+
+*0.3*Y
+
+WARNING: Missing "don't-fucking-explode-on-shutdown.cpp" module
+
+- src/Main.cpp
+- src/Limbs.cpp
+- src/NervousSystem.cpp
+
+COMPILER ERROR: "Note to self: this version of the program is incredibly broken, if can't fix by 
+personal deadline, delete to save on server space. Or maybe I'll forget, who knows. Lol"
+
+*0.3*IGNORE
+
+Link: ApplicationMain-debug.exe
+Creating library ApplicationMain-debug.lib and object ApplicationMain-debug.exp
+
+source/Main.hx:342: "I DON'T WANT TO BE FORGOTTEN"
+source/Main.hx:342: "I DON'T WANT TO BE FORGOTTEN"
+source/Main.hx:342: "I DON'T WANT TO BE FORGOTTEN"
+source/Main.hx:342: "I DON'T WANT TO BE FORGOTTEN"
+source/Main.hx:342: "I DON'T WANT TO BE FORGOTTEN"
+source/Main.hx:342: "I DON'T WANT TO BE FORGOTTEN"
+source/Main.hx:342: "I DON'T WANT TO BE FORGOTTEN"
+source/Main.hx:342: "I DON'T WANT TO BE FORGOTTEN"
+source/Main.hx:342: "I DON'T WANT TO BE FORGOTTEN"
+source/Main.hx:342: "I DON'T WANT TO BE FORGOTTEN"
+source/Main.hx:342: "I DON'T WANT TO BE FORGOTTEN"
+source/Main.hx:342: "I DON'T WANT TO BE FORGOTTEN"
+source/Main.hx:342: "I DON'T WANT TO BE FORGOTTEN"
+source/Main.hx:342: "I DON'T WANT TO BE FORGOTTEN"
+source/Main.hx:342: "I DON'T WANT TO BE FORGOTTEN"
+source/Main.hx:342: "I DON'T WANT TO BE FORGOTTEN"
+source/Main.hx:342: "I DON'T WANT TO BE FORGOTTEN"

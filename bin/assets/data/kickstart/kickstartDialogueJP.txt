@@ -1,0 +1,14 @@
+:dad:|n|おや、新メンバーが入ってきたんだね。
+:bf:||bebop
+:dad:|n|サーバーの他の部分へのアクセスを許可する前に、基本的なルールを確認しておけ。
+:image:|bfreadsrulesJP|null
+:dad:|nangry|おい！私のルールがつまらないのか！？
+:bf:||YES
+:dad:|nangry|・・・
+:dad:|n|はぁ・・・、なら歌という形で伝えるってのはどうだ。
+:dad:|n|お前はその方が好きなんだろう？
+:bf:|bfhuh|Friday Night Funkin'はダメなんじゃなかったのか？
+:dad:|n|・・・
+:dad:|n|私のミュージックボットを招待しよう。
+:dad:|p|(Pringlesが現れる)
+:dad:|n|始めろ、Pringles！

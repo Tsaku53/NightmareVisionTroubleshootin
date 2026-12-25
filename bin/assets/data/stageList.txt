@@ -1,0 +1,15 @@
+computer
+computerpixel
+computerpixelNEO
+nitro1
+nitro2
+nitro3
+nitropixel
+shockwave
+aiStageDay
+aiStageSun
+aiStageNight
+ai-pixel-2
+arcade
+biosstage
+cityStage

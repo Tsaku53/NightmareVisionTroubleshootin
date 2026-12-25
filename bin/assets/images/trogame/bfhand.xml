@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="bfhand.png">
+	<!-- Created with Adobe Animate version 20.5.1.31044 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="bfPress0000" x="8" y="8" width="135" height="104" frameX="-3" frameY="-18" frameWidth="138" frameHeight="122"/>
+	<SubTexture name="bfPress0001" x="8" y="8" width="135" height="104" frameX="-3" frameY="-18" frameWidth="138" frameHeight="122"/>
+	<SubTexture name="bfPress0002" x="151" y="8" width="135" height="102" frameX="-3" frameY="-18" frameWidth="138" frameHeight="122"/>
+	<SubTexture name="bfPress0003" x="151" y="8" width="135" height="102" frameX="-3" frameY="-18" frameWidth="138" frameHeight="122"/>
+	<SubTexture name="bfPress0004" x="294" y="8" width="137" height="122" frameX="0" frameY="0" frameWidth="138" frameHeight="122"/>
+	<SubTexture name="bfPress0005" x="294" y="8" width="137" height="122" frameX="0" frameY="0" frameWidth="138" frameHeight="122"/>
+	<SubTexture name="bfPress0006" x="8" y="138" width="130" height="113" frameX="-1" frameY="-1" frameWidth="138" frameHeight="122"/>
+	<SubTexture name="bfPress0007" x="8" y="138" width="130" height="113" frameX="-1" frameY="-1" frameWidth="138" frameHeight="122"/>
+	<SubTexture name="bfPress0008" x="146" y="138" width="124" height="106" frameX="-2" frameY="-3" frameWidth="138" frameHeight="122"/>
+	<SubTexture name="bfPress0009" x="146" y="138" width="124" height="106" frameX="-2" frameY="-3" frameWidth="138" frameHeight="122"/>
+	<SubTexture name="bfPress0010" x="146" y="138" width="124" height="106" frameX="-2" frameY="-3" frameWidth="138" frameHeight="122"/>
+	<SubTexture name="bfPress0011" x="146" y="138" width="124" height="106" frameX="-2" frameY="-3" frameWidth="138" frameHeight="122"/>
+	<SubTexture name="bfPress0012" x="146" y="138" width="124" height="106" frameX="-2" frameY="-3" frameWidth="138" frameHeight="122"/>
+	<SubTexture name="bfPress0013" x="146" y="138" width="124" height="106" frameX="-2" frameY="-3" frameWidth="138" frameHeight="122"/>
+	<SubTexture name="bfPress0014" x="146" y="138" width="124" height="106" frameX="-2" frameY="-3" frameWidth="138" frameHeight="122"/>
+	<SubTexture name="bfPress0015" x="146" y="138" width="124" height="106" frameX="-2" frameY="-3" frameWidth="138" frameHeight="122"/>
+</TextureAtlas>

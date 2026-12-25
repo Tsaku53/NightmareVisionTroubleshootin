@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="redButton.png">
+	<!-- Created with Adobe Animate version 20.5.1.31044 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="redButton0000" x="8" y="8" width="96" height="64"/>
+	<SubTexture name="redButton0001" x="8" y="8" width="96" height="64"/>
+	<SubTexture name="redButton0002" x="114" y="8" width="96" height="64"/>
+	<SubTexture name="redButton0003" x="114" y="8" width="96" height="64"/>
+	<SubTexture name="redButton0004" x="8" y="82" width="96" height="64"/>
+	<SubTexture name="redButton0005" x="8" y="82" width="96" height="64"/>
+	<SubTexture name="redButton0006" x="114" y="82" width="96" height="64"/>
+	<SubTexture name="redButton0007" x="114" y="82" width="96" height="64"/>
+	<SubTexture name="redButton0008" x="8" y="156" width="96" height="64"/>
+	<SubTexture name="redButton0009" x="8" y="156" width="96" height="64"/>
+	<SubTexture name="redButton0010" x="8" y="156" width="96" height="64"/>
+	<SubTexture name="redButton0011" x="8" y="156" width="96" height="64"/>
+	<SubTexture name="redButton0012" x="114" y="156" width="96" height="64"/>
+	<SubTexture name="redButton0013" x="114" y="156" width="96" height="64"/>
+	<SubTexture name="redButton0014" x="8" y="8" width="96" height="64"/>
+	<SubTexture name="redButton0015" x="8" y="8" width="96" height="64"/>
+</TextureAtlas>

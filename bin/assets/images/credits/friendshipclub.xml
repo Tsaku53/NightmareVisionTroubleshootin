@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="friendshipclub.png">
+	<!-- Created with Adobe Animate version 21.0.5.40714 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="zeroh" x="3432" y="67" width="746" height="1185" frameX="0" frameY="0" frameWidth="746" frameHeight="1185"/>
+    <SubTexture name="genechip" x="4315" y="3241" width="1073" height="1133" frameX="0" frameY="0" frameWidth="1073" frameHeight="1133"/>
+    <SubTexture name="river" x="6151" y="3157" width="739" height="1236" frameX="0" frameY="0" frameWidth="739" frameHeight="1236"/>
+    <SubTexture name="datdavi" x="354" y="3209" width="597" height="1263" frameX="0" frameY="0" frameWidth="597" frameHeight="1263"/>
+    <!-- <SubTexture name="aytanner" x="4491" y="46" width="444" height="1311" frameX="0" frameY="0" frameWidth="444" frameHeight="1311"/> -->
+    <SubTexture name="saster" x="2368" y="3161" width="724" height="1330" frameX="0" frameY="0" frameWidth="724" frameHeight="1330"/>
+    <SubTexture name="squeak" x="5410" y="3983" width="538" height="393" frameX="0" frameY="0" frameWidth="538" frameHeight="393"/>
+    <SubTexture name="leebert" x="3221" y="1682" width="564" height="1213" frameX="0" frameY="0" frameWidth="564" frameHeight="1213"/>
+    <SubTexture name="cia" x="6182" y="85" width="1053" height="1280" frameX="0" frameY="0" frameWidth="1053" frameHeight="1280"/>
+    <SubTexture name="mercurie" x="1577" y="19" width="698" height="1291" frameX="0" frameY="0" frameWidth="698" frameHeight="1291"/>
+    <SubTexture name="kospi" x="3465" y="3338" width="696" height="1044" frameX="0" frameY="0" frameWidth="696" frameHeight="1044"/>
+    <SubTexture name="dj" x="4025" y="1757" width="795" height="1115" frameX="0" frameY="0" frameWidth="795" frameHeight="1115"/>
+    <SubTexture name="pincer" x="40" y="1758" width="895" height="900" frameX="0" frameY="0" frameWidth="895" frameHeight="900"/>
+    <SubTexture name="bibi" x="2255" y="1667" width="678" height="1237" frameX="0" frameY="0" frameWidth="678" frameHeight="1237"/>
+    <SubTexture name="starrie" x="854" y="86" width="606" height="1155" frameX="0" frameY="0" frameWidth="606" frameHeight="1155"/>
+    <SubTexture name="phantom" x="5103" y="87" width="837" height="1215" frameX="0" frameY="0" frameWidth="837" frameHeight="1215"/>
+    <!--  -->
+    <SubTexture name="shadow" x="2223" y="4491" width="867" height="1168" frameX="0" frameY="0" frameWidth="867" frameHeight="1168"/>
+    <!--  -->
+    <SubTexture name="snowy" x="5022" y="1750" width="803" height="1162" frameX="0" frameY="0" frameWidth="803" frameHeight="1162"/>
+    <SubTexture name="rozebud" x="120" y="116" width="584" height="1229" frameX="0" frameY="0" frameWidth="584" frameHeight="1229"/>
+    <SubTexture name="bunger" x="1171" y="1807" width="842" height="993" frameX="0" frameY="0" frameWidth="842" frameHeight="993"/>
+    <SubTexture name="fluffyhairs" x="2426" y="121" width="890" height="1176" frameX="0" frameY="0" frameWidth="890" frameHeight="1176"/>
+    <SubTexture name="raven" x="1356" y="3260" width="601" height="1188" frameX="0" frameY="0" frameWidth="601" frameHeight="1188"/>
+<!--  -->
+    <SubTexture name="mkv" x="3090" y="4491" width="641" height="1096" frameX="0" frameY="0" frameWidth="641" frameHeight="1096"/>
+    <SubTexture name="novasaur" x="1563" y="4472" width="660" height="1040" frameX="0" frameY="0" frameWidth="660" frameHeight="1040"/>
+    <SubTexture name="gackt enzo" x="354" y="4472" width="686" height="1194" frameX="0" frameY="0" frameWidth="686" frameHeight="1194"/>
+
+    <SubTexture name="duster" x="1040" y="4472" width="523" height="1144" frameX="0" frameY="0" frameWidth="523" frameHeight="1144"/>
+
+    <SubTexture name="jumbo" x="4632" y="4533" width="658" height="1142" frameX="0" frameY="0" frameWidth="658" frameHeight="1142"/>
+</TextureAtlas>

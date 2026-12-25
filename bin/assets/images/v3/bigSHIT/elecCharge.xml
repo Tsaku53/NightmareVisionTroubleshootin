@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="elecCharge.png">
+	<!-- Created with Adobe Animate version 20.5.1.31044 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="elecCharge0000" x="8" y="8" width="38" height="27"/>
+	<SubTexture name="elecCharge0001" x="54" y="8" width="38" height="27"/>
+	<SubTexture name="elecCharge0002" x="8" y="43" width="38" height="27"/>
+	<SubTexture name="elecCharge0003" x="54" y="43" width="38" height="27"/>
+	<SubTexture name="elecCharge0004" x="8" y="78" width="38" height="27"/>
+</TextureAtlas>

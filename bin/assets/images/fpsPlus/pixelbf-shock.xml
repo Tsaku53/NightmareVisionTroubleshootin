@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="pixelbf-shock.png">
+	<!-- NOT created with Adobe Animate version 21.0.5.40714 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+    <SubTexture name="frame0" x="0" y="0" width="39" height="26" frameX="0" frameY="0" frameWidth="39" frameHeight="26"/>
+    <SubTexture name="frame1" x="39" y="0" width="39" height="26" frameX="0" frameY="0" frameWidth="39" frameHeight="26"/>
+    <SubTexture name="frame2" x="78" y="0" width="39" height="26" frameX="0" frameY="0" frameWidth="39" frameHeight="26"/>
+    <SubTexture name="frame3" x="117" y="0" width="39" height="26" frameX="0" frameY="0" frameWidth="39" frameHeight="26"/>
+    <SubTexture name="frame4" x="156" y="0" width="39" height="26" frameX="0" frameY="0" frameWidth="39" frameHeight="26"/>
+    <SubTexture name="frame5" x="195" y="0" width="39" height="26" frameX="0" frameY="0" frameWidth="39" frameHeight="26"/>
+    <SubTexture name="frame6" x="234" y="0" width="39" height="26" frameX="0" frameY="0" frameWidth="39" frameHeight="26"/>
+    <SubTexture name="frame7" x="273" y="0" width="39" height="26" frameX="0" frameY="0" frameWidth="39" frameHeight="26"/>
+    <SubTexture name="frame8" x="234" y="0" width="39" height="26" frameX="0" frameY="0" frameWidth="39" frameHeight="26"/>
+    <SubTexture name="frame9" x="273" y="0" width="39" height="26" frameX="0" frameY="0" frameWidth="39" frameHeight="26"/>
+    <SubTexture name="frame10" x="234" y="0" width="39" height="26" frameX="0" frameY="0" frameWidth="39" frameHeight="26"/>
+    <SubTexture name="frame11" x="273" y="0" width="39" height="26" frameX="0" frameY="0" frameWidth="39" frameHeight="26"/>
+    <SubTexture name="frame12" x="234" y="0" width="39" height="26" frameX="0" frameY="0" frameWidth="39" frameHeight="26"/>
+    <SubTexture name="frame13" x="273" y="0" width="39" height="26" frameX="0" frameY="0" frameWidth="39" frameHeight="26"/>
+</TextureAtlas>

@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="cd.png">
+	<!-- Created with Adobe Animate version 20.5.1.31044 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="cd0000" x="8" y="8" width="49" height="17"/>
+	<SubTexture name="cd0001" x="8" y="8" width="49" height="17"/>
+	<SubTexture name="cd0002" x="65" y="8" width="49" height="17"/>
+	<SubTexture name="cd0003" x="65" y="8" width="49" height="17"/>
+</TextureAtlas>

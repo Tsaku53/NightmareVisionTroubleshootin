@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="faces.png">
+	<!-- Created with Adobe Animate version 21.0.5.40714 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+    <!-- 1ST LAYER 'Y = 7' -->
+	<SubTexture name="neutral" x="13" y="7" width="104" height="127" frameX="0" frameY="0" frameWidth="104" frameHeight="127"/>
+    <SubTexture name="annoyed-A" x="213" y="7" width="104" height="127" frameX="0" frameY="0" frameWidth="104" frameHeight="127"/>
+    <SubTexture name="sweating" x="358" y="7" width="104" height="127" frameX="0" frameY="0" frameWidth="104" frameHeight="127"/>
+    <SubTexture name="angry" x="512" y="7" width="104" height="127" frameX="0" frameY="0" frameWidth="104" frameHeight="127"/>
+    <SubTexture name="shocked" x="660" y="7" width="143" height="127" frameX="0" frameY="0" frameWidth="143" frameHeight="127"/>
+    <SubTexture name="disgruntled" x="827" y="7" width="104" height="127" frameX="0" frameY="0" frameWidth="104" frameHeight="127"/>
+    <SubTexture name="laughing" x="972" y="7" width="104" height="127" frameX="0" frameY="0" frameWidth="104" frameHeight="127"/>
+    <!-- 2ND LAYER 'Y = 179'-->
+    <SubTexture name="huh" x="213" y="179" width="104" height="127" frameX="0" frameY="0" frameWidth="104" frameHeight="127"/>
+    <SubTexture name="smirk-slight" x="509" y="179" width="104" height="127" frameX="0" frameY="0" frameWidth="104" frameHeight="127"/>
+    <SubTexture name="tell-off" x="668" y="179" width="104" height="127" frameX="0" frameY="0" frameWidth="104" frameHeight="127"/>
+    <SubTexture name="cocky" x="821" y="179" width="104" height="127" frameX="0" frameY="0" frameWidth="104" frameHeight="127"/>
+    <SubTexture name="demon-smile" x="821" y="179" width="104" height="127" frameX="0" frameY="0" frameWidth="104" frameHeight="127"/>
+     <SubTexture name="demon-smile2" x="969" y="179" width="104" height="127" frameX="0" frameY="0" frameWidth="104" frameHeight="127"/>
+    <!-- 3RD LAYER 'Y = 348'-->
+    <SubTexture name="mouth-agape" x="213" y="348" width="104" height="127" frameX="0" frameY="0" frameWidth="104" frameHeight="127"/>
+    <SubTexture name="smirk-galvatron" x="509" y="348" width="104" height="127" frameX="0" frameY="0" frameWidth="104" frameHeight="127"/>
+    <SubTexture name="tell-of" x="668" y="348" width="104" height="127" frameX="0" frameY="0" frameWidth="104" frameHeight="127"/>
+    <SubTexture name="pissy" x="824" y="348" width="104" height="127" frameX="0" frameY="0" frameWidth="104" frameHeight="127"/>
+    <SubTexture name="relief" x="965" y="351" width="104" height="127" frameX="0" frameY="0" frameWidth="104" frameHeight="127"/>
+    <!-- 4RD LAYER 'Y = 535'-->
+    <SubTexture name="blank" x="967" y="535" width="104" height="127" frameX="0" frameY="0" frameWidth="104" frameHeight="127"/>
+    <SubTexture name="kissy-A" x="21" y="537" width="104" height="127" frameX="0" frameY="0" frameWidth="104" frameHeight="127"/>
+    <SubTexture name="kissy-B" x="153" y="537" width="104" height="127" frameX="0" frameY="0" frameWidth="104" frameHeight="127"/>
+    <SubTexture name="sans-smile" x="283" y="535" width="104" height="127" frameX="0" frameY="0" frameWidth="104" frameHeight="127"/>
+    <SubTexture name="sans-chuckle" x="408" y="535" width="104" height="127" frameX="0" frameY="0" frameWidth="104" frameHeight="127"/>
+    <SubTexture name="sans-scary" x="533" y="535" width="104" height="127" frameX="0" frameY="0" frameWidth="104" frameHeight="127"/>
+    <SubTexture name="sans-relief" x="663" y="535" width="104" height="127" frameX="0" frameY="0" frameWidth="104" frameHeight="127"/>
+    <!-- NEW HEADS THAT I HAD TO FUCKING UPSCALE AND NOW THEYRE ALL SLIGHTLY SUBPIXELLED OH MY GODDD FUCK YOU PHANTOM-->
+    <SubTexture name="side-eye-A" x="24" y="701" width="104" height="127" frameX="0" frameY="0" frameWidth="104" frameHeight="127"/>
+    <SubTexture name="side-eye-B" x="176" y="701" width="104" height="127" frameX="0" frameY="0" frameWidth="104" frameHeight="127"/>
+    <SubTexture name="side-eye-C" x="321" y="703" width="104" height="127" frameX="0" frameY="0" frameWidth="104" frameHeight="127"/>
+    <SubTexture name="side-eye-D" x="473" y="701" width="104" height="127" frameX="0" frameY="0" frameWidth="104" frameHeight="127"/>
+    <SubTexture name="side-eye-E" x="612" y="703" width="104" height="127" frameX="0" frameY="0" frameWidth="104" frameHeight="127"/>
+    <SubTexture name="side-eye-F" x="749" y="703" width="104" height="127" frameX="0" frameY="0" frameWidth="104" frameHeight="127"/>
+    <SubTexture name="side-eye-G" x="891" y="701" width="104" height="127" frameX="0" frameY="0" frameWidth="104" frameHeight="127"/>
+
+    <SubTexture name="grimace-A" x="27" y="863" width="104" height="127" frameX="0" frameY="0" frameWidth="104" frameHeight="127"/>
+    <SubTexture name="grimace-B" x="176" y="863" width="104" height="127" frameX="0" frameY="0" frameWidth="104" frameHeight="127"/>
+    <SubTexture name="concern" x="334" y="863" width="155" height="127" frameX="0" frameY="0" frameWidth="155" frameHeight="127"/>
+    <SubTexture name="questioning-A" x="509" y="863" width="155" height="127" frameX="0" frameY="0" frameWidth="155" frameHeight="127"/>
+    <SubTexture name="grimace-C" x="667" y="863" width="104" height="127" frameX="0" frameY="0" frameWidth="104" frameHeight="127"/>
+    <SubTexture name="dismay" x="809" y="864" width="104" height="127" frameX="0" frameY="0" frameWidth="104" frameHeight="127"/>
+
+    <SubTexture name="shockB-A" x="37" y="1047" width="104" height="127" frameX="0" frameY="0" frameWidth="104" frameHeight="127"/>
+    <SubTexture name="shockB-B" x="176" y="1047" width="104" height="127" frameX="0" frameY="0" frameWidth="104" frameHeight="127"/>
+
+    <SubTexture name="questioning-B" x="509" y="1047" width="143" height="127" frameX="0" frameY="0" frameWidth="143" frameHeight="127"/>
+    <SubTexture name="grimace-D" x="674" y="1047" width="143" height="127" frameX="0" frameY="0" frameWidth="143" frameHeight="127"/>
+    <SubTexture name="mewing" x="840" y="1047" width="143" height="127" frameX="0" frameY="0" frameWidth="143" frameHeight="127"/>
+
+    <SubTexture name="water-preanim" x="332" y="1050" width="104" height="127" frameX="0" frameY="0" frameWidth="104" frameHeight="127"/>
+
+    <SubTexture name="jumpscare" x="25" y="329" width="104" height="146" frameX="0" frameY="0" frameWidth="104" frameHeight="146"/>
+</TextureAtlas>

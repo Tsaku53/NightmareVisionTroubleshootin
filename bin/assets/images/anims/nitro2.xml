@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="nitro2.png">
+	<!-- Created with Adobe Animate version 24.0.4.28 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="NITRO shocked0000" x="5" y="5" width="1211" height="847" frameX="0" frameY="0" frameWidth="1211" frameHeight="894"/>
+	<SubTexture name="NITRO shocked0001" x="5" y="5" width="1211" height="847" frameX="0" frameY="0" frameWidth="1211" frameHeight="894"/>
+	<SubTexture name="NITRO shocked0002" x="5" y="5" width="1211" height="847" frameX="0" frameY="0" frameWidth="1211" frameHeight="894"/>
+	<SubTexture name="NITRO shocked0003" x="1221" y="5" width="1211" height="849" frameX="0" frameY="0" frameWidth="1211" frameHeight="894"/>
+	<SubTexture name="NITRO shocked0004" x="1221" y="5" width="1211" height="849" frameX="0" frameY="0" frameWidth="1211" frameHeight="894"/>
+	<SubTexture name="NITRO shocked0005" x="2437" y="5" width="1211" height="894"/>
+	<SubTexture name="NITRO shocked0006" x="5" y="904" width="1211" height="775" frameX="0" frameY="0" frameWidth="1211" frameHeight="894"/>
+	<SubTexture name="NITRO shocked0007" x="5" y="904" width="1211" height="775" frameX="0" frameY="0" frameWidth="1211" frameHeight="894"/>
+	<SubTexture name="NITRO shocked0008" x="1221" y="904" width="1211" height="766" frameX="0" frameY="0" frameWidth="1211" frameHeight="894"/>
+	<SubTexture name="NITRO shocked0009" x="1221" y="904" width="1211" height="766" frameX="0" frameY="0" frameWidth="1211" frameHeight="894"/>
+	<SubTexture name="NITRO shocked0010" x="2437" y="904" width="1211" height="755" frameX="0" frameY="0" frameWidth="1211" frameHeight="894"/>
+	<SubTexture name="NITRO shocked0011" x="2437" y="904" width="1211" height="755" frameX="0" frameY="0" frameWidth="1211" frameHeight="894"/>
+	<SubTexture name="NITRO shocked0012" x="5" y="1684" width="1211" height="746" frameX="0" frameY="0" frameWidth="1211" frameHeight="894"/>
+	<SubTexture name="NITRO shocked0013" x="5" y="1684" width="1211" height="746" frameX="0" frameY="0" frameWidth="1211" frameHeight="894"/>
+	<SubTexture name="NITRO shocked0014" x="1221" y="1684" width="1211" height="734" frameX="0" frameY="0" frameWidth="1211" frameHeight="894"/>
+	<SubTexture name="NITRO shocked0015" x="1221" y="1684" width="1211" height="734" frameX="0" frameY="0" frameWidth="1211" frameHeight="894"/>
+	<SubTexture name="NITRO shocked0016" x="2437" y="1684" width="1211" height="733" frameX="0" frameY="0" frameWidth="1211" frameHeight="894"/>
+	<SubTexture name="NITRO shocked0017" x="2437" y="1684" width="1211" height="733" frameX="0" frameY="0" frameWidth="1211" frameHeight="894"/>
+	<SubTexture name="NITRO shocked0018" x="5" y="2435" width="1211" height="733" frameX="0" frameY="0" frameWidth="1211" frameHeight="894"/>
+	<SubTexture name="NITRO shocked0019" x="5" y="2435" width="1211" height="733" frameX="0" frameY="0" frameWidth="1211" frameHeight="894"/>
+	<SubTexture name="NITRO shocked0020" x="1221" y="2435" width="1211" height="733" frameX="0" frameY="0" frameWidth="1211" frameHeight="894"/>
+	<SubTexture name="NITRO shocked0021" x="1221" y="2435" width="1211" height="733" frameX="0" frameY="0" frameWidth="1211" frameHeight="894"/>
+	<SubTexture name="NITRO shocked0022" x="1221" y="2435" width="1211" height="733" frameX="0" frameY="0" frameWidth="1211" frameHeight="894"/>
+	<SubTexture name="NITRO shocked0023" x="1221" y="2435" width="1211" height="733" frameX="0" frameY="0" frameWidth="1211" frameHeight="894"/>
+</TextureAtlas>

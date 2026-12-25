@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="pingle.png">
+	<!-- Created with Adobe Animate version 23.0.0.407 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="pingle f10000" x="5" y="5" width="709" height="674" frameX="-31" frameY="0" frameWidth="740" frameHeight="674"/>
+	<SubTexture name="pingle f10001" x="5" y="5" width="709" height="674" frameX="-31" frameY="0" frameWidth="740" frameHeight="674"/>
+	<SubTexture name="pingle f10002" x="719" y="5" width="725" height="674" frameX="-15" frameY="0" frameWidth="740" frameHeight="674"/>
+	<SubTexture name="pingle f10003" x="1449" y="5" width="740" height="674"/>
+	<SubTexture name="pingle f10004" x="1449" y="5" width="740" height="674"/>
+	<SubTexture name="pingle f10005" x="2194" y="5" width="722" height="674" frameX="-18" frameY="0" frameWidth="740" frameHeight="674"/>
+	<SubTexture name="pingle f10006" x="2194" y="5" width="722" height="674" frameX="-18" frameY="0" frameWidth="740" frameHeight="674"/>
+	<SubTexture name="pingle replay0000" x="2921" y="5" width="709" height="674" frameX="-31" frameY="0" frameWidth="740" frameHeight="674"/>
+	<SubTexture name="pingle replay0001" x="2921" y="5" width="709" height="674" frameX="-31" frameY="0" frameWidth="740" frameHeight="674"/>
+	<SubTexture name="pingle replay0002" x="5" y="684" width="725" height="674" frameX="-15" frameY="0" frameWidth="740" frameHeight="674"/>
+	<SubTexture name="pingle replay0003" x="735" y="684" width="740" height="674"/>
+	<SubTexture name="pingle replay0004" x="735" y="684" width="740" height="674"/>
+	<SubTexture name="pingle replay0005" x="1480" y="684" width="722" height="674" frameX="-18" frameY="0" frameWidth="740" frameHeight="674"/>
+	<SubTexture name="pingle replay0006" x="1480" y="684" width="722" height="674" frameX="-18" frameY="0" frameWidth="740" frameHeight="674"/>
+</TextureAtlas>

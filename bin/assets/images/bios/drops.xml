@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="drops.png">
+	<!-- Created with Adobe Animate version 21.0.6.41649 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="splash_10000" x="0" y="0" width="16" height="16"/>
+	<SubTexture name="splash_10001" x="0" y="0" width="16" height="16"/>
+	<SubTexture name="splash_10002" x="18" y="0" width="16" height="16"/>
+	<SubTexture name="splash_10003" x="18" y="0" width="16" height="16"/>
+	<SubTexture name="splash_10004" x="36" y="0" width="16" height="16"/>
+	<SubTexture name="splash_10005" x="36" y="0" width="16" height="16"/>
+	<SubTexture name="splash_10006" x="54" y="0" width="16" height="16"/>
+	<SubTexture name="splash_10007" x="54" y="0" width="16" height="16"/>
+	<SubTexture name="splash_10008" x="72" y="0" width="16" height="16"/>
+	<SubTexture name="splash_10009" x="72" y="0" width="16" height="16"/>
+	<SubTexture name="splash_10010" x="90" y="0" width="16" height="16"/>
+	<SubTexture name="splash_10011" x="90" y="0" width="16" height="16"/>
+	<SubTexture name="splash_10012" x="108" y="0" width="16" height="16"/>
+	<SubTexture name="splash_10013" x="108" y="0" width="16" height="16"/>
+	<SubTexture name="splash_20000" x="0" y="18" width="16" height="16"/>
+	<SubTexture name="splash_20001" x="0" y="18" width="16" height="16"/>
+	<SubTexture name="splash_20002" x="18" y="18" width="16" height="16"/>
+	<SubTexture name="splash_20003" x="18" y="18" width="16" height="16"/>
+	<SubTexture name="splash_20004" x="36" y="18" width="16" height="16"/>
+	<SubTexture name="splash_20005" x="36" y="18" width="16" height="16"/>
+	<SubTexture name="splash_20006" x="54" y="18" width="16" height="16"/>
+	<SubTexture name="splash_20007" x="54" y="18" width="16" height="16"/>
+	<SubTexture name="splash_20008" x="72" y="18" width="16" height="16"/>
+	<SubTexture name="splash_20009" x="72" y="18" width="16" height="16"/>
+	<SubTexture name="splash_20010" x="90" y="18" width="16" height="16"/>
+	<SubTexture name="splash_20011" x="90" y="18" width="16" height="16"/>
+	<SubTexture name="splash_20012" x="108" y="0" width="16" height="16"/>
+	<SubTexture name="splash_20013" x="108" y="0" width="16" height="16"/>
+</TextureAtlas>

@@ -1,0 +1,225 @@
+{
+    "zeroh": {
+        "role": "Director, Musician, Artist,\nCoder, Writer",
+        "quote": "this is what happens when\nyou stomp on 10000\ngoombas, on your special\nday.",
+        "version": "all versions",
+        "link": "catsmirkk",
+        "offset": [-8, -8],
+        "hue": 0
+    },
+    "genechip": {
+        "role": "Musician, Artist",
+        "quote": "weednose",
+        "version": "v1-v3",
+        "link": "genechipp",
+        "offset": [-110, 0],
+        "hue": 87
+    },
+    "river": {
+        "role": "Musician, Artist, Coder,\nVoice Actor",
+        "quote": "we're troubleshootiiiiing\nall around the world",
+        "version": "all versions",
+        "link": "rivermusic_",
+        "offset": [-23, -18],
+        "hue": 20
+    },
+    "datdavi":{
+        "role": "Musician, Charter",
+        "quote": "youtube star deji's dog to\nbe destroyed after biting\nelderly woman",
+        "version": "v1-v2",
+        "link": "dat_davi",
+        "offset": [-4, -12],
+        "hue": -16
+    },
+    "aytanner": {
+        "role": "Musician, Charter",
+        "quote": "um...awkward...",
+        "version": "v1-v2",
+        "link": "",
+        "offset": [29, -18]
+    },
+    "saster": {
+        "role": "Musician",
+        "quote": "zeroh still owes me $3000 \nfucking dollars",
+        "note": "do i even need to say that that's is a joke lmfao -zeroh",
+        "version": "v2",
+        "link": "sub0ru",
+        "offset": [-16, -34]
+    },
+    "squeak": {
+        "role": "Musician",
+        "quote": "saster still owes me $3000\ndollars",
+        "version": "v1-v2",
+        "link": "",
+        "offset": [10, 355],
+        "hue": -150
+    },
+    "leebert": {
+        "role": "Musician",
+        "quote": "sometimes funktrix' rules\nare meant to be broken",
+        "version": "v2.5-v3",
+        "link": "",
+        "hue": -158
+    },
+    "cia":{
+        "role": "Artist, Writer, Voice Actor",
+        "quote": "they/them catboys rule\n the world",
+        "version": "v1.5-v3",
+        "link": "bluemeows_",
+        "altname": "cia/bluemeows",
+        "offset": [-113, -30],
+        "hue": -31
+    },
+    "mercurie": {
+        "role": "Artist, Main Writer",
+        "quote": "* draws yaoi 2 days\nbefore deadline *",
+        "version": "all versions",
+        "link": "_liquidmercury",
+        "offset": [-36, -44],
+        "hue": 27
+    },
+    "kospi": {
+        "role": "Artist",
+        "quote": ">_< O_O >_<",
+        "version": "v1-v3",
+        "link": "frixen__",
+        "offset": [2, 31],
+        "hue": 57
+    },
+    "dj": {
+        "role": "Artist",
+        "quote": "get all sicks on everything\nand maybe youll be as strong\nas me",
+        "version": "v1.5-v3",
+        "link": "Mstr_DJ",
+        "altname": "mr_dj",
+        "offset": [-27, 30],
+        "hue": -19
+    },
+    "pincer": {
+        "role": "Artist, Voice Actor",
+        "quote": "Give everything your best\nshot",
+        "version": "all versions",
+        "link": "PincerProd",
+        "offset": [-31, 31],
+        "hue": -65
+    },
+    "bibi": {
+        "role": "Artist, Charter, Musician",
+        "quote": "Shoutout to Chicago!\nNo particular reason but\nlet's just say it's kind of\ncool.",
+        "version": "v2-v3",
+        "link": "robotonini",
+        "altname": "exo_bonez",
+        "offset": [13, 1],
+        "hue": -19
+    },
+    "starrie": {
+        "role": "Animator",
+        "quote": "#",
+        "version": "v1 and v3",
+        "link": "starrie_blu",
+        "altname": "starrieblu",
+        "offset": [32, 2],
+        "hue": -158
+    },
+    "phantom": {
+        "role": "Artist, Coder, Voice Actor",
+        "quote": "https://youtu.be/sCNdkynK\nl7g?si=jrdr8c9c1D3rtLnI",
+        "version": "all versions",
+        "link": "PhantomFearOP",
+        "altname": "phantomfear",
+        "offset": [-49, -22],
+        "hue": -120
+    },
+    "shadow": {
+        "role": "Coder",
+        "quote": "the guy from GT live",
+        "version": "v2-v3",
+        "link": "Shadowfi1385",
+        "altname": "shadowfi",
+        "offset": [-19, 9],
+        "hue": 0,
+        "althue": 0
+    },
+    "snowy": {
+        "role": "Coder, Charter",
+        "quote": "just don't even worry about\nit, man. and play fighting\ngames, they're really good",
+        "version": "v2-v3",
+        "link": "neuroxrd",
+        "offset": [-54, 8],
+        "hue": 0
+    },
+    "rozebud": {
+        "role": "Coder",
+        "quote": "#",
+        "version": "v2-v3",
+        "link": "helpme_thebigt",
+        "offset": [37, 0],
+        "hue": 86
+    },
+    "bunger": {
+        "role": "Voice Actor, Artist",
+        "quote": "oi oi oi... baaaka...",
+        "version": "v3",
+        "link": "bunger__",
+        "offset": [-33, 20]
+    },
+    "fluffyhairs":
+    {
+        "role": "Emotional Support",
+        "quote": "fluffyhairs",
+        "version": "I genuinely\ndon't know",
+        "link": "fluffyFHX",
+        "offset": [-42, -5]
+    },
+    "raven": {
+        "role": "Artist",
+        "quote": "sometimes you gotta live and\nlearn and OMG IS THAT SONIC",
+        "version": "v3",
+        "link": "Ray_Ray478",
+        "offset": [7, -3]
+    },
+    "novasaur": {
+        "role": "Voice Actor, Artist",
+        "quote": "yall fw dromaeosaurid\ntheropods",
+        "version": "v3",
+        "link": "nnovasaur",
+        "offset": [4, 21],
+        "hue": -26
+    },
+    "gackt enzo": {
+        "role": "Artist",
+        "quote": "let go of the past and\nlook towards the future",
+        "version": "v3",
+        "link": "gacktenzo",
+        "offset": [-5, 6],
+        "hue": 71
+    },
+    "duster": {
+        "role": "Artist",
+        "quote": "Who up flavoring their\nraves rn",
+        "version": "v3",
+        "link": "sirdusterbuster",
+	    "altname": "dusterbuster",
+        "offset": [23, 18],
+        "hue": 160
+    },
+    "mkv": {
+        "role": "Artist",
+        "quote": "Can I get a 'half a car' in\nthe chat",
+        "version": "v3",
+        "link": "Mkv8Art",
+	    "altname": "mkv8",
+        "offset": [-20, 25],
+        "hue": 105
+    },
+    "jumbo": {
+        "role": "Artist",
+        "quote": "shama lama lama ding dong\nfellas, say it louder for\nthe ones in the back yeah?",
+        "version": "v3",
+        "link": "desikobutreal",
+	    "altname": "jumbo",
+        "offset": [10, 25],
+        "hue": 105
+    }
+  }
+  

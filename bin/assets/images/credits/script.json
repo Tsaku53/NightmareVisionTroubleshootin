@@ -1,0 +1,192 @@
+{
+    "name": {
+        "x": 111,
+        "y": 115,
+        "font": "kenvector_future2",
+        "fontSize": 54,
+        "align": "left"
+    },
+    "description": {
+        "x": 111,
+        "y": 240,
+        "font": "kenvector_future2",
+        "fontSize": 26,
+        "align": "left"
+    },
+    "state":{
+        "introTimer": 0.9,
+        "tweenLength": 0.45,
+        "turnOffStart": 0.6666,
+        "fisheyeTime": -0.2,
+        "checkerSpeed": 1.4,
+        "checkerScale": 0.7,
+        "checkerAlpha": 0.8,
+        "checkerEndPoint": [680,1360],
+        "bgAlpha": 0.6,
+        "songVolume": 0.45,
+        "textSpeed": 0.04,
+        "math": 0.02
+    },
+    "iconMenu": {
+        "iconX": 920,
+        "iconY": 270,
+        "iconFont": "kenvector_future2",
+        "iconFontSize": 45,
+        "iconAlign": "left",
+        "descX": 720,
+        "descY": 400,
+        "descFontSize": 30,
+        "gradientOffset": 145,
+        "gradientX": 0
+    },
+    "guests":{
+        "akniyet":{
+            "role": "Guest Artist",
+            "description": "Song Thumbnail\nIllustration",
+            "twitter": "akniyet"
+        },
+        "candied\nevil":{
+            "role": "Guest Artist",
+            "description": "Ai Loading Screen\nIllustration",
+            "twitter": "CANDIEDEVlL"
+        },
+        "daan\ndemmers":{
+            "role": "Guest Musician",
+            "description": "Torrent Results Theme",
+            "twitter": "DaanDemmers"
+        },
+        "double_a":{
+            "role": "Guest Artist",
+            "description": "Nitro Loading Screen\nIllustration",
+            "twitter": "Double_ALA"
+        },
+        "halv":
+        {
+            "role": "Guest Musician",
+            "description": "Blossom (Halv Remix)",
+            "twitter": "Ha1uday0"
+        },
+        "kur0kke":
+        {
+            "role": "Guest Artist",
+            "description": "Nitro Loading Screen\nIllustration",
+            "twitter": "kur0kke_"
+        },
+        "ANT":
+        {
+            "role": "Guest Artist",
+            "description": "Various Loading Screen\nIllustrations",
+            "twitter": "meganegirai"
+        },
+        "milxshae":
+        {
+            "role": "Guest Artist",
+            "description": "Ai Loading Screen\nIllustration",
+            "twitter": "milxshae"
+        },
+        "myukke.": {
+            "role": "Guest Musician",
+            "description": "Heartbreaker\n(MYUKKE. Remix)",
+            "twitter": "youtalkq69310"
+        },
+        "nigami_zun": {
+            "role": "Guest Artist",
+            "description": "Torrent Loading Screen\nIllustration",
+            "twitter": "nigami_zun"
+        },
+        "nokisaki": {
+            "role": "Guest Artist",
+            "description": "Nitro Loading Screen\nIllustration",
+            "twitter": "nokisaki_f"
+        },
+        "ragi": {
+            "role": "Guest Artist",
+            "description": "Torrent Loading Screen\nIllustration",
+            "twitter": "RaGi_404"
+        },
+        "tictacto": {
+            "role": "Guest Musician",
+            "description": "Main Results Theme",
+            "twitter": "tictactuh_"
+        },
+        "tunntara": {
+            "role": "Guest Artist",
+            "description": "Torrent Loading Screen\nIllustration",
+            "twitter": "tunntaraD"
+        },
+        "ulagumo": {
+            "role": "Guest Musician",
+            "description": "Adore U (Ulagumo Remix)",
+            "twitter": "ulagumo"
+        },
+        "verty": {
+            "role": "Guest Artist",
+            "description": "Logo Design",
+            "twitter": "vertiiyy"
+        },
+        "yell0": {
+            "role": "Guest Musician",
+            "description": "Game Over Theme\n(Normal & Torrent\nVersions)\n\nDate Sim Theme",
+            "twitter": "yell0mk"
+        },
+        "rat": {
+            "role": "Guest Artist",
+            "description": "Various Ai Thumbnail\nIllustrations",
+            "twitter": "strawbeezzz"
+        },
+        "crafting\npony": {
+            "role": "Guest Artist",
+            "description": "Song Thumbnail\nIllustration",
+            "twitter": "craftingpony"
+        },
+        "juora":{
+            "role": "Playtester",
+            "description": "Playtested early \nversions of V3,\nSong Thumbnail\nIllustration",
+            "twitter": "https://www.youtube.com/@midatii",
+            "alttwt": "https://www.youtube.com/@midatii"
+        },
+        "fred":{
+            "role": "Playtester",
+            "description": "Playtested early \nversions of V3",
+            "twitter": "fred247_"
+        },
+        "nebula":
+        {
+            "role": "Minor coding help",
+            "description": "",
+            "twitter": "https://bsky.app/profile/nebulazorua.bsky.social",
+            "alttwt": "https://bsky.app/profile/nebulazorua.bsky.social"
+        },
+        "marstar\nbro":
+        {
+            "role": "Guest Musician",
+            "description": "Charactter Profiles\nTheme",
+            "twitter": "MarstarMain"
+        },
+        "cartridj":
+        {
+            "role": "Guest Musician",
+            "description": "Nitro's Minigame\nTheme",
+            "twitter": "cartridj"
+        },
+        "scrimbie":
+        {
+            "role": "Artist",
+            "description": "V3 Album Art",
+            "twitter": "scrimbie"
+        },
+        "vruzzen":
+        {
+            "role": "Guest Musician",
+            "description": "Scrapped Plushie\nMayhem Song",
+            "twitter": "SkarnaesRa"
+        },
+        "ivsteeth":
+        {
+            "role": "Guest Artist",
+            "description": "GITM Loading Screen\nIllustration",
+            "twitter": "ivsteeth"
+        }
+
+    }
+}

@@ -1,0 +1,157 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="cgnddhg.png">
+	<!-- Created with Adobe Animate version 23.0.0.407 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="cherry_manifests0000" x="4" y="4" width="427" height="432" frameX="0" frameY="0" frameWidth="568" frameHeight="443"/>
+	<SubTexture name="cherry_manifests0001" x="4" y="4" width="427" height="432" frameX="0" frameY="0" frameWidth="568" frameHeight="443"/>
+	<SubTexture name="cherry_manifests0002" x="433" y="4" width="437" height="429" frameX="0" frameY="-1" frameWidth="568" frameHeight="443"/>
+	<SubTexture name="cherry_manifests0003" x="433" y="4" width="437" height="429" frameX="0" frameY="-1" frameWidth="568" frameHeight="443"/>
+	<SubTexture name="cherry_manifests0004" x="872" y="4" width="451" height="422" frameX="0" frameY="-5" frameWidth="568" frameHeight="443"/>
+	<SubTexture name="cherry_manifests0005" x="872" y="4" width="451" height="422" frameX="0" frameY="-5" frameWidth="568" frameHeight="443"/>
+	<SubTexture name="cherry_manifests0006" x="1325" y="4" width="442" height="416" frameX="-1" frameY="-7" frameWidth="568" frameHeight="443"/>
+	<SubTexture name="cherry_manifests0007" x="1325" y="4" width="442" height="416" frameX="-1" frameY="-7" frameWidth="568" frameHeight="443"/>
+	<SubTexture name="cherry_manifests0008" x="1769" y="4" width="463" height="427" frameX="0" frameY="-9" frameWidth="568" frameHeight="443"/>
+	<SubTexture name="cherry_manifests0009" x="1769" y="4" width="463" height="427" frameX="0" frameY="-9" frameWidth="568" frameHeight="443"/>
+	<SubTexture name="cherry_manifests0010" x="2234" y="4" width="510" height="432" frameX="0" frameY="-2" frameWidth="568" frameHeight="443"/>
+	<SubTexture name="cherry_manifests0011" x="2234" y="4" width="510" height="432" frameX="0" frameY="-2" frameWidth="568" frameHeight="443"/>
+	<SubTexture name="cherry_manifests0012" x="2746" y="4" width="516" height="433" frameX="0" frameY="0" frameWidth="568" frameHeight="443"/>
+	<SubTexture name="cherry_manifests0013" x="2746" y="4" width="516" height="433" frameX="0" frameY="0" frameWidth="568" frameHeight="443"/>
+	<SubTexture name="cherry_manifests0014" x="3264" y="4" width="521" height="434" frameX="0" frameY="0" frameWidth="568" frameHeight="443"/>
+	<SubTexture name="cherry_manifests0015" x="3264" y="4" width="521" height="434" frameX="0" frameY="0" frameWidth="568" frameHeight="443"/>
+	<SubTexture name="cherry_manifests0016" x="4" y="440" width="539" height="434" frameX="0" frameY="0" frameWidth="568" frameHeight="443"/>
+	<SubTexture name="cherry_manifests0017" x="4" y="440" width="539" height="434" frameX="0" frameY="0" frameWidth="568" frameHeight="443"/>
+	<SubTexture name="cherry_manifests0018" x="545" y="440" width="568" height="434" frameX="0" frameY="0" frameWidth="568" frameHeight="443"/>
+	<SubTexture name="cherry_manifests0019" x="545" y="440" width="568" height="434" frameX="0" frameY="0" frameWidth="568" frameHeight="443"/>
+	<SubTexture name="cherry_manifests0020" x="1115" y="440" width="544" height="440" frameX="0" frameY="0" frameWidth="568" frameHeight="443"/>
+	<SubTexture name="cherry_manifests0021" x="1115" y="440" width="544" height="440" frameX="0" frameY="0" frameWidth="568" frameHeight="443"/>
+	<SubTexture name="cherry_manifests0022" x="1661" y="440" width="558" height="443" frameX="0" frameY="0" frameWidth="568" frameHeight="443"/>
+	<SubTexture name="cherry_manifests0023" x="1661" y="440" width="558" height="443" frameX="0" frameY="0" frameWidth="568" frameHeight="443"/>
+	<SubTexture name="cherry_manifests0024" x="2221" y="440" width="557" height="443" frameX="0" frameY="0" frameWidth="568" frameHeight="443"/>
+	<SubTexture name="cherry_manifests0025" x="2221" y="440" width="557" height="443" frameX="0" frameY="0" frameWidth="568" frameHeight="443"/>
+	<SubTexture name="pringldance0000" x="2780" y="440" width="630" height="402" frameX="0" frameY="-10" frameWidth="679" frameHeight="412"/>
+	<SubTexture name="pringldance0001" x="3412" y="440" width="630" height="402" frameX="0" frameY="-10" frameWidth="679" frameHeight="412"/>
+	<SubTexture name="pringldance0002" x="4" y="885" width="629" height="402" frameX="-2" frameY="-10" frameWidth="679" frameHeight="412"/>
+	<SubTexture name="pringldance0003" x="635" y="885" width="629" height="402" frameX="-2" frameY="-10" frameWidth="679" frameHeight="412"/>
+	<SubTexture name="pringldance0004" x="1266" y="885" width="629" height="405" frameX="-2" frameY="-7" frameWidth="679" frameHeight="412"/>
+	<SubTexture name="pringldance0005" x="1897" y="885" width="628" height="405" frameX="-2" frameY="-7" frameWidth="679" frameHeight="412"/>
+	<SubTexture name="pringldance0006" x="2527" y="885" width="634" height="407" frameX="-2" frameY="-5" frameWidth="679" frameHeight="412"/>
+	<SubTexture name="pringldance0007" x="3163" y="885" width="639" height="410" frameX="-2" frameY="-2" frameWidth="679" frameHeight="412"/>
+	<SubTexture name="pringldance0008" x="4" y="1297" width="638" height="410" frameX="-2" frameY="-2" frameWidth="679" frameHeight="412"/>
+	<SubTexture name="pringldance0009" x="644" y="1297" width="638" height="410" frameX="-2" frameY="-2" frameWidth="679" frameHeight="412"/>
+	<SubTexture name="pringldance0010" x="1284" y="1297" width="640" height="412" frameX="-2" frameY="0" frameWidth="679" frameHeight="412"/>
+	<SubTexture name="pringldance0011" x="1284" y="1297" width="640" height="412" frameX="-2" frameY="0" frameWidth="679" frameHeight="412"/>
+	<SubTexture name="pringldance0012" x="1284" y="1297" width="640" height="412" frameX="-2" frameY="0" frameWidth="679" frameHeight="412"/>
+	<SubTexture name="pringldance0013" x="1926" y="1297" width="641" height="412" frameX="-2" frameY="0" frameWidth="679" frameHeight="412"/>
+	<SubTexture name="pringldance0014" x="1926" y="1297" width="641" height="412" frameX="-2" frameY="0" frameWidth="679" frameHeight="412"/>
+	<SubTexture name="pringldance0015" x="2569" y="1297" width="669" height="403" frameX="-2" frameY="-9" frameWidth="679" frameHeight="412"/>
+	<SubTexture name="pringldance0016" x="3240" y="1297" width="679" height="403" frameX="0" frameY="-9" frameWidth="679" frameHeight="412"/>
+	<SubTexture name="pringldance0017" x="4" y="1711" width="676" height="404" frameX="0" frameY="-8" frameWidth="679" frameHeight="412"/>
+	<SubTexture name="pringldance0018" x="682" y="1711" width="672" height="404" frameX="-2" frameY="-8" frameWidth="679" frameHeight="412"/>
+	<SubTexture name="pringldance0019" x="1356" y="1711" width="662" height="410" frameX="-2" frameY="-2" frameWidth="679" frameHeight="412"/>
+	<SubTexture name="pringldance0020" x="2020" y="1711" width="659" height="410" frameX="-2" frameY="-2" frameWidth="679" frameHeight="412"/>
+	<SubTexture name="pringldance0021" x="2681" y="1711" width="651" height="412" frameX="-2" frameY="0" frameWidth="679" frameHeight="412"/>
+	<SubTexture name="pringldance0022" x="3334" y="1711" width="645" height="412" frameX="-2" frameY="0" frameWidth="679" frameHeight="412"/>
+	<SubTexture name="pringldance0023" x="3334" y="1711" width="645" height="412" frameX="-2" frameY="0" frameWidth="679" frameHeight="412"/>
+	<SubTexture name="pringldance0024" x="4" y="2125" width="644" height="412" frameX="-2" frameY="0" frameWidth="679" frameHeight="412"/>
+	<SubTexture name="pringldance0025" x="650" y="2125" width="642" height="412" frameX="-2" frameY="0" frameWidth="679" frameHeight="412"/>
+	<SubTexture name="pringldance0026" x="650" y="2125" width="642" height="412" frameX="-2" frameY="0" frameWidth="679" frameHeight="412"/>
+	<SubTexture name="pringldance0027" x="650" y="2125" width="642" height="412" frameX="-2" frameY="0" frameWidth="679" frameHeight="412"/>
+	<SubTexture name="pringldance0028" x="1294" y="2125" width="641" height="412" frameX="-2" frameY="0" frameWidth="679" frameHeight="412"/>
+	<SubTexture name="pringldance0029" x="1294" y="2125" width="641" height="412" frameX="-2" frameY="0" frameWidth="679" frameHeight="412"/>
+	<SubTexture name="pringlsax_down0000" x="1937" y="2125" width="430" height="429" frameX="0" frameY="-10" frameWidth="430" frameHeight="439"/>
+	<SubTexture name="pringlsax_down0001" x="1937" y="2125" width="430" height="429" frameX="0" frameY="-10" frameWidth="430" frameHeight="439"/>
+	<SubTexture name="pringlsax_down0002" x="2369" y="2125" width="428" height="432" frameX="-2" frameY="0" frameWidth="430" frameHeight="439"/>
+	<SubTexture name="pringlsax_down0003" x="2369" y="2125" width="428" height="432" frameX="-2" frameY="0" frameWidth="430" frameHeight="439"/>
+	<SubTexture name="pringlsax_down0004" x="2799" y="2125" width="426" height="432" frameX="-2" frameY="-2" frameWidth="430" frameHeight="439"/>
+	<SubTexture name="pringlsax_down0005" x="2799" y="2125" width="426" height="432" frameX="-2" frameY="-2" frameWidth="430" frameHeight="439"/>
+	<SubTexture name="pringlsax_down0006" x="2799" y="2125" width="426" height="432" frameX="-2" frameY="-2" frameWidth="430" frameHeight="439"/>
+	<SubTexture name="pringlsax_down0007" x="2799" y="2125" width="426" height="432" frameX="-2" frameY="-2" frameWidth="430" frameHeight="439"/>
+	<SubTexture name="pringlsax_down0008" x="2799" y="2125" width="426" height="432" frameX="-2" frameY="-2" frameWidth="430" frameHeight="439"/>
+	<SubTexture name="pringlsax_down0009" x="2799" y="2125" width="426" height="432" frameX="-2" frameY="-2" frameWidth="430" frameHeight="439"/>
+	<SubTexture name="pringlsax_down0010" x="2799" y="2125" width="426" height="432" frameX="-2" frameY="-2" frameWidth="430" frameHeight="439"/>
+	<SubTexture name="pringlsax_down0011" x="2799" y="2125" width="426" height="432" frameX="-2" frameY="-2" frameWidth="430" frameHeight="439"/>
+	<SubTexture name="pringlsax_down0012" x="2799" y="2125" width="426" height="432" frameX="-2" frameY="-2" frameWidth="430" frameHeight="439"/>
+	<SubTexture name="pringlsax_down0013" x="2799" y="2125" width="426" height="432" frameX="-2" frameY="-2" frameWidth="430" frameHeight="439"/>
+	<SubTexture name="pringlsax_down0014" x="2799" y="2125" width="426" height="432" frameX="-2" frameY="-2" frameWidth="430" frameHeight="439"/>
+	<SubTexture name="pringlsax_down0015" x="2799" y="2125" width="426" height="432" frameX="-2" frameY="-2" frameWidth="430" frameHeight="439"/>
+	<SubTexture name="pringlsax_idle0000" x="3227" y="2125" width="401" height="436"/>
+	<SubTexture name="pringlsax_idle0001" x="3227" y="2125" width="401" height="436"/>
+	<SubTexture name="pringlsax_idle0002" x="3227" y="2125" width="401" height="436"/>
+	<SubTexture name="pringlsax_idle0003" x="3227" y="2125" width="401" height="436"/>
+	<SubTexture name="pringlsax_idle0004" x="3227" y="2125" width="401" height="436"/>
+	<SubTexture name="pringlsax_idle0005" x="3227" y="2125" width="401" height="436"/>
+	<SubTexture name="pringlsax_idle0006" x="3227" y="2125" width="401" height="436"/>
+	<SubTexture name="pringlsax_idle0007" x="3227" y="2125" width="401" height="436"/>
+	<SubTexture name="pringlsax_idle0008" x="3227" y="2125" width="401" height="436"/>
+	<SubTexture name="pringlsax_idle0009" x="3227" y="2125" width="401" height="436"/>
+	<SubTexture name="pringlsax_idle0010" x="3227" y="2125" width="401" height="436"/>
+	<SubTexture name="pringlsax_idle0011" x="3227" y="2125" width="401" height="436"/>
+	<SubTexture name="pringlsax_idle0012" x="3227" y="2125" width="401" height="436"/>
+	<SubTexture name="pringlsax_idle0013" x="3227" y="2125" width="401" height="436"/>
+	<SubTexture name="pringlsax_idle0014" x="3227" y="2125" width="401" height="436"/>
+	<SubTexture name="pringlsax_idle0015" x="3227" y="2125" width="401" height="436"/>
+	<SubTexture name="pringlsax_left0000" x="3630" y="2125" width="379" height="445" frameX="0" frameY="-7" frameWidth="410" frameHeight="452"/>
+	<SubTexture name="pringlsax_left0001" x="3630" y="2125" width="379" height="445" frameX="0" frameY="-7" frameWidth="410" frameHeight="452"/>
+	<SubTexture name="pringlsax_left0002" x="4" y="2572" width="398" height="440" frameX="-7" frameY="-1" frameWidth="410" frameHeight="452"/>
+	<SubTexture name="pringlsax_left0003" x="4" y="2572" width="398" height="440" frameX="-7" frameY="-1" frameWidth="410" frameHeight="452"/>
+	<SubTexture name="pringlsax_left0004" x="404" y="2572" width="406" height="436" frameX="-4" frameY="0" frameWidth="410" frameHeight="452"/>
+	<SubTexture name="pringlsax_left0005" x="404" y="2572" width="406" height="436" frameX="-4" frameY="0" frameWidth="410" frameHeight="452"/>
+	<SubTexture name="pringlsax_left0006" x="404" y="2572" width="406" height="436" frameX="-4" frameY="0" frameWidth="410" frameHeight="452"/>
+	<SubTexture name="pringlsax_left0007" x="404" y="2572" width="406" height="436" frameX="-4" frameY="0" frameWidth="410" frameHeight="452"/>
+	<SubTexture name="pringlsax_left0008" x="404" y="2572" width="406" height="436" frameX="-4" frameY="0" frameWidth="410" frameHeight="452"/>
+	<SubTexture name="pringlsax_left0009" x="404" y="2572" width="406" height="436" frameX="-4" frameY="0" frameWidth="410" frameHeight="452"/>
+	<SubTexture name="pringlsax_left0010" x="404" y="2572" width="406" height="436" frameX="-4" frameY="0" frameWidth="410" frameHeight="452"/>
+	<SubTexture name="pringlsax_left0011" x="404" y="2572" width="406" height="436" frameX="-4" frameY="0" frameWidth="410" frameHeight="452"/>
+	<SubTexture name="pringlsax_left0012" x="404" y="2572" width="406" height="436" frameX="-4" frameY="0" frameWidth="410" frameHeight="452"/>
+	<SubTexture name="pringlsax_left0013" x="404" y="2572" width="406" height="436" frameX="-4" frameY="0" frameWidth="410" frameHeight="452"/>
+	<SubTexture name="pringlsax_left0014" x="404" y="2572" width="406" height="436" frameX="-4" frameY="0" frameWidth="410" frameHeight="452"/>
+	<SubTexture name="pringlsax_left0015" x="404" y="2572" width="406" height="436" frameX="-4" frameY="0" frameWidth="410" frameHeight="452"/>
+	<SubTexture name="pringlsax_right0000" x="812" y="2572" width="489" height="368" frameX="-9" frameY="-1" frameWidth="498" frameHeight="369"/>
+	<SubTexture name="pringlsax_right0001" x="812" y="2572" width="489" height="368" frameX="-9" frameY="-1" frameWidth="498" frameHeight="369"/>
+	<SubTexture name="pringlsax_right0002" x="1303" y="2572" width="486" height="369" frameX="0" frameY="0" frameWidth="498" frameHeight="369"/>
+	<SubTexture name="pringlsax_right0003" x="1303" y="2572" width="486" height="369" frameX="0" frameY="0" frameWidth="498" frameHeight="369"/>
+	<SubTexture name="pringlsax_right0004" x="1791" y="2572" width="485" height="369" frameX="0" frameY="0" frameWidth="498" frameHeight="369"/>
+	<SubTexture name="pringlsax_right0005" x="1791" y="2572" width="485" height="369" frameX="0" frameY="0" frameWidth="498" frameHeight="369"/>
+	<SubTexture name="pringlsax_right0006" x="1791" y="2572" width="485" height="369" frameX="0" frameY="0" frameWidth="498" frameHeight="369"/>
+	<SubTexture name="pringlsax_right0007" x="1791" y="2572" width="485" height="369" frameX="0" frameY="0" frameWidth="498" frameHeight="369"/>
+	<SubTexture name="pringlsax_right0008" x="1791" y="2572" width="485" height="369" frameX="0" frameY="0" frameWidth="498" frameHeight="369"/>
+	<SubTexture name="pringlsax_right0009" x="1791" y="2572" width="485" height="369" frameX="0" frameY="0" frameWidth="498" frameHeight="369"/>
+	<SubTexture name="pringlsax_right0010" x="1791" y="2572" width="485" height="369" frameX="0" frameY="0" frameWidth="498" frameHeight="369"/>
+	<SubTexture name="pringlsax_right0011" x="1791" y="2572" width="485" height="369" frameX="0" frameY="0" frameWidth="498" frameHeight="369"/>
+	<SubTexture name="pringlsax_right0012" x="1791" y="2572" width="485" height="369" frameX="0" frameY="0" frameWidth="498" frameHeight="369"/>
+	<SubTexture name="pringlsax_right0013" x="1791" y="2572" width="485" height="369" frameX="0" frameY="0" frameWidth="498" frameHeight="369"/>
+	<SubTexture name="pringlsax_right0014" x="1791" y="2572" width="485" height="369" frameX="0" frameY="0" frameWidth="498" frameHeight="369"/>
+	<SubTexture name="pringlsax_right0015" x="1791" y="2572" width="485" height="369" frameX="0" frameY="0" frameWidth="498" frameHeight="369"/>
+	<SubTexture name="pringlsax_upo0000" x="2278" y="2572" width="446" height="405" frameX="0" frameY="0" frameWidth="447" frameHeight="415"/>
+	<SubTexture name="pringlsax_upo0001" x="2278" y="2572" width="446" height="405" frameX="0" frameY="0" frameWidth="447" frameHeight="415"/>
+	<SubTexture name="pringlsax_upo0002" x="2726" y="2572" width="445" height="409" frameX="-2" frameY="-6" frameWidth="447" frameHeight="415"/>
+	<SubTexture name="pringlsax_upo0003" x="2726" y="2572" width="445" height="409" frameX="-2" frameY="-6" frameWidth="447" frameHeight="415"/>
+	<SubTexture name="pringlsax_upo0004" x="3173" y="2572" width="443" height="410" frameX="-3" frameY="-4" frameWidth="447" frameHeight="415"/>
+	<SubTexture name="pringlsax_upo0005" x="3173" y="2572" width="443" height="410" frameX="-3" frameY="-4" frameWidth="447" frameHeight="415"/>
+	<SubTexture name="pringlsax_upo0006" x="3173" y="2572" width="443" height="410" frameX="-3" frameY="-4" frameWidth="447" frameHeight="415"/>
+	<SubTexture name="pringlsax_upo0007" x="3173" y="2572" width="443" height="410" frameX="-3" frameY="-4" frameWidth="447" frameHeight="415"/>
+	<SubTexture name="pringlsax_upo0008" x="3173" y="2572" width="443" height="410" frameX="-3" frameY="-4" frameWidth="447" frameHeight="415"/>
+	<SubTexture name="pringlsax_upo0009" x="3173" y="2572" width="443" height="410" frameX="-3" frameY="-4" frameWidth="447" frameHeight="415"/>
+	<SubTexture name="pringlsax_upo0010" x="3173" y="2572" width="443" height="410" frameX="-3" frameY="-4" frameWidth="447" frameHeight="415"/>
+	<SubTexture name="pringlsax_upo0011" x="3173" y="2572" width="443" height="410" frameX="-3" frameY="-4" frameWidth="447" frameHeight="415"/>
+	<SubTexture name="pringlsax_upo0012" x="3173" y="2572" width="443" height="410" frameX="-3" frameY="-4" frameWidth="447" frameHeight="415"/>
+	<SubTexture name="pringlsax_upo0013" x="3173" y="2572" width="443" height="410" frameX="-3" frameY="-4" frameWidth="447" frameHeight="415"/>
+	<SubTexture name="pringlsax_upo0014" x="3173" y="2572" width="443" height="410" frameX="-3" frameY="-4" frameWidth="447" frameHeight="415"/>
+	<SubTexture name="pringlsax_upo0015" x="3173" y="2572" width="443" height="410" frameX="-3" frameY="-4" frameWidth="447" frameHeight="415"/>
+	<SubTexture name="worm_down0000" x="4" y="3014" width="557" height="443"/>
+	<SubTexture name="worm_down0001" x="4" y="3014" width="557" height="443"/>
+	<SubTexture name="worm_down0002" x="2221" y="440" width="557" height="443" frameX="0" frameY="0" frameWidth="568" frameHeight="443"/>
+	<SubTexture name="worm_down0003" x="2221" y="440" width="557" height="443" frameX="0" frameY="0" frameWidth="568" frameHeight="443"/>
+	<SubTexture name="worm_left0000" x="563" y="3014" width="557" height="443"/>
+	<SubTexture name="worm_left0001" x="563" y="3014" width="557" height="443"/>
+	<SubTexture name="worm_left0002" x="2221" y="440" width="557" height="443" frameX="0" frameY="0" frameWidth="568" frameHeight="443"/>
+	<SubTexture name="worm_left0003" x="2221" y="440" width="557" height="443" frameX="0" frameY="0" frameWidth="568" frameHeight="443"/>
+	<SubTexture name="worm_right0000" x="1122" y="3014" width="557" height="443"/>
+	<SubTexture name="worm_right0001" x="1122" y="3014" width="557" height="443"/>
+	<SubTexture name="worm_right0002" x="2221" y="440" width="557" height="443" frameX="0" frameY="0" frameWidth="568" frameHeight="443"/>
+	<SubTexture name="worm_right0003" x="2221" y="440" width="557" height="443" frameX="0" frameY="0" frameWidth="568" frameHeight="443"/>
+	<SubTexture name="worm_up0000" x="1681" y="3014" width="557" height="443"/>
+	<SubTexture name="worm_up0001" x="1681" y="3014" width="557" height="443"/>
+	<SubTexture name="worm_up0002" x="2221" y="440" width="557" height="443" frameX="0" frameY="0" frameWidth="568" frameHeight="443"/>
+	<SubTexture name="worm_up0003" x="2221" y="440" width="557" height="443" frameX="0" frameY="0" frameWidth="568" frameHeight="443"/>
+</TextureAtlas>

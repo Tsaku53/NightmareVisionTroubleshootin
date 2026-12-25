@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="notes.png">
+	<!-- Created with Adobe Animate version 24.0.4.28 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="blue hold end0000" x="2" y="2" width="50" height="64"/>
+	<SubTexture name="blue hold piece0000" x="54" y="2" width="50" height="44"/>
+	<SubTexture name="down0000" x="106" y="2" width="136" height="160"/>
+	<SubTexture name="green hold end0000" x="244" y="2" width="50" height="64"/>
+	<SubTexture name="green hold piece0000" x="296" y="2" width="50" height="44"/>
+	<SubTexture name="left0000" x="348" y="2" width="160" height="136"/>
+	<SubTexture name="new down confirm0000" x="510" y="2" width="192" height="216"/>
+	<SubTexture name="new down confirm0001" x="704" y="2" width="192" height="216"/>
+	<SubTexture name="new down confirm0002" x="898" y="2" width="192" height="216"/>
+	<SubTexture name="new down idle0000" x="1092" y="2" width="136" height="160"/>
+	<SubTexture name="new down pressed0000" x="1230" y="2" width="131" height="154"/>
+	<SubTexture name="new down pressed0001" x="1230" y="2" width="131" height="154"/>
+	<SubTexture name="new down pressed0002" x="1363" y="2" width="131" height="154"/>
+	<SubTexture name="new left confirm0000" x="1496" y="2" width="217" height="192"/>
+	<SubTexture name="new left confirm0001" x="1715" y="2" width="217" height="192"/>
+	<SubTexture name="new left confirm0002" x="2" y="220" width="217" height="192"/>
+	<SubTexture name="new left idle0000" x="221" y="220" width="160" height="136"/>
+	<SubTexture name="new left pressed0000" x="383" y="220" width="154" height="132"/>
+	<SubTexture name="new left pressed0001" x="383" y="220" width="154" height="132"/>
+	<SubTexture name="new left pressed0002" x="539" y="220" width="154" height="132"/>
+	<SubTexture name="new right conf0000" x="695" y="220" width="217" height="192"/>
+	<SubTexture name="new right conf0001" x="914" y="220" width="217" height="192"/>
+	<SubTexture name="new right conf0002" x="1133" y="220" width="217" height="192"/>
+	<SubTexture name="new right idle0000" x="1352" y="220" width="168" height="143"/>
+	<SubTexture name="new right pressed0000" x="1522" y="220" width="160" height="137"/>
+	<SubTexture name="new right pressed0001" x="1522" y="220" width="160" height="137"/>
+	<SubTexture name="new right pressed0002" x="1684" y="220" width="160" height="137"/>
+	<SubTexture name="new up confirm0000" x="1846" y="220" width="192" height="217"/>
+	<SubTexture name="new up confirm0001" x="2" y="439" width="192" height="217"/>
+	<SubTexture name="new up confirm0002" x="196" y="439" width="192" height="217"/>
+	<SubTexture name="new up idle0000" x="390" y="439" width="136" height="160"/>
+	<SubTexture name="new up pressed0000" x="528" y="439" width="131" height="154"/>
+	<SubTexture name="new up pressed0001" x="528" y="439" width="131" height="154"/>
+	<SubTexture name="new up pressed0002" x="661" y="439" width="131" height="154"/>
+	<SubTexture name="pruple end hold0000" x="794" y="439" width="50" height="64"/>
+	<SubTexture name="purple hold piece0000" x="846" y="439" width="50" height="44"/>
+	<SubTexture name="red hold end0000" x="898" y="439" width="50" height="64"/>
+	<SubTexture name="red hold piece0000" x="950" y="439" width="50" height="44"/>
+	<SubTexture name="right0000" x="1002" y="439" width="160" height="136"/>
+	<SubTexture name="up0000" x="1164" y="439" width="136" height="160"/>
+</TextureAtlas>

@@ -14,6 +14,7 @@ typedef NoteSignal = FlxTypedSignal<(Note, PlayField) -> Void>;
 
 class PlayField extends FlxTypedContainer<StrumNote>
 {
+	var fixedSingChars:Array<String> = [];
 	public static final UNDERLAY_PADDING:Float = 15;
 	
 	public var _skin:NoteSkin;
@@ -401,6 +402,42 @@ class PlayField extends FlxTypedContainer<StrumNote>
 		
 		for (char in chars)
 		{
+			if (char != null && fixedSingChars.indexOf(char.curCharacter) == -1)
+			{
+				fixedSingChars.push(char.curCharacter);
+				final dirs = ['LEFT', 'DOWN', 'UP', 'RIGHT'];
+				for (dir in dirs)
+				{
+					final animName = 'sing' + dir;
+					if (char.animation.exists(animName) || char.frames == null || char.frames.frames == null) continue;
+					final lowerDir = dir.toLowerCase();
+					final hits:Array<String> = [];
+					for (frame in char.frames.frames)
+					{
+						if (frame == null || frame.name == null) continue;
+						final lower = frame.name.toLowerCase();
+						if (lower.indexOf('miss') != -1 || lower.indexOf('-alt') != -1 || lower.indexOf(' alt') != -1 || lower.indexOf('-end') != -1) continue;
+						if (lower.indexOf(lowerDir) != -1 && (lower.indexOf('note') != -1 || lower.indexOf('sing') != -1) && hits.indexOf(frame.name) == -1)
+							hits.push(frame.name);
+					}
+					if (hits.length == 0)
+					{
+						for (frame in char.frames.frames)
+						{
+							if (frame == null || frame.name == null) continue;
+							final lower = frame.name.toLowerCase();
+							if (lower.indexOf('miss') != -1 || lower.indexOf('-alt') != -1 || lower.indexOf(' alt') != -1 || lower.indexOf('-end') != -1 || lower.indexOf('idle') != -1 || lower.indexOf('hey') != -1 || lower.indexOf('scared') != -1 || lower.indexOf('hurt') != -1) continue;
+							if (lower.indexOf(lowerDir) != -1 && hits.indexOf(frame.name) == -1)
+								hits.push(frame.name);
+						}
+					}
+					if (hits.length > 0)
+					{
+						hits.sort(Reflect.compare);
+						char.animation.addByNames(animName, hits, 24, false);
+					}
+				}
+			}
 			if (note.noAnimation || char == null) continue;
 			
 			if (!note.hitCausesMiss)

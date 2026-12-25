@@ -16,6 +16,7 @@ export/*
 .vscode/*
 *.code-workspace
 dump/*
+bin/*
 
 # Local history which shouldn't be shared.
 .history

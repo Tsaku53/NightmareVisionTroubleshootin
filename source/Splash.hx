@@ -15,9 +15,6 @@ class Splash extends FlxState
 {
 	var _cachedAutoPause:Bool;
 	
-	var spriteEvents:FlxTimer;
-	var logo:FlxSprite;
-	
 	#if VIDEOS_ALLOWED
 	var video:FunkinVideoSprite;
 	#end
@@ -37,26 +34,16 @@ class Splash extends FlxState
 				video.screenCenter();
 			});
 			video.onEnd(finish);
-			if (video.load(Paths.video('intro'))) video.delayAndStart();
+			if (video.load(Paths.video('v3'))) video.delayAndStart();
 			else
 			#end
 			
-			logoFunc();
+			finish();
 		});
 	}
 	
 	override function update(elapsed:Float)
 	{
-		if (logo != null)
-		{
-			logo.updateHitbox();
-			logo.screenCenter();
-			
-			if (FlxG.keys.justPressed.SPACE || FlxG.keys.justPressed.ENTER)
-			{
-				finish();
-			}
-		}
 		#if VIDEOS_ALLOWED
 		if (video != null)
 		{
@@ -69,67 +56,14 @@ class Splash extends FlxState
 		super.update(elapsed);
 	}
 	
-	function logoFunc()
-	{
-		var folder:Array<String> = [];
-		if (!FileSystem.isDirectory('assets/images/branding/watermarks') || (folder = FileSystem.readDirectory('assets/images/branding/watermarks')).length == 0)
-		{
-			finish();
-			return;
-		}
-		
-		folder = folder.filter(str -> !FileSystem.isDirectory('assets/images/branding/watermarks/$str'));
-		
-		var img = FlxG.random.getObject(folder);
-		trace(folder);
-		
-		logo = new FlxSprite().loadGraphic(Paths.image('branding/watermarks/${Path.withoutExtension(img)}'));
-		logo.screenCenter();
-		logo.visible = false;
-		add(logo);
-		
-		spriteEvents = new FlxTimer().start(1, (stupidFuckingTimer:FlxTimer) -> {
-			var step = 0;
-			new FlxTimer().start(0.25, (t:FlxTimer) -> {
-				switch (step++)
-				{
-					case 0:
-						FlxG.sound.volume = 1;
-						FlxG.sound.play(Paths.sound('intro'));
-						logo.visible = true;
-						logo.scale.set(0.2, 1.25);
-						t.reset(0.06125);
-					case 1:
-						logo.scale.set(1.25, 0.5);
-						t.reset(0.06125);
-					case 2:
-						logo.scale.set(1.125, 1.125);
-						FlxTween.tween(logo.scale, {x: 1, y: 1}, 0.25, {ease: FlxEase.elasticOut});
-						t.reset(1.25);
-					case 3:
-						FlxTween.tween(logo.scale, {x: 0.2, y: 0.2}, 1.5, {ease: FlxEase.quadIn});
-						FlxTween.tween(logo, {alpha: 0}, 1.5,
-							{
-								ease: FlxEase.quadIn,
-								onComplete: (t:FlxTween) -> {
-									FlxTimer.wait(0.8, finish);
-								}
-							});
-				}
-			});
-		});
-	}
-	
 	function finish()
 	{
-		if (spriteEvents != null)
-		{
-			spriteEvents.cancel();
-			spriteEvents.destroy();
-		}
 		#if VIDEOS_ALLOWED
-		video.stop();
-		video.destroy();
+		if (video != null)
+		{
+			video.stop();
+			video.destroy();
+		}
 		#end
 		complete();
 	}

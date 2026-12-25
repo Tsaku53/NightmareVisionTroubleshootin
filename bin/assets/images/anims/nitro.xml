@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="nitro.png">
+	<!-- Created with Adobe Animate version 24.0.4.28 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="Hey!0000" x="0" y="0" width="1228" height="941"/>
+	<SubTexture name="Hey!0001" x="1230" y="0" width="1214" height="941" frameX="-8" frameY="0" frameWidth="1228" frameHeight="941"/>
+	<SubTexture name="Hey!0002" x="2446" y="0" width="1210" height="941" frameX="-9" frameY="0" frameWidth="1228" frameHeight="941"/>
+	<SubTexture name="Hey!0003" x="3658" y="0" width="1210" height="941" frameX="-9" frameY="0" frameWidth="1228" frameHeight="941"/>
+	<SubTexture name="Hey!0004" x="4870" y="0" width="1210" height="941" frameX="-9" frameY="0" frameWidth="1228" frameHeight="941"/>
+	<SubTexture name="Hey!0005" x="6082" y="0" width="1210" height="941" frameX="-9" frameY="0" frameWidth="1228" frameHeight="941"/>
+	<SubTexture name="Hey!0006" x="0" y="943" width="1210" height="941" frameX="-9" frameY="0" frameWidth="1228" frameHeight="941"/>
+	<SubTexture name="Hey!0007" x="1212" y="943" width="1210" height="941" frameX="-9" frameY="0" frameWidth="1228" frameHeight="941"/>
+	<SubTexture name="Hey!0008" x="1212" y="943" width="1210" height="941" frameX="-9" frameY="0" frameWidth="1228" frameHeight="941"/>
+	<SubTexture name="Hey!0009" x="1212" y="943" width="1210" height="941" frameX="-9" frameY="0" frameWidth="1228" frameHeight="941"/>
+	<SubTexture name="Hey!0010" x="1212" y="943" width="1210" height="941" frameX="-9" frameY="0" frameWidth="1228" frameHeight="941"/>
+	<SubTexture name="Hey!0011" x="1212" y="943" width="1210" height="941" frameX="-9" frameY="0" frameWidth="1228" frameHeight="941"/>
+	<SubTexture name="Hey!0012" x="1212" y="943" width="1210" height="941" frameX="-9" frameY="0" frameWidth="1228" frameHeight="941"/>
+	<SubTexture name="Hey!0013" x="1212" y="943" width="1210" height="941" frameX="-9" frameY="0" frameWidth="1228" frameHeight="941"/>
+	<SubTexture name="Hey!0014" x="1212" y="943" width="1210" height="941" frameX="-9" frameY="0" frameWidth="1228" frameHeight="941"/>
+	<SubTexture name="Shock Test Anim0000" x="2424" y="943" width="1210" height="941" frameX="-56" frameY="0" frameWidth="1318" frameHeight="941"/>
+	<SubTexture name="Shock Test Anim0001" x="3636" y="943" width="1221" height="941" frameX="-51" frameY="0" frameWidth="1318" frameHeight="941"/>
+	<SubTexture name="Shock Test Anim0002" x="4859" y="943" width="1151" height="931" frameX="-89" frameY="0" frameWidth="1318" frameHeight="941"/>
+	<SubTexture name="Shock Test Anim0003" x="6012" y="943" width="1174" height="936" frameX="-76" frameY="0" frameWidth="1318" frameHeight="941"/>
+	<SubTexture name="Shock Test Anim0004" x="0" y="1886" width="1183" height="938" frameX="-71" frameY="0" frameWidth="1318" frameHeight="941"/>
+	<SubTexture name="Shock Test Anim0005" x="1185" y="1886" width="1178" height="939" frameX="-74" frameY="0" frameWidth="1318" frameHeight="941"/>
+	<SubTexture name="Shock Test Anim0006" x="1185" y="1886" width="1178" height="939" frameX="-74" frameY="0" frameWidth="1318" frameHeight="941"/>
+	<SubTexture name="Shock Test Anim0007" x="1185" y="1886" width="1178" height="939" frameX="-74" frameY="0" frameWidth="1318" frameHeight="941"/>
+	<SubTexture name="Shock Test Anim0008" x="1185" y="1886" width="1178" height="939" frameX="-74" frameY="0" frameWidth="1318" frameHeight="941"/>
+	<SubTexture name="Shock Test Anim0009" x="1185" y="1886" width="1178" height="939" frameX="-74" frameY="0" frameWidth="1318" frameHeight="941"/>
+	<SubTexture name="Shock Test Anim0010" x="1185" y="1886" width="1178" height="939" frameX="-74" frameY="0" frameWidth="1318" frameHeight="941"/>
+	<SubTexture name="Shock Test Anim0011" x="1185" y="1886" width="1178" height="939" frameX="-74" frameY="0" frameWidth="1318" frameHeight="941"/>
+	<SubTexture name="Shock Test Anim0012" x="1185" y="1886" width="1178" height="939" frameX="-74" frameY="0" frameWidth="1318" frameHeight="941"/>
+	<SubTexture name="Shock Test Anim0013" x="2365" y="1886" width="1178" height="939" frameX="-74" frameY="0" frameWidth="1318" frameHeight="941"/>
+	<SubTexture name="Shock Test Anim0014" x="3545" y="1886" width="1187" height="938" frameX="-70" frameY="0" frameWidth="1318" frameHeight="941"/>
+	<SubTexture name="Shock Test Anim0015" x="4734" y="1886" width="1318" height="934" frameX="0" frameY="0" frameWidth="1318" frameHeight="941"/>
+	<SubTexture name="Shock Test Anim0016" x="6054" y="1886" width="1204" height="939" frameX="-61" frameY="0" frameWidth="1318" frameHeight="941"/>
+	<SubTexture name="Shock Test Anim0017" x="0" y="2827" width="1221" height="940" frameX="-54" frameY="0" frameWidth="1318" frameHeight="941"/>
+	<SubTexture name="Shock Test Anim0018" x="1223" y="2827" width="1218" height="940" frameX="-55" frameY="0" frameWidth="1318" frameHeight="941"/>
+	<SubTexture name="Shock Test Anim0019" x="1223" y="2827" width="1218" height="940" frameX="-55" frameY="0" frameWidth="1318" frameHeight="941"/>
+	<SubTexture name="Shock Test Anim0020" x="1223" y="2827" width="1218" height="940" frameX="-55" frameY="0" frameWidth="1318" frameHeight="941"/>
+	<SubTexture name="Shock Test Anim0021" x="1223" y="2827" width="1218" height="940" frameX="-55" frameY="0" frameWidth="1318" frameHeight="941"/>
+	<SubTexture name="Shock Test Anim0022" x="1223" y="2827" width="1218" height="940" frameX="-55" frameY="0" frameWidth="1318" frameHeight="941"/>
+	<SubTexture name="Shock Test Anim0023" x="1223" y="2827" width="1218" height="940" frameX="-55" frameY="0" frameWidth="1318" frameHeight="941"/>
+	<SubTexture name="Shock Test Anim0024" x="2424" y="943" width="1210" height="941" frameX="-56" frameY="0" frameWidth="1318" frameHeight="941"/>
+	<SubTexture name="Shock Test Anim0025" x="2424" y="943" width="1210" height="941" frameX="-56" frameY="0" frameWidth="1318" frameHeight="941"/>
+	<SubTexture name="Shock Test Anim0026" x="2424" y="943" width="1210" height="941" frameX="-56" frameY="0" frameWidth="1318" frameHeight="941"/>
+	<SubTexture name="Shock Test Anim0027" x="2424" y="943" width="1210" height="941" frameX="-56" frameY="0" frameWidth="1318" frameHeight="941"/>
+	<SubTexture name="Shock Test Anim0028" x="2424" y="943" width="1210" height="941" frameX="-56" frameY="0" frameWidth="1318" frameHeight="941"/>
+</TextureAtlas>

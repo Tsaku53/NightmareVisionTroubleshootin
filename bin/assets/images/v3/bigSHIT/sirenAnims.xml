@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="sirenAnims.png">
+	<!-- Created with Adobe Animate version 20.5.1.31044 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="siren0000" x="8" y="8" width="62" height="28"/>
+	<SubTexture name="siren0001" x="78" y="8" width="62" height="28"/>
+	<SubTexture name="siren0002" x="148" y="8" width="62" height="28"/>
+	<SubTexture name="siren0003" x="218" y="8" width="62" height="28"/>
+	<SubTexture name="siren0004" x="288" y="8" width="62" height="28"/>
+	<SubTexture name="siren0005" x="358" y="8" width="62" height="28"/>
+	<SubTexture name="siren0006" x="428" y="8" width="62" height="28"/>
+	<SubTexture name="siren0007" x="8" y="44" width="62" height="28"/>
+	<SubTexture name="siren0008" x="78" y="44" width="62" height="28"/>
+	<SubTexture name="siren0009" x="148" y="44" width="62" height="28"/>
+	<SubTexture name="siren0010" x="218" y="44" width="62" height="28"/>
+	<SubTexture name="siren0011" x="288" y="44" width="62" height="28"/>
+	<SubTexture name="siren0012" x="358" y="44" width="62" height="28"/>
+	<SubTexture name="sirenslower0000" x="428" y="44" width="62" height="28"/>
+	<SubTexture name="sirenslower0001" x="8" y="80" width="62" height="28"/>
+	<SubTexture name="sirenslower0002" x="78" y="80" width="62" height="28"/>
+	<SubTexture name="sirenslower0003" x="148" y="80" width="62" height="28"/>
+	<SubTexture name="sirenslower0004" x="218" y="80" width="62" height="28"/>
+	<SubTexture name="sirenslower0005" x="288" y="80" width="62" height="28"/>
+	<SubTexture name="sirenslower0006" x="358" y="80" width="62" height="28"/>
+	<SubTexture name="sirenslower0007" x="428" y="80" width="62" height="28"/>
+	<SubTexture name="sirenslower0008" x="8" y="116" width="62" height="28"/>
+	<SubTexture name="sirenslower0009" x="78" y="116" width="62" height="28"/>
+	<SubTexture name="sirenslower0010" x="148" y="116" width="62" height="28"/>
+	<SubTexture name="sirenslower0011" x="218" y="116" width="62" height="28"/>
+	<SubTexture name="sirenslower0012" x="288" y="116" width="62" height="28"/>
+	<SubTexture name="sirenslower0013" x="358" y="116" width="62" height="28"/>
+	<SubTexture name="sirenslower0014" x="428" y="116" width="62" height="28"/>
+	<SubTexture name="sirenslower0015" x="8" y="152" width="62" height="28"/>
+	<SubTexture name="sirenslower0016" x="78" y="152" width="62" height="28"/>
+	<SubTexture name="sirenslower0017" x="148" y="152" width="62" height="28"/>
+	<SubTexture name="sirenslower0018" x="218" y="152" width="62" height="28"/>
+	<SubTexture name="sirenslower0019" x="288" y="152" width="62" height="28"/>
+	<SubTexture name="sirenslower0020" x="358" y="152" width="62" height="28"/>
+	<SubTexture name="sirenslower0021" x="428" y="152" width="62" height="28"/>
+	<SubTexture name="sirenslower0022" x="8" y="188" width="62" height="28"/>
+	<SubTexture name="sirenslower0023" x="78" y="188" width="62" height="28"/>
+	<SubTexture name="sirenslower0024" x="148" y="188" width="62" height="28"/>
+	<SubTexture name="sirenslower0025" x="218" y="188" width="62" height="28"/>
+</TextureAtlas>

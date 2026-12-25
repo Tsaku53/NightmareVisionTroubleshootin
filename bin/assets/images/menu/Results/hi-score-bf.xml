@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="hi-score-bf.png">
+	<!-- Created with Adobe Animate version 24.0.4.28 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="INTRO0000" x="5" y="5" width="314" height="65" frameX="0" frameY="0" frameWidth="358" frameHeight="65"/>
+	<SubTexture name="INTRO0001" x="5" y="75" width="194" height="65" frameX="-143" frameY="0" frameWidth="358" frameHeight="65"/>
+	<SubTexture name="INTRO0002" x="204" y="75" width="194" height="65" frameX="-164" frameY="0" frameWidth="358" frameHeight="65"/>
+	<SubTexture name="INTRO0003" x="5" y="145" width="187" height="57" frameX="-168" frameY="-2" frameWidth="358" frameHeight="65"/>
+	<SubTexture name="INTRO0004" x="197" y="145" width="187" height="57" frameX="-169" frameY="-2" frameWidth="358" frameHeight="65"/>
+	<SubTexture name="INTRO0005" x="197" y="145" width="187" height="57" frameX="-169" frameY="-2" frameWidth="358" frameHeight="65"/>
+	<SubTexture name="INTRO0006" x="197" y="145" width="187" height="57" frameX="-169" frameY="-2" frameWidth="358" frameHeight="65"/>
+	<SubTexture name="INTRO0007" x="197" y="145" width="187" height="57" frameX="-169" frameY="-2" frameWidth="358" frameHeight="65"/>
+	<SubTexture name="INTRO0008" x="197" y="145" width="187" height="57" frameX="-169" frameY="-2" frameWidth="358" frameHeight="65"/>
+	<SubTexture name="INTRO0009" x="197" y="145" width="187" height="57" frameX="-169" frameY="-2" frameWidth="358" frameHeight="65"/>
+	<SubTexture name="LOOP0000" x="197" y="145" width="187" height="57" frameX="0" frameY="0" frameWidth="358" frameHeight="65"/>
+	<SubTexture name="LOOP0001" x="197" y="145" width="187" height="57" frameX="0" frameY="0" frameWidth="358" frameHeight="65"/>
+	<SubTexture name="LOOP0002" x="5" y="207" width="187" height="57"/>
+	<SubTexture name="LOOP0003" x="5" y="207" width="187" height="57"/>
+</TextureAtlas>

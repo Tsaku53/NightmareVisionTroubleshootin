@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="difficulties.png">
+	<!-- Created with Adobe Animate version 21.0.5.40714 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="easy" x="0" y="129" width="177" height="43" frameX="0" frameY="0" frameWidth="177" frameHeight="43"/>
+    <SubTexture name="normal" x="0" y="86" width="177" height="43" frameX="0" frameY="0" frameWidth="177" frameHeight="43"/>
+    <SubTexture name="hard" x="0" y="43" width="177" height="43" frameX="0" frameY="0" frameWidth="177" frameHeight="43"/>
+    <SubTexture name="super" x="0" y="0" width="177" height="43" frameX="0" frameY="0" frameWidth="177" frameHeight="43"/>
+
+</TextureAtlas>

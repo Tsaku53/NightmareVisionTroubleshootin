@@ -1,0 +1,103 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="bios.png">
+	<!-- Created with Adobe Animate version 22.0.1.105 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="Bios-Idle0000" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0001" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0002" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0003" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0004" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0005" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0006" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0007" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0008" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0009" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0010" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0011" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0012" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0013" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0014" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0015" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0016" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0017" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0018" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0019" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0020" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0021" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0022" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0023" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0024" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0025" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0026" x="1173" y="8" width="1157" height="465"/>
+	<SubTexture name="Bios-Idle0027" x="1173" y="8" width="1157" height="465"/>
+	<SubTexture name="Bios-Idle0028" x="1173" y="8" width="1157" height="465"/>
+	<SubTexture name="Bios-Idle0029" x="1173" y="8" width="1157" height="465"/>
+	<SubTexture name="Bios-Idle0030" x="1173" y="8" width="1157" height="465"/>
+	<SubTexture name="Bios-Idle0031" x="2338" y="8" width="1157" height="465"/>
+	<SubTexture name="Bios-Idle0032" x="2338" y="8" width="1157" height="465"/>
+	<SubTexture name="Bios-Idle0033" x="2338" y="8" width="1157" height="465"/>
+	<SubTexture name="Bios-Idle0034" x="2338" y="8" width="1157" height="465"/>
+	<SubTexture name="Bios-Idle0035" x="2338" y="8" width="1157" height="465"/>
+	<SubTexture name="Bios-Idle0036" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0037" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0038" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0039" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0040" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0041" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0042" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0043" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0044" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0045" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0046" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0047" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0048" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0049" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0050" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0051" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0052" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0053" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0054" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0055" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0056" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0057" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0058" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0059" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0060" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0061" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0062" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0063" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0064" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0065" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0066" x="8" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0067" x="1173" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0068" x="1173" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0069" x="1173" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0070" x="1173" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0071" x="1173" y="481" width="1157" height="464" frameX="0" frameY="0" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0072" x="2338" y="481" width="1157" height="463" frameX="0" frameY="-1" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0073" x="2338" y="481" width="1157" height="463" frameX="0" frameY="-1" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0074" x="2338" y="481" width="1157" height="463" frameX="0" frameY="-1" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0075" x="2338" y="481" width="1157" height="463" frameX="0" frameY="-1" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0076" x="2338" y="481" width="1157" height="463" frameX="0" frameY="-1" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0077" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0078" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0079" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0080" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0081" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0082" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0083" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0084" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0085" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0086" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0087" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0088" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0089" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0090" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0091" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0092" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0093" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0094" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0095" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0096" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+	<SubTexture name="Bios-Idle0097" x="8" y="8" width="1157" height="463" frameX="0" frameY="-2" frameWidth="1157" frameHeight="465"/>
+</TextureAtlas>

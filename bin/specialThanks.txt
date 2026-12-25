@@ -1,0 +1,15 @@
+shaders used:
+
+https://www.shadertoy.com/view/3llBDS - glitch3.frag , thefox231
+https://www.shadertoy.com/view/XtlyDn - Doom Screen Melt , k_kondrak
+https://www.shadertoy.com/view/wsfyWr - Basic Glitch FX, HealliesGames
+https://www.shadertoy.com/view/Ntj3RK - rgb split - Glitch Art, HanShaoqiu
+https://www.shadertoy.com/view/3dXSzS - Glitch Effect - Color Shift, synergyseeker1
+https://www.shadertoy.com/view/MlXXRB - Glitch 0.1, xernobyl
+https://www.shadertoy.com/view/NtGXWw - Glitch screen jump, jianinz
+https://www.shadertoy.com/view/wlKfzc - Cave Story Transition, CelestialAmber
+https://www.shadertoy.com/view/XtBXDt - VHS, FMS_Cat
+https://www.shadertoy.com/view/Xc2yzy - Gradient Map, ioblackshaw
+https://www.shadertoy.com/view/DdKcDK - Distortion Shockwave, welches
+https://www.shadertoy.com/view/4lVSRm - Pixelated, IlyaLts 
+https://www.shadertoy.com/view/4Xt3D2 - FNF Rain Shadertoy Port, Orsonster (Modified by Zeroh)

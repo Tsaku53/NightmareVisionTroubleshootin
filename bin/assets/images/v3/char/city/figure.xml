@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="figure.png">
+	<!-- Created with Adobe Animate version 21.0.5.40714 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="neutral" x="0" y="0" width="483" height="490" frameX="0" frameY="0" frameWidth="483" frameHeight="490"/>
+    <SubTexture name="annoyed" x="483" y="0" width="483" height="518" frameX="0" frameY="0" frameWidth="483" frameHeight="518"/>
+</TextureAtlas>

@@ -1,0 +1,3 @@
+:dad:||streamer text 1
+:dad:||streamer text 2
+:dad:||streamer text 3

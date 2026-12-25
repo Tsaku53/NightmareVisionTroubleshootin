@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="particles.png">
+	<!-- Created with Adobe Animate version 20.5.1.31044 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="alpha" x="8" y="8" width="68" height="62"/>
+	<SubTexture name="beta" x="86" y="8" width="68" height="62"/>
+	<SubTexture name="omega" x="164" y="8" width="68" height="62"/>
+	<SubTexture name="delta" x="8" y="80" width="68" height="62"/>
+	<SubTexture name="idk" x="86" y="80" width="68" height="62"/>
+	<SubTexture name="man" x="164" y="80" width="68" height="62"/>
+</TextureAtlas>

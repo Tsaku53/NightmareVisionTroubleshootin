@@ -1,0 +1,9 @@
+:dad:|blank|* Ring, ring...!
+:dad:|blank|* Ring, ring...!
+:dad:|blank|* Ring, ring...!
+:dad:|blank|* Your message could not be delivered because you don't share a server with the recipient.
+:dad:|blank|* Or,#0.2# you disabled direct messages on your shared server.
+:dad:|blank|* Recipient is only accepting direct message requests from friends.
+:dad:|blank|* Or, you were blocked by the recipient.
+:dad:|blank|* Click.
+

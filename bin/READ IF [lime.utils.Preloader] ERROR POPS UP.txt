@@ -1,0 +1,10 @@
+ISSUE:
+There are issues with lime and recognizing the manifest/default.json file if the game was extracted to a path containing weird symbols or letters from certain languages.
+
+FOR EXAMPLE:
+if your game is located in 
+D:\盘\Troubleshootin
+you will get this error.
+
+FIX:
+Move the Troubleshootin' folder to another path that contains only english letters.

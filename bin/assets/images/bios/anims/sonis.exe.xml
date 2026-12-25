@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="sonis.exe.png">
+
+	<SubTexture name="frame0000" x="0" y="0" width="291" height="233"/>
+    <SubTexture name="frame0001" x="0" y="0" width="291" height="233"/>
+    <SubTexture name="frame0002" x="0" y="233" width="291" height="233"/>
+    <SubTexture name="frame0003" x="0" y="233" width="291" height="233"/>
+	
+</TextureAtlas>

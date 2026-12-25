@@ -6,8 +6,9 @@ import flixel.addons.transition.FlxTransitionableState;
 import flixel.group.FlxGroup;
 import flixel.util.FlxColor;
 import flixel.util.FlxTimer;
+import flixel.tweens.FlxTween;
+import flixel.tweens.FlxEase;
 
-import funkin.game.shaders.ColorSwap;
 import funkin.data.WeekData;
 import funkin.objects.Alphabet;
 
@@ -17,28 +18,28 @@ class TitleState extends MusicBeatState
 	public static var initialized:Bool = false;
 	public static var closedState:Bool = false;
 	
-	var skippedIntro:Bool = false;
 	var transitioning:Bool = false;
 	
-	var introEndingText:Array<String> = ['FRIDAY', 'NIGHT', 'FUNKIN'];
-	var randomIntroText:Array<String> = [];
-	
-	// objects
-	var textGroup:Null<FlxGroup> = null;
-	var ngSpr:Null<FlxSprite> = null;
-	var logo:Null<FlxSprite> = null;
-	var gfDance:Null<FlxSprite> = null;
 	var titleText:Null<FlxSprite> = null;
-	var swagShader:Null<ColorSwap> = null;
 	
-	var danceLeft:Bool = false;
+	var treeBase:Null<FlxSprite> = null;
+	var treeGrass:Null<FlxSprite> = null;
+	var treeLeaves:Null<FlxSprite> = null;
+	var aiHappy:Null<FlxSprite> = null;
+	var sky:Null<FlxSprite> = null;
+	var treeback:Null<FlxSprite> = null;
+	var treefore:Null<FlxSprite> = null;
+	var clouds:Null<FlxSprite> = null;
+	var bgsunoverlay:Null<FlxSprite> = null;
+	var cube1:Null<FlxSprite> = null;
+	var cube2:Null<FlxSprite> = null;
+	var logo2:Null<FlxSprite> = null;
 	
 	public static function init():Void
 	{
 		FunkinAssets.cache.clearStoredMemory();
 		FunkinAssets.cache.clearUnusedMemory();
 		
-		// for some reason the plugin scripts dont run sometimes when first loaded. oh well
 		funkin.scripting.PluginsManager.prepareSignals();
 		funkin.scripting.PluginsManager.populate();
 		
@@ -53,75 +54,126 @@ class TitleState extends MusicBeatState
 	{
 		init();
 		
-		randomIntroText = FlxG.random.getObject(getIntroText());
-		
 		initStateScript();
 		
-		startIntro();
+		if (!initialized)
+		{
+			FunkinSound.playMusic(Paths.music('freakyMenu'), 0);
+			FlxG.sound.music.fadeIn(4, 0, 0.7);
+		}
+		
+		Conductor.bpm = 102;
+		
+		sky = new FlxSprite(-10, -79).loadGraphic(Paths.image('menus/TSTitle/sky'));
+		sky.scale.set(0.6, 0.6);
+		sky.updateHitbox();
+		sky.scrollFactor.set(0, 0);
+		add(sky);
+		
+		clouds = new FlxSprite(-1.9, -66.7).loadGraphic(Paths.image('menus/TSTitle/clouds'));
+		clouds.scale.set(0.6, 0.6);
+		clouds.updateHitbox();
+		clouds.scrollFactor.set(0, 0.2);
+		
+		treeback = new FlxSprite(669, 594.7).loadGraphic(Paths.image('menus/TSTitle/treeback'));
+		treeback.scale.set(0.6, 0.6);
+		treeback.updateHitbox();
+		treeback.scrollFactor.set(0, 0.3);
+		add(treeback);
+		
+		treefore = new FlxSprite(70, 479.1).loadGraphic(Paths.image('menus/TSTitle/treefore'));
+		treefore.scale.set(0.6, 0.6);
+		treefore.scrollFactor.set(0, 0.4);
+		treefore.updateHitbox();
+		add(treefore);
+		
+		add(clouds); // Nuages au-dessus de treefore, mais sous le reste
+		
+		treeLeaves = new FlxSprite(508.4, -83.2);
+		treeLeaves.loadGraphic(Paths.image('menus/TSTitle/treeLeaves'), true, 1388, 496);
+		treeLeaves.animation.add('idle', [0, 1, 2, 3], 4, true);
+		treeLeaves.animation.play('idle');
+		treeLeaves.scale.set(0.6, 0.6);
+		treeLeaves.antialiasing = true;
+		treeLeaves.updateHitbox();
+		treeLeaves.scrollFactor.set(0, 0.4);
+		add(treeLeaves);
+		
+		treeBase = new FlxSprite(608.8, 8.2).loadGraphic(Paths.image('menus/TSTitle/treeBase'));
+		treeBase.scale.set(0.6, 0.6);
+		treeBase.updateHitbox();
+		treeBase.scrollFactor.set(0, 0.4);
+		add(treeBase);
+		
+		treeGrass = new FlxSprite(527.6, 349.8);
+		treeGrass.loadGraphic(Paths.image('menus/TSTitle/treeGrass'), true, 1332, 498);
+		treeGrass.animation.add('idle', [0, 1], 4, true);
+		treeGrass.animation.play('idle');
+		treeGrass.scale.set(0.61, 0.61);
+		treeGrass.updateHitbox();
+		treeGrass.scrollFactor.set(0, 0.5);
+		add(treeGrass);
+		
+		aiHappy = new FlxSprite(792, 147);
+		aiHappy.loadGraphic(Paths.image('menus/TSTitle/ai-happy'), true, 560, 580);
+		aiHappy.animation.add('idle', [0, 1, 2, 3, 4, 5, 6, 7], 4, true);
+		aiHappy.animation.play('idle');
+		aiHappy.scale.set(0.61, 0.61);
+		aiHappy.updateHitbox();
+		aiHappy.scrollFactor.set(0, 0.5);
+		add(aiHappy);
+		
+		cube1 = new FlxSprite(537.5, 233.7).loadGraphic(Paths.image('menus/TSTitle/cube1'));
+		cube1.scale.set(0.6, 0.6);
+		cube1.updateHitbox();
+		cube1.scrollFactor.set(0, 0.6);
+		add(cube1);
+		
+		cube2 = new FlxSprite(1195.5, 492.7).loadGraphic(Paths.image('menus/TSTitle/cube2'));
+		cube2.scale.set(0.6, 0.6);
+		cube2.updateHitbox();
+		cube2.scrollFactor.set(0, 0.6);
+		add(cube2);
+		
+		bgsunoverlay = new FlxSprite(1.8, -78.9).loadGraphic(Paths.image('menus/TSTitle/bgsunoverlay'));
+		bgsunoverlay.scale.set(0.6, 0.6);
+		bgsunoverlay.alpha = 0.5;
+		bgsunoverlay.updateHitbox();
+		bgsunoverlay.scrollFactor.set(0, 0.1);
+		add(bgsunoverlay);
+		
+		logo2 = new FlxSprite(22.9, 197.9).loadGraphic(Paths.image('menus/TSTitle/logo2'));
+		logo2.scale.set(0.56, 0.56);
+		logo2.updateHitbox();
+		logo2.scrollFactor.set(0, 0.7);
+		add(logo2);
+		
+		titleText = new FlxSprite(136.5, 598).loadAtlasFrames(Paths.getAtlasFrames('menus/TSTitle/titleEnter'));
+		titleText.animation.addByPrefix('idle', "Press Enter to Begin", 24);
+		titleText.animation.addByPrefix('press', "ENTER PRESSED", 24);
+		titleText.animation.play('idle');
+		titleText.updateHitbox();
+		titleText.scrollFactor.set(0, 1.0);
+		add(titleText);
+		
+		FlxTween.tween(logo2, {y: logo2.y + 15}, 2, {ease: FlxEase.quadInOut, type: PINGPONG});
+		FlxTween.tween(cube1, {y: cube1.y + 10}, 2.5, {ease: FlxEase.quadInOut, type: PINGPONG});
+		FlxTween.tween(cube2, {y: cube2.y + 12}, 2.8, {ease: FlxEase.quadInOut, type: PINGPONG});
+		FlxTween.tween(clouds, {x: clouds.x + 25}, 4, {ease: FlxEase.quadInOut, type: PINGPONG});
+		
+		FlxTween.tween(treefore, {angle: 1.5}, 3.5, {ease: FlxEase.quadInOut, type: PINGPONG});
+		FlxTween.tween(treeback, {angle: -1}, 4.2, {ease: FlxEase.quadInOut, type: PINGPONG});
+		
+		FlxG.camera.scroll.y = -100;
+		FlxTween.tween(FlxG.camera.scroll, {y: 0}, 2.2, {ease: FlxEase.quadOut});
 		
 		super.create();
 		
 		persistentUpdate = true;
 		
 		FlxG.mouse.visible = false;
-	}
-	
-	function startIntro()
-	{
-		if (!initialized)
-		{
-			FunkinSound.playMusic(Paths.music('freakyMenu'), 0);
-		}
 		
-		Conductor.bpm = 102;
-		
-		if (scriptGroup.call('onStartIntro') != ScriptConstants.STOP_FUNC)
-		{
-			swagShader = new ColorSwap();
-			
-			logo = new FlxSprite(-150, -100).loadAtlasFrames(Paths.getAtlasFrames('menus/title/logoBumpin'));
-			logo.animation.addByPrefix('bump', 'logo bumpin', 24, false);
-			logo.animation.play('bump');
-			logo.updateHitbox();
-			add(logo);
-			logo.shader = swagShader.shader;
-			
-			gfDance = new FlxSprite(512, 40).loadAtlasFrames(Paths.getAtlasFrames('menus/title/gfDanceTitle'));
-			gfDance.animation.addByIndices('danceLeft', 'gfDance', [30, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], "", 24, false);
-			gfDance.animation.addByIndices('danceRight', 'gfDance', [15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29], "", 24, false);
-			add(gfDance);
-			gfDance.shader = swagShader.shader;
-			
-			titleText = new FlxSprite(100, 576).loadAtlasFrames(Paths.getAtlasFrames('menus/title/titleEnter'));
-			titleText.animation.addByPrefix('idle', "Press Enter to Begin", 24);
-			titleText.animation.addByPrefix('press', "ENTER PRESSED", 24);
-			titleText.animation.play('idle');
-			titleText.updateHitbox();
-			add(titleText);
-			
-			textGroup = new FlxGroup();
-			add(textGroup);
-			
-			ngSpr = new FlxSprite(0, FlxG.height * 0.52, Paths.image('menus/title/newgrounds_logo'));
-			add(ngSpr);
-			ngSpr.visible = false;
-			ngSpr.scale.scale(0.8);
-			ngSpr.updateHitbox();
-			ngSpr.screenCenter(X);
-			
-			logo.alpha = 0.001;
-			gfDance.alpha = 0.001;
-			titleText.alpha = 0.001;
-		}
-		
-		if (initialized)
-		{
-			skipIntro();
-		}
-		else
-		{
-			initialized = true;
-		}
+		initialized = true;
 		
 		scriptGroup.call('onCreatePost', []);
 	}
@@ -132,7 +184,7 @@ class TitleState extends MusicBeatState
 		
 		final pressedEnter:Bool = FlxG.gamepads.lastActive?.justPressed.START || FlxG.keys.justPressed.ENTER || controls.ACCEPT;
 		
-		if (!transitioning && skippedIntro)
+		if (!transitioning)
 		{
 			if (pressedEnter && scriptGroup.call('onEnter', []) != ScriptConstants.STOP_FUNC)
 			{
@@ -153,68 +205,10 @@ class TitleState extends MusicBeatState
 			}
 		}
 		
-		if (pressedEnter && !skippedIntro)
-		{
-			skipIntro();
-		}
-		
-		if (swagShader != null)
-		{
-			if (controls.UI_LEFT) swagShader.hue -= elapsed * 0.1;
-			if (controls.UI_RIGHT) swagShader.hue += elapsed * 0.1;
-		}
-		
 		super.update(elapsed);
 	}
 	
-	function createCoolText(textArray:Array<String>, offset:Float = 0)
-	{
-		if (textGroup == null) return;
-		
-		for (i in 0...textArray.length)
-		{
-			final text:Alphabet = new Alphabet(0, 0, textArray[i], true);
-			text.screenCenter(X);
-			text.y += (i * 60) + 200 + offset;
-			
-			textGroup.add(text);
-		}
-	}
-	
-	function addMoreText(text:String, offset:Float = 0)
-	{
-		if (textGroup == null) return;
-		
-		final coolText:Alphabet = new Alphabet(0, 0, text, true);
-		coolText.screenCenter(X);
-		coolText.y += (textGroup.length * 60) + 200 + offset;
-		textGroup.add(coolText);
-	}
-	
-	function deleteCoolText()
-	{
-		if (textGroup != null && textGroup.members[0] != null)
-		{
-			for (i in 0...textGroup.length)
-			{
-				var txt = textGroup.members[0];
-				textGroup.remove(txt, true);
-				
-				txt = FlxDestroyUtil.destroy(txt);
-			}
-		}
-	}
-	
-	function getIntroText():Array<Array<String>>
-	{
-		if (!FunkinAssets.exists(Paths.txt('introText'))) return [];
-		
-		final fullText:String = FunkinAssets.getContent(Paths.txt('introText'));
-		
-		return [for (i in fullText.split('\n')) i.split('--')];
-	}
-	
-	var sickBeats:Int = 0; // Basically curBeat but won't be skipped if you hold the tab or resize the screen
+	var sickBeats:Int = 0;
 	
 	override function beatHit()
 	{
@@ -224,73 +218,6 @@ class TitleState extends MusicBeatState
 		{
 			sickBeats++;
 			scriptGroup.set('curBeat', sickBeats);
-		}
-		
-		if (logo != null)
-		{
-			logo.animation.play('bump', true);
-		}
-		
-		if (gfDance != null)
-		{
-			danceLeft = !danceLeft;
-			gfDance.animation.play(danceLeft ? 'danceRight' : 'danceLeft');
-		}
-		
-		if (!closedState)
-		{
-			switch (sickBeats)
-			{
-				case 1:
-					FunkinSound.playMusic(Paths.music('freakyMenu'), 0);
-					
-					FlxG.sound.music.fadeIn(4, 0, 0.7);
-				case 2:
-					createCoolText(['ninjamuffin99', 'phantomArcade', 'kawaisprite', 'evilsk8er']);
-				case 4:
-					addMoreText('present');
-				case 5:
-					deleteCoolText();
-				case 6:
-					createCoolText(['In association', 'with'], -40);
-				case 8:
-					addMoreText('newgrounds', -40);
-					if (ngSpr != null) ngSpr.visible = true;
-				case 9:
-					deleteCoolText();
-					if (ngSpr != null) ngSpr.visible = false;
-				case 10:
-					if (randomIntroText[0] != null) createCoolText([randomIntroText[0]]);
-				case 12:
-					if (randomIntroText[1] != null) addMoreText(randomIntroText[1]);
-				case 13:
-					deleteCoolText();
-				case 14:
-					if (introEndingText[0] != null) addMoreText(introEndingText[0]);
-				case 15:
-					if (introEndingText[1] != null) addMoreText(introEndingText[1]);
-				case 16:
-					if (introEndingText[2] != null) addMoreText(introEndingText[2]);
-				case 17:
-					skipIntro();
-			}
-		}
-	}
-	
-	public function skipIntro():Void
-	{
-		if (scriptGroup.call('onSkipIntro', []) != ScriptConstants.STOP_FUNC && !skippedIntro)
-		{
-			ngSpr?.kill();
-			textGroup?.kill();
-			
-			if (logo != null) logo.alpha = 1;
-			if (gfDance != null) gfDance.alpha = 1;
-			if (titleText != null) titleText.alpha = 1;
-			
-			FlxG.camera.flash(FlxColor.WHITE, 4);
-			
-			skippedIntro = true;
 		}
 	}
 }

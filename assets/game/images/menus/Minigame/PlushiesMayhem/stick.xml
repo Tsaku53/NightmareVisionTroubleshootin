@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="stick.png">
+	<!-- Created with Adobe Animate version 20.5.1.31044 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="stick0000" x="8" y="8" width="129" height="126"/>
+	<SubTexture name="stick0001" x="8" y="8" width="129" height="126"/>
+	<SubTexture name="stick0002" x="147" y="8" width="129" height="126"/>
+	<SubTexture name="stick0003" x="147" y="8" width="129" height="126"/>
+	<SubTexture name="stick0004" x="286" y="8" width="129" height="126"/>
+	<SubTexture name="stick0005" x="286" y="8" width="129" height="126"/>
+	<SubTexture name="stick0006" x="8" y="144" width="129" height="126"/>
+	<SubTexture name="stick0007" x="8" y="144" width="129" height="126"/>
+	<SubTexture name="stick0008" x="147" y="144" width="129" height="126"/>
+	<SubTexture name="stick0009" x="147" y="144" width="129" height="126"/>
+	<SubTexture name="stick0010" x="8" y="8" width="129" height="126"/>
+	<SubTexture name="stick0011" x="8" y="8" width="129" height="126"/>
+	<SubTexture name="stick0012" x="8" y="8" width="129" height="126"/>
+	<SubTexture name="stick0013" x="8" y="8" width="129" height="126"/>
+	<SubTexture name="stick0014" x="8" y="8" width="129" height="126"/>
+	<SubTexture name="stick0015" x="8" y="8" width="129" height="126"/>
+	<SubTexture name="stick0016" x="8" y="8" width="129" height="126"/>
+</TextureAtlas>
