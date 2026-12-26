@@ -1,12 +1,10 @@
 package funkin.states.editors;
 
-import funkin.objects.nodes.AttachedNode;
 import funkin.data.Chart;
 
 import haxe.ds.IntMap;
 import haxe.Json;
 import haxe.io.Bytes;
-import haxe.io.Path;
 
 import lime.media.AudioBuffer;
 
@@ -266,7 +264,7 @@ class OLDChartEditorState extends MusicBeatState
 		// DiscordClient.changePresence("Chart Editor", StringTools.replace(_song.song, '-', ' '));
 		DiscordClient.changePresence("Chart Editor", "Uhm idk mane burp");
 		
-		camHUD = new FunkinCamera();
+		camHUD = new FlxCamera();
 		camHUD.bgColor = 0x0;
 		FlxG.cameras.add(camHUD, false);
 		
@@ -343,11 +341,12 @@ class OLDChartEditorState extends MusicBeatState
 		strumLine = new FlxSprite(0, 50).makeGraphic(Std.int(GRID_SIZE * ((_song.keys * _song.lanes) + 1)), 4);
 		add(strumLine);
 		
-		quant = cast new AttachedSprite().loadAtlasFrames(Paths.getAtlasFrames('editors/chart_quant'));
+		quant = new AttachedSprite('editors/chart_quant', 'chart_quant');
 		quant.animation.addByPrefix('q', 'chart_quant', 0, false);
 		quant.animation.play('q', true, false, 0);
-		quant.attachedNode.tracked = strumLine;
-		quant.attachedNode.positionOffset.set(-32, 8);
+		quant.sprTracker = strumLine;
+		quant.xAdd = -32;
+		quant.yAdd = 8;
 		add(quant);
 		
 		strumLineNotes = new FlxTypedGroup<StrumNote>();
@@ -651,7 +650,7 @@ class OLDChartEditorState extends MusicBeatState
 			{
 				for (file in FunkinAssets.readDirectory(directory))
 				{
-					var path = Path.join([directory, file]);
+					var path = haxe.io.Path.join([directory, file]);
 					var isXml = false;
 					if (!FunkinAssets.isDirectory(path) && (file.endsWith('.json') || (file.endsWith('.xml') && (isXml = true))))
 					{
@@ -1014,15 +1013,15 @@ class OLDChartEditorState extends MusicBeatState
 		
 		check_mustHitSection = new FlxUICheckBox(10, 15, null, null, "Must hit section", 100);
 		check_mustHitSection.name = 'check_mustHit';
-		check_mustHitSection.checked = _song.notes[curSec]?.mustHitSection ?? false;
+		check_mustHitSection.checked = _song.notes[curSec].mustHitSection;
 		
 		check_gfSection = new FlxUICheckBox(10, check_mustHitSection.y + 22, null, null, "GF section", 100);
 		check_gfSection.name = 'check_gf';
-		check_gfSection.checked = _song.notes[curSec]?.gfSection ?? false;
+		check_gfSection.checked = _song.notes[curSec].gfSection;
 		// _song.needsVoices = check_mustHit.checked;
 		
 		check_altAnim = new FlxUICheckBox(check_gfSection.x + 120, check_gfSection.y, null, null, "Alt Animation", 100);
-		check_altAnim.checked = _song.notes[curSec]?.altAnim ?? false;
+		check_altAnim.checked = _song.notes[curSec].altAnim;
 		
 		stepperBeats = new FlxUINumericStepper(10, 100, 1, 4, 1, 6, 2, 1, new FlxUIInputTextEx(0, 0, 25));
 		stepperBeats.value = getSectionBeats();
@@ -1031,7 +1030,7 @@ class OLDChartEditorState extends MusicBeatState
 		check_altAnim.name = 'check_altAnim';
 		
 		check_changeBPM = new FlxUICheckBox(10, stepperBeats.y + 30, null, null, 'Change BPM', 100);
-		check_changeBPM.checked = _song.notes[curSec]?.changeBPM ?? false;
+		check_changeBPM.checked = _song.notes[curSec].changeBPM;
 		check_changeBPM.name = 'check_changeBPM';
 		
 		stepperSectionBPM = new FlxUINumericStepper(10, check_changeBPM.y + 20, 1, Conductor.bpm, 1, 999, 1, 1, new FlxUIInputTextEx(0, 0, 25));
@@ -1303,7 +1302,7 @@ class OLDChartEditorState extends MusicBeatState
 			{
 				for (file in FunkinAssets.readDirectory(directory))
 				{
-					var path = Path.join([directory, file]);
+					var path = haxe.io.Path.join([directory, file]);
 					if (!FunkinAssets.isDirectory(path))
 					{
 						for (ext in FunkinScript.H_EXTS)
@@ -1369,8 +1368,10 @@ class OLDChartEditorState extends MusicBeatState
 		tab_group_event.name = 'Events';
 		
 		#if MODS_ALLOWED
+		var eventPushedMap:Map<String, Bool> = new Map<String, Bool>();
 		var directories:Array<String> = [];
 		
+		#if MODS_ALLOWED
 		directories.push(Paths.mods('data/events/'));
 		directories.push(Paths.mods(Mods.currentModDirectory + '/data/events/'));
 		for (mod in Mods.globalMods)
@@ -1380,37 +1381,49 @@ class OLDChartEditorState extends MusicBeatState
 		directories.push(Paths.mods(Mods.currentModDirectory + '/events/'));
 		for (mod in Mods.globalMods)
 			directories.push(Paths.mods(mod + '/events/'));
-			
-		var eventexts = FunkinScript.H_EXTS.concat(["txt"]);
+		#end
 		
-		var pushedEvents:Array<String> = [];
-		for (event in eventStuff)
-			pushedEvents.push(event[0]);
-			
+		var eventexts = ['.txt', '.hx', '.hxs', '.hscript'];
+		var removeShit = [4, 3, 4, 8];
+		
 		for (i in 0...directories.length)
 		{
 			var directory:String = directories[i];
 			if (FunkinAssets.exists(directory))
 			{
-				var files = FunkinAssets.readDirectory(directory);
-				files.sort((a, b) -> return Path.extension(a) == "txt" ? 1 : 0);
-				
-				for (file in files)
+				for (file in FunkinAssets.readDirectory(directory))
 				{
-					var path = Path.join([directory, file]);
-					if (!FunkinAssets.isDirectory(path) && file != 'readme.txt' && eventexts.contains(Path.extension(file)))
+					var path = haxe.io.Path.join([directory, file]);
+					for (ext in 0...eventexts.length)
 					{
-						var fileToCheck:String = Path.withoutExtension(file);
-						if (!pushedEvents.contains(fileToCheck))
+						if (!FunkinAssets.isDirectory(path) && file != 'readme.txt' && file.endsWith(eventexts[ext]))
 						{
-							if (FunkinScript.H_EXTS.contains(Path.extension(file))) eventStuff.push([fileToCheck, 'scripted description']);
-							else eventStuff.push([fileToCheck, File.getContent(path)]);
+							var fileToCheck:String = file.substr(0, file.length - removeShit[ext]);
+							if (!eventPushedMap.exists(fileToCheck))
+							{
+								eventPushedMap.set(fileToCheck, true);
+								for (x in ['.hx', '.hxs', '.hscript'])
+								{
+									if (file.endsWith(x))
+									{
+										eventStuff.push([fileToCheck, 'scripted description']);
+										break;
+									}
+									else
+									{
+										eventStuff.push([fileToCheck, File.getContent(path)]);
+										break;
+									}
+								}
+							}
+							break;
 						}
-						pushedEvents.push(fileToCheck);
 					}
 				}
 			}
 		}
+		eventPushedMap.clear();
+		eventPushedMap = null;
 		#end
 		
 		descText = new FlxText(20, 200, 0, eventStuff[0][0]);
@@ -2122,8 +2135,8 @@ class OLDChartEditorState extends MusicBeatState
 						}
 						else if (FlxG.keys.pressed.ALT)
 						{
-							note.chartData[3] = noteTypeIntMap.get(currentType);
 							selectNote(note);
+							note.chartData[3] = noteTypeIntMap.get(currentType);
 							updateGrid();
 						}
 						else
@@ -2468,7 +2481,10 @@ class OLDChartEditorState extends MusicBeatState
 					
 					if (!playedSound[note.lane] && ((playSoundBf.checked && note.mustPress) || (playSoundDad.checked && !note.mustPress)))
 					{
-						FlxG.sound.play(Paths.sound('hitsound')).pan = (note.noteData < (_song.keys * .5) ? -0.3 : 0.3); // would be coolio
+						var soundToPlay = 'hitsound';
+						if (_song.player1 == 'gf') soundToPlay = ('GF_' + Std.string(note.noteData + 1)); // Easter egg
+						
+						FlxG.sound.play(Paths.sound(soundToPlay)).pan = (note.noteData < (_song.keys * .5) ? -0.3 : 0.3); // would be coolio
 						playedSound[note.lane] = true;
 					}
 				}
@@ -2685,11 +2701,6 @@ class OLDChartEditorState extends MusicBeatState
 					var alpha:Int = alpha;
 					var sub:Null<Int> = sub;
 					
-					if (_song.notes[curSec] == null)
-					{
-						continue;
-					}
-					
 					if ((!_song.notes[curSec].mustHitSection && (x < (_song.keys + 1) || x >= (_song.keys * 2 + 1))) ||
 						(_song.notes[curSec].mustHitSection && (x < 1 || x >= (_song.keys + 1)))) sub ??= 50;
 						
@@ -2762,8 +2773,6 @@ class OLDChartEditorState extends MusicBeatState
 	
 	function updateWaveform()
 	{
-		if (ClientPrefs.streamedMusic) return;
-		
 		#if desktop
 		if (waveformPrinted)
 		{
@@ -3154,10 +3163,6 @@ class OLDChartEditorState extends MusicBeatState
 	
 	function updateHeads():Void
 	{
-		if (_song.notes[curSec] == null)
-		{
-			return;
-		}
 		var mustHit:Bool = _song.notes[curSec].mustHitSection;
 		var isGF:Bool = _song.notes[curSec].gfSection;
 		
@@ -3239,11 +3244,6 @@ class OLDChartEditorState extends MusicBeatState
 		nextRenderedSustains.clear();
 		prevRenderedNotes.clear();
 		prevRenderedSustains.clear();
-		
-		if (_song.notes[curSec] == null)
-		{
-			return;
-		}
 		
 		// var skin:NoteSkinHelper = PlayState.noteSkin;
 		
@@ -3419,7 +3419,7 @@ class OLDChartEditorState extends MusicBeatState
 			}
 		}
 		
-		var note:EditorNote = new EditorNote(daStrumTime, intendedData % _song.keys, null, false, true);
+		var note:EditorNote = new EditorNote(daStrumTime, intendedData % _song.keys, null, null, true);
 		note.lane = Std.int(Math.max(Math.floor(intendedData / _song.keys), 0));
 		note.noteData = intendedData % _song.keys;
 		note.alreadyShifted = true;
@@ -3959,7 +3959,7 @@ class ChartingOptionsSubmenuOLD extends MusicBeatSubstate
 		add(grpMenuShit);
 		for (i in 0...menuItems.length)
 		{
-			var item = new Alphabet(0, 70 * i, menuItems[i], true);
+			var item = new Alphabet(0, 70 * i, menuItems[i], true, false);
 			item.isMenuItem = true;
 			item.targetY = i;
 			item.scrollFactor.set();

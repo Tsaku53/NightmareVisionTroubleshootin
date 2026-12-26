@@ -32,8 +32,6 @@ class ModManager implements IFlxDestroyable
 			FlipModifier,
 			InvertModifier,
 			DrunkModifier,
-			SpiralModifier,
-			TornadoModifier,
 			BeatModifier,
 			AlphaModifier,
 			ReceptorScrollModifier,
@@ -52,8 +50,6 @@ class ModManager implements IFlxDestroyable
 		quickRegister(new LocalRotateModifier(this, 'local'));
 		quickRegister(new SubModifier("noteSpawnTime", this));
 		setValue("noteSpawnTime", 2000);
-		
-		// le scroll speed
 		setValue("xmod", 1);
 		for (i in 0...PlayState.SONG.keys)
 			setValue('xmod$i', 1);
@@ -216,32 +212,18 @@ class ModManager implements IFlxDestroyable
 	
 	public function updateTimeline(curStep:Float) timeline.update(curStep);
 	
-	public inline function getBaseX(direction:Int, player:Int):Float
+	public function getBaseX(direction:Int, player:Int):Float
 	{
-		return (getCenterX(player, keys) + getStrumX(direction, keys));
-	}
-	
-	public static inline function getCenterX(player:Int, keys:Int):Float
-	{
-		return switch (player)
+		var x:Float = (FlxG.width * 0.5) + Note.swagWidth * (direction - (keys / 2) + .5) - 3;
+		switch (player)
 		{
 			case 0:
-				(FlxG.width - Note.swagWidth * (keys / 2) - 100 - 3);
+				x += FlxG.width * 0.5 - Note.swagWidth * (keys / 2) - 100;
 			case 1:
-				(Note.swagWidth * (keys / 2) + 100 - 3);
-			default:
-				(FlxG.width * 0.5 - 3);
+				x -= FlxG.width * 0.5 - Note.swagWidth * (keys / 2) - 100;
 		}
-	}
-	
-	public static inline function getStrumX(direction:Int, keys:Int):Float
-	{
-		return (Note.swagWidth * (direction - (keys / 2) + .5));
-	}
-	
-	public static inline function getBaseY():Float
-	{
-		return (Note.swagWidth * .5 + 50);
+		
+		return x;
 	}
 	
 	public function updateObject(beat:Float, obj:FlxSprite, pos:Vector3, player:Int)
@@ -301,17 +283,18 @@ class ModManager implements IFlxDestroyable
 		
 		if (!obj.active) return pos;
 		
-		pos.setTo(getBaseX(data, player), getBaseY() + diff, 0);
+		pos.x = getBaseX(data, player);
+		pos.y = (50 + diff + Note.swagWidth * .5);
+		pos.z = 0;
 		
 		if (activeMods[player] != null)
 		{
 			for (name in activeMods[player])
 			{
-				if (!obj.active || exclusions?.contains(name)) continue; // because some modifiers may want the path without reverse, for example. (which is actually more common than you'd think!)
-				
+				if (exclusions != null && exclusions.contains(name)) continue; // because some modifiers may want the path without reverse, for example. (which is actually more common than you'd think!)
 				var mod:Modifier = notemodRegister.get(name);
 				if (mod == null) continue;
-				
+				if (!obj.active) continue;
 				pos = mod.getPos(time, diff, tDiff, beat, pos, data, player, obj);
 			}
 		}

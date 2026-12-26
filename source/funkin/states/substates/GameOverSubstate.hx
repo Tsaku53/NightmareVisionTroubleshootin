@@ -151,25 +151,22 @@ class GameOverSubstate extends MusicBeatSubstate
 			}
 		}
 		
-		if (boyfriend != null)
+		if (boyfriend.getAnimName() == 'firstDeath' && boyfriend.isAnimFinished() && startedDeath)
 		{
-			if (boyfriend.getAnimName() == 'firstDeath' && boyfriend.isAnimFinished() && startedDeath)
+			boyfriend.playAnim('deathLoop');
+		}
+		
+		if (boyfriend.getAnimName() == 'firstDeath')
+		{
+			if (boyfriend.animCurFrame >= 12)
 			{
-				boyfriend.playAnim('deathLoop');
+				FlxG.camera.followLerp = 0.02;
 			}
 			
-			if (boyfriend.getAnimName() == 'firstDeath')
+			if (boyfriend.isAnimFinished())
 			{
-				if (boyfriend.animCurFrame >= 12)
-				{
-					FlxG.camera.followLerp = 0.02;
-				}
-				
-				if (boyfriend.isAnimFinished())
-				{
-					coolStartDeath();
-					startedDeath = true;
-				}
+				coolStartDeath();
+				startedDeath = true;
 			}
 		}
 		
@@ -205,7 +202,7 @@ class GameOverSubstate extends MusicBeatSubstate
 		if (!isEnding)
 		{
 			isEnding = true;
-			if (boyfriend != null) boyfriend.playAnim('deathConfirm', true);
+			boyfriend.playAnim('deathConfirm', true);
 			FlxG.sound.music.stop();
 			if (endSoundName != null) FlxG.sound.play(Paths.music(endSoundName));
 			new FlxTimer().start(0.7, function(tmr:FlxTimer) {
@@ -215,18 +212,6 @@ class GameOverSubstate extends MusicBeatSubstate
 			});
 			PlayState.instance?.scripts.call('onGameOverConfirm', [true]);
 		}
-	}
-	
-	override function beatHit()
-	{
-		PlayState.instance?.scripts.call('onBeatHit', []);
-		super.beatHit();
-	}
-	
-	override function stepHit()
-	{
-		PlayState.instance?.scripts.call('onStepHit', []);
-		super.stepHit();
 	}
 	
 	override function destroy()

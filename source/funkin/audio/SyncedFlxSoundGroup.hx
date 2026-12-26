@@ -69,7 +69,6 @@ class SyncedFlxSoundGroup extends FlxTypedGroup<FlxSound>
 		snd.time = time;
 		snd.pitch = pitch;
 		snd.volume = volume;
-		if (snd != getFirstAlive()) snd.endTime = snd.length;
 		
 		FlxG.sound.list.add(snd);
 		
@@ -77,22 +76,20 @@ class SyncedFlxSoundGroup extends FlxTypedGroup<FlxSound>
 	}
 	
 	/**
-	 * Culls through the group to find the largest delta
-	 * @param baseTime The reference to compare delta towards. Defaults to the groups first instance's time
+	 * Culls through the group to find the largest desync value
+	 * @param baseTime The reference to compare difference to. Defaults to the groups first instance's time
 	 */
-	public function getDesyncDifference(?baseTime:Float):Float
+	public function getDesyncDifference(?baseTime:Float)
 	{
 		final time = baseTime ?? getFirstAlive()?.time ?? 0.0;
 		
-		var highestDiff:Float = 0;
+		var diff:Float = 0;
 		forEachAlive(snd -> {
-			if (time > snd.length) return;
-			
-			final delta = Math.abs(snd.time - time);
-			if (delta > highestDiff) highestDiff = delta; // get the highest difference
+			final s = Math.abs(snd.time - time);
+			if (s > diff) diff = s; // get the highest difference
 		});
 		
-		return highestDiff;
+		return diff;
 	}
 	
 	/**
@@ -104,8 +101,6 @@ class SyncedFlxSoundGroup extends FlxTypedGroup<FlxSound>
 		final time = baseTime ?? getFirstAlive()?.time ?? 0.0;
 		
 		forEachAlive(snd -> {
-			if (time > snd.length) return;
-			
 			snd.pause();
 			snd.time = time;
 			snd.play(false, time);
@@ -226,29 +221,11 @@ class VocalGroup extends SyncedFlxSoundGroup
 @:nullSafety(Strict)
 class PlayableSong extends VocalGroup
 {
-	/**
-	 * The instrumental of the song.
-	 */
 	public var inst:Null<FlxSound> = null;
-	
-	public final onComplete:FlxSignal = new FlxSignal();
-	
-	/**
-	 * If true, the Inst is considered
-	 */
 	public var trackSwap:Bool = false;
-	
-	public var localTime:Float = 0;
-	public var maxDesyncDelta:Float = 35.0;
-	
 	public var splitVocals:Bool = false;
-	public var hasVoices:Bool = false;
-	public var isPlaying:Bool = false;
 	
-	/**
-	 * Loads an Inst, Vocals, Enemy track from a `Song` data
-	 */
-	public function loadSong(?data:Song):Void
+	public function populate(?data:Song):Void
 	{
 		volume = 1;
 		
@@ -269,129 +246,69 @@ class PlayableSong extends VocalGroup
 			final instSnd = Paths.trackSwap(data.song, 'main');
 			if (instSnd != null)
 			{
-				inst = add(new FlxSoundEx().loadEmbedded(instSnd));
+				inst = new FlxSoundEx().loadEmbedded(instSnd);
+				add(inst);
 			}
 			
 			final missTrack = Paths.trackSwap(data.song, 'miss');
 			if (missTrack != null) addOpponentVocals(new FlxSoundEx().loadEmbedded(missTrack));
 			
 			opponentVolume = 0;
-			return;
 		}
-		
-		inst = add(new FlxSoundEx().loadEmbedded(Paths.inst(data.song)));
-		
-		if (!data.needsVoices)
+		else
 		{
-			return;
+			inst = new FlxSoundEx().loadEmbedded(Paths.inst(data.song));
+			add(inst);
+			
+			if (data.needsVoices)
+			{
+				var playerSound = Paths.voices(data.song, 'player');
+				if (playerSound == null)
+				{
+					playerSound = Paths.voices(data.song, null);
+				}
+				if (playerSound != null) addPlayerVocals(new FlxSoundEx().loadEmbedded(playerSound));
+				
+				final opponentSound = Paths.voices(data.song, 'opp');
+				if (opponentSound != null) addOpponentVocals(new FlxSoundEx().loadEmbedded(opponentSound));
+				
+				splitVocals = playerVocals.length != 0 && opponentVocals.length != 0;
+			}
 		}
-		
-		final playerSound = Paths.voices(data.song, 'player') ?? Paths.voices(data.song);
-		
-		if (playerSound != null)
-		{
-			addPlayerVocals(new FlxSoundEx().loadEmbedded(playerSound));
-		}
-		
-		final opponentSound = Paths.voices(data.song, 'opp');
-		
-		if (opponentSound != null)
-		{
-			addOpponentVocals(new FlxSoundEx().loadEmbedded(opponentSound));
-		}
-		
-		hasVoices = true;
-		splitVocals = playerVocals.length != 0 && opponentVocals.length != 0;
 	}
 	
 	override public function play(forceRestart:Bool = false, startTime:Float = 0.0, ?endTime:Null<Float>)
 	{
 		if (trackSwap && inst != null) inst.volume = 0;
-		if (endTime == null || endTime == 0) endTime = songLength; // ?
+		if (endTime == null || endTime == 0)
+			endTime = songLength;
 		
-		isPlaying = true;
-		localTime = this.time;
 		super.play(forceRestart, startTime, endTime);
 	}
 	
-	override public function stop()
+	// for some reason the inst wont stop with calling stop? so itll just null it now. woohoo
+	public inline function stopInst() // bandaid remove later
 	{
-		isPlaying = false;
-		super.stop();
+		inst = FlxDestroyUtil.destroy(inst);
 	}
 	
-	/**
-	 * Updates track volume to mute the `Opponent` track when the user misses.
-	 */
 	public function miss()
-	{
-		setTrackVolumeState(true);
-	}
-	
-	/**
-	 * Updates track volume to unmute the `Player` track when the user hits a note.
-	 */
-	public function hit()
-	{
-		setTrackVolumeState(false);
-	}
-	
-	/**
-	 * Updates the tracks volume based on if the player has missed or not
-	 * @param hasMissed 
-	 */
-	public function setTrackVolumeState(hasMissed:Bool = false):Void // TODO: good docs
 	{
 		if (trackSwap)
 		{
-			if (inst != null) inst.volume = hasMissed ? 0 : 1;
-			opponentVolume = hasMissed ? 1 : 0;
+			if (inst != null) inst.volume = 0;
+			opponentVolume = 1;
 		}
-		else playerVolume = hasMissed ? 0 : 1;
+		else playerVolume = 0;
 	}
 	
-	inline function isSoundPlaying(snd:FlxSound):Bool
+	public function hit()
 	{
-		if (snd == null) return false;
-		
-		return isPlaying && snd.playing && snd.length > localTime;
-	}
-	
-	public function getLongestLength():Float
-	{
-		var length:Float = 0.0;
-		for (snd in members)
-			length = Math.max(length, snd.length);
-			
-		return length;
-	}
-	
-	override public function resync(?baseTime:Float)
-	{
-		super.resync(baseTime);
-		localTime = this.time;
-	}
-	
-	override function update(elapsed:Float)
-	{
-		super.update(elapsed);
-		
-		if (isPlaying)
+		if (trackSwap)
 		{
-			localTime += elapsed * 1000 * pitch;
-			
-			if (localTime > inst?.length ?? 0)
-			{
-				stop();
-				onComplete.dispatch();
-				isPlaying = false;
-			}
+			if (inst != null) inst.volume = 1;
+			opponentVolume = 0;
 		}
-	}
-	
-	override function destroy()
-	{
-		onComplete.removeAll();
-		super.destroy();
+		else playerVolume = 1;
 	}
 }

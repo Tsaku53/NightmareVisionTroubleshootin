@@ -37,7 +37,7 @@ class DiscordClient
 	 * 
 	 * use `changePresence` to change the displayed presence
 	 */
-	public static final discordPresence:DiscordRichPresence = new DiscordRichPresence();
+	public static final discordPresence:DiscordRichPresence = DiscordRichPresence.create();
 	
 	/**
 	 * The string value of the currently connected discord user.
@@ -50,18 +50,13 @@ class DiscordClient
 	 */
 	public static function init()
 	{
-		if (!ClientPrefs.discordEnabled)
-		{
-			close();
-			return;
-		}
-		final discordEventHandlers = new DiscordEventHandlers();
+		final discordEventHandlers = DiscordEventHandlers.create();
 		
 		discordEventHandlers.ready = cpp.Function.fromStaticFunction(onReady);
 		discordEventHandlers.errored = cpp.Function.fromStaticFunction(onError);
 		discordEventHandlers.disconnected = cpp.Function.fromStaticFunction(onDisconnect);
 		
-		Discord.Initialize(rpcId, cpp.RawPointer.addressOf(discordEventHandlers), true, null);
+		Discord.Initialize(rpcId, cpp.RawPointer.addressOf(discordEventHandlers), 1, null);
 		
 		if (thread == null)
 		{
@@ -87,30 +82,6 @@ class DiscordClient
 	}
 	
 	/**
-	 * Shuts down the current discord RPC connection
-	 */
-	public static function close():Void
-	{
-		if (initiated)
-		{
-			Discord.Shutdown();
-			Logger.log('user [$username] has disconnected.', NOTICE);
-		}
-		
-		username = 'Unknown';
-		initiated = false;
-	}
-	
-	/**
-	 * Restarts the current discord RPC connection
-	 */
-	public static function restart():Void
-	{
-		close();
-		init();
-	}
-	
-	/**
 	 * Triggered when discord connection fails.
 	 */
 	static function onError(errorCode:Int, message:cpp.ConstCharStar):Void
@@ -127,6 +98,15 @@ class DiscordClient
 	}
 	
 	/**
+	 * Shuts down the current discord RPC
+	 */
+	public static function close():Void
+	{
+		if (initiated) Discord.Shutdown();
+		initiated = false;
+	}
+	
+	/**
 	 * Triggered when discord connection is successfully connected
 	 */
 	static function onReady(request:cpp.RawConstPointer<DiscordUser>):Void
@@ -135,7 +115,9 @@ class DiscordClient
 		final discriminator:String = cast request[0].discriminator;
 		
 		username = discriminator != '0' ? '$user#$discriminator' : '$user';
-		Logger.log('Successfully connected to user [$username]', NOTICE);
+		var discordUser = '[$username]';
+		
+		Logger.log('Successfully connect to user $discordUser', NOTICE);
 		
 		changePresence();
 	}
@@ -206,9 +188,7 @@ class DiscordClient
 		
 	public static function close():Void {}
 	
-	public static function init():Void {}
-	
-	public static function restart():Void {}
+	public static function init() {}
 	
 	static function set_rpcId(value:String):String return (rpcId = value);
 }

@@ -345,46 +345,47 @@ class Mods
 		if (pack == null) return;
 		
 		currentModConfig = pack;
-		funkin.data.ModOptions.init(currentModDirectory);
 		
-		WindowUtil.setTitle(pack.windowTitle ?? WindowUtil.defaultAppTitle);
+		WindowUtil.setTitle(pack.windowTitle ?? 'Friday Night Funkin');
 		
-		var iconPath = Paths.getPath('images/branding/icon/icon64.png', null, true);
+		inline function resetIcon()
+		{
+			final path = Paths.getPath('images/branding/icon/icon64.png', null, true);
+			
+			FlxG.stage.window.setIcon(Image.fromBytes(FunkinAssets.getBytes(path)));
+		}
 		
 		if (pack.iconFile != null)
 		{
-			var path = Paths.getPath('images/${pack.iconFile}.png', null, true);
-			if (!FunkinAssets.exists(path))
-			{
-				Logger.log('Could not find Icon ${pack.iconFile}', ERROR);
-			}
+			final path = Paths.getPath('images/${pack.iconFile}.png', null, true);
+			
+			if (FunkinAssets.exists(path)) FlxG.stage.window.setIcon(Image.fromBytes(FunkinAssets.getBytes(path)));
 			else
 			{
-				iconPath = path;
+				resetIcon();
+				Logger.log('Could not find Icon ${pack.iconFile}', ERROR);
 			}
 		}
-		
-		WindowUtil.setIconFromPath(iconPath);
+		else resetIcon();
 		
 		if (pack.defaultTransition != null)
 		{
 			switch (pack.defaultTransition.toLowerCase())
 			{
 				case 'base', 'swipe':
-					MusicBeatState.transitionInState = SWIPE;
-					MusicBeatState.transitionOutState = SWIPE;
+					MusicBeatState.transitionInState = SwipeTransition;
+					MusicBeatState.transitionOutState = SwipeTransition;
 				case 'fade':
-					MusicBeatState.transitionInState = FADE;
-					MusicBeatState.transitionOutState = FADE;
+					MusicBeatState.transitionInState = FadeTransition;
+					MusicBeatState.transitionOutState = FadeTransition;
 				default:
-					MusicBeatState.transitionInState = SCRIPTED(pack.defaultTransition);
-					MusicBeatState.transitionOutState = SCRIPTED(pack.defaultTransition);
+					ScriptedTransition.setTransition(pack.defaultTransition);
 			}
 		}
 		else
 		{
-			MusicBeatState.transitionInState = MusicBeatState.DEFAULT_TRANSITION_STATE;
-			MusicBeatState.transitionOutState = MusicBeatState.DEFAULT_TRANSITION_STATE;
+			MusicBeatState.transitionInState = SwipeTransition;
+			MusicBeatState.transitionOutState = SwipeTransition;
 		}
 		
 		if (pack.discordClientID != null) funkin.api.DiscordClient.rpcId = pack.discordClientID;
@@ -392,7 +393,7 @@ class Mods
 		
 		Paths.DEFAULT_FONT = pack.defaultFont != null && FunkinAssets.exists(Paths.font(pack.defaultFont)) ? Paths.font(pack.defaultFont) : Paths.font('vcr.ttf');
 		
-		inline function dirExists(dir:String):Bool return dir != null && FunkinAssets.isDirectory('${Paths.MODS_DIRECTORY}/${Mods.currentModDirectory}/images/$dir');
+		inline function dirExists(dir:String):Bool return dir != null && FunkinAssets.isDirectory('content/${Mods.currentModDirectory}/images/$dir');
 		
 		Paths.UI_PREFIX = dirExists(pack.uiPrefix) ? pack.uiPrefix : 'UI/';
 		Paths.COMBO_PREFIX = dirExists(pack.comboPrefix) ? pack.comboPrefix : 'UI/combo/';

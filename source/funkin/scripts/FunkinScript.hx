@@ -1,7 +1,5 @@
 package funkin.scripts;
 
-import funkin.backend.FunkinShader.FunkinRuntimeShader;
-
 import extensions.hscript.Sharables;
 import extensions.hscript.IrisEx;
 
@@ -56,30 +54,21 @@ class FunkinScript extends IrisEx implements IFlxDestroyable
 	 */
 	public static function init()
 	{
-		#if FLX_DEBUG
-		FlxG.console.registerClass(Iris);
-		FlxG.console.registerClass(IrisEx);
-		FlxG.console.registerClass(FunkinScript);
-		#end
-		
-		// took this from imposter legacy thanks ashley
-		inline function formatFileLoc(fileName:String = 'hscript', lineNumber:Int = 0, x:String = '', prefix:String = '')
+		inline function formatFileLoc(fileName:String, lineNumber:Int, x:String)
 		{
-			var prefix = '[$prefix$fileName:$lineNumber]';
+			var tempName = '[$fileName:$lineNumber]';
 			
-			final modPath:String = Paths.mods(Mods.currentModDirectory + '/');
-			if (fileName.startsWith(modPath)) prefix = prefix.replace(modPath, '');
-			#if ASSET_REDIRECT
-			else if (fileName.startsWith(Paths.trail)) prefix = prefix.replace(Paths.trail, '');
-			#end
+			if (fileName.contains(Mods.currentModDirectory)) tempName = tempName.replace('content/${Mods.currentModDirectory}/', '');
 			
-			return '$prefix - $x';
+			tempName += ' - $x';
+			
+			return tempName;
 		}
 		
 		Iris.warn = (x, ?pos) -> {
 			final output:String = formatFileLoc(pos.fileName, pos.lineNumber, x);
 			
-			DebugTextPlugin.instance.addText(Std.string(output), Logger.getHexColourFromSeverity(WARN));
+			DebugTextPlugin.addText(Std.string(output), Logger.getHexColourFromSeverity(WARN));
 			
 			Iris.logLevel(ERROR, x, pos);
 		}
@@ -87,7 +76,7 @@ class FunkinScript extends IrisEx implements IFlxDestroyable
 		Iris.error = (x, ?pos) -> {
 			final output:String = formatFileLoc(pos.fileName, pos.lineNumber, x);
 			
-			DebugTextPlugin.instance.addText(Std.string(output), Logger.getHexColourFromSeverity(ERROR));
+			DebugTextPlugin.addText(Std.string(output), Logger.getHexColourFromSeverity(ERROR));
 			
 			Iris.logLevel(NONE, x, pos);
 		}
@@ -95,7 +84,7 @@ class FunkinScript extends IrisEx implements IFlxDestroyable
 		Iris.print = (x, ?pos) -> {
 			final output:String = formatFileLoc(pos.fileName, pos.lineNumber, x);
 			
-			DebugTextPlugin.instance.addText(Std.string(output), Logger.getHexColourFromSeverity(PRINT));
+			DebugTextPlugin.addText(Std.string(output), Logger.getHexColourFromSeverity(PRINT));
 			
 			Iris.logLevel(NONE, x, pos);
 		}
@@ -103,75 +92,68 @@ class FunkinScript extends IrisEx implements IFlxDestroyable
 	
 	/**
 	 * Creates a new `FunkinScript` from a string
-	 * @param scriptContent The raw content of a script in a string.
-	 * @param name The name of the script.
+	 * @param script 
+	 * @param name 
+	 * @param additionalVars 
 	 */
-	public static function fromString(script:String, ?name:String = "Script", autoExecute:Bool = true, ?shareables:Sharables, ?modFolder:String)
+	public static function fromString(script:String, ?name:String = "Script", ?additionalVars:Map<String, Any>, ?shareables:Sharables)
 	{
-		return new FunkinScript(script, name, autoExecute, shareables, modFolder);
+		return new FunkinScript(script, name, additionalVars, shareables);
 	}
 	
 	/**
-	 * Creates a new `FunkinScript` from a file path
+	 * Creates a new `FunkinScript` from a filepath
 	 * 
-	 * Note: there is no safety checking if the file exists.
-	 * 
-	 * @param file The path to the file
-	 * @param name The name of the script. if null, `file` is used.
+	 * @param file 
+	 * @param name 
+	 * @param additionalVars 
 	 */
-	public static function fromFile(file:String, ?name:String, autoExecute:Bool = true, ?shareables:Sharables, ?modFolder:String)
+	public static function fromFile(file:String, ?name:String, ?additionalVars:Map<String, Any>, ?shareables:Sharables)
 	{
 		name ??= file;
 		
-		modFolder ??= Paths.getModFolder(file, 'scripts');
-		
-		return new FunkinScript(FunkinAssets.getContent(file), name, autoExecute, shareables, modFolder);
+		return new FunkinScript(FunkinAssets.getContent(file), name, additionalVars, shareables);
 	}
 	
 	/**
-	 * The Exception provided when execution fails.
-	 * 
-	 * This will be null if parsing succeeded.
+	 * is true if parsing failed
 	 */
-	public var parsingException:Null<haxe.Exception> = null;
+	@:noCompletion public var __garbage:Bool = false;
 	
-	/**
-	 * @return Bool Whether parsing was successful.
-	 */
-	public function parsingFailed():Bool // this is more so a function for clarity.
-	{
-		return parsingException != null;
-	}
-	
-	public var modFolder:Null<String>;
-	
-	public function new(script:String, ?name:String = "Script", autoExecute:Bool = true, ?shareables:Sharables, ?modFolder:String)
+	public function new(script:String, ?name:String = "Script", ?additionalVars:Map<String, Any>, ?shareables:Sharables)
 	{
 		super(script, {name: name, autoRun: false, autoPreset: false}, shareables);
 		
 		(cast interp : InterpEx).parent = FlxG.state;
-		
-		this.modFolder = modFolder;
+		// interp = new InterpEx(FlxG.state);
 		
 		preset();
 		
-		if (autoExecute) execute();
+		if (additionalVars != null)
+		{
+			for (key => obj in additionalVars)
+				set(key, additionalVars.get(obj));
+		}
+		
+		tryExecute();
 	}
 	
-	override function execute():Dynamic
+	/**
+	 * safer parsing
+	 */
+	inline function tryExecute()
 	{
-		final retVal = try
+		var ret:Dynamic = null;
+		try
 		{
-			super.execute();
+			ret = execute();
 		}
 		catch (e)
 		{
-			parsingException = e;
-			
+			__garbage = true;
 			Logger.log('[${name}]: PARSING ERROR: $e', ERROR, true);
-			null;
 		}
-		return retVal;
+		return ret;
 	}
 	
 	// kept for notescript stuff
@@ -199,7 +181,7 @@ class FunkinScript extends IrisEx implements IFlxDestroyable
 				{
 					returnVal = Reflect.callMethod(theObject, daFunc, parameters ?? []);
 				}
-				catch (e)
+				catch (e:haxe.Exception)
 				{
 					#if sys
 					Sys.println(e.message);
@@ -237,13 +219,13 @@ class FunkinScript extends IrisEx implements IFlxDestroyable
 		set("Type", Type);
 		set("script", this);
 		set("Dynamic", Dynamic);
-		set('modFolder', modFolder);
 		
 		set('StringMap', haxe.ds.StringMap);
 		set('IntMap', haxe.ds.IntMap);
 		set('ObjectMap', haxe.ds.ObjectMap);
 		
 		set("Main", Main);
+		set("Lib", openfl.Lib);
 		set("Assets", lime.utils.Assets);
 		set("OpenFlAssets", openfl.utils.Assets);
 		
@@ -253,14 +235,18 @@ class FunkinScript extends IrisEx implements IFlxDestroyable
 		set('Function_Halt', funkin.scripting.ScriptConstants.HALT_FUNC);
 		set('Function_Stop', funkin.scripting.ScriptConstants.STOP_FUNC);
 		set('Function_Continue', funkin.scripting.ScriptConstants.CONTINUE_FUNC);
+		set('curBeat', 0);
+		set('curStep', 0);
+		set('curSection', 0);
+		set('curDecBeat', 0);
+		set('curDecStep', 0);
 		set('version', Main.NMV_VERSION.trim());
-		set('asset_redirect', #if ASSET_REDIRECT true #else false #end);
 		set('Defines', funkin.data.Defines);
 		
 		// set flixel related stuff
 		set("FlxG", flixel.FlxG);
 		set("FlxSprite", flixel.FlxSprite);
-		set("FlxCamera", funkin.backend.FunkinCamera);
+		set("FlxCamera", extensions.flixel.FlxCameraEx);
 		set("FlxMath", flixel.math.FlxMath);
 		set("FlxTimer", flixel.util.FlxTimer);
 		set("FlxTween", flixel.tweens.FlxTween);
@@ -292,7 +278,6 @@ class FunkinScript extends IrisEx implements IFlxDestroyable
 		set("FlxTextAlign", funkin.utils.MacroUtil.buildAbstract(flixel.text.FlxText.FlxTextAlign));
 		set('FlxAxes', funkin.utils.MacroUtil.buildAbstract(flixel.util.FlxAxes));
 		set("FlxKey", funkin.utils.MacroUtil.buildAbstract(flixel.input.keyboard.FlxKey));
-		set("FlxGamepadInputID", funkin.utils.MacroUtil.buildAbstract(flixel.input.gamepad.FlxGamepadInputID));
 		set('BlendMode', funkin.utils.MacroUtil.buildAbstract(openfl.display.BlendMode));
 		
 		set("keyToString", (key:Int) -> {
@@ -358,7 +343,8 @@ class FunkinScript extends IrisEx implements IFlxDestroyable
 		set("BGSprite", BGSprite);
 		set("StrumNote", StrumNote);
 		set("Alphabet", Alphabet);
-		set("FunkinSprite", funkin.objects.FunkinSprite);
+		set("AttachedSprite", AttachedSprite);
+		set("AttachedAlphabet", AttachedAlphabet);
 		
 		set("CutsceneHandler", funkin.objects.CutsceneHandler);
 		set('DialogueBox', funkin.objects.DialogueBox);
@@ -416,11 +402,21 @@ class FunkinScript extends IrisEx implements IFlxDestroyable
 			set("inPlaystate", false);
 		}
 		
-		set("newShader", FunkinRuntimeShader.fromPath);
-		
-		set("newOption", (key:String, type:String, defaultValue:Dynamic, ?settings:funkin.data.ModOptions.OptionSettings) -> {
-			funkin.data.ModOptions.add(this.modFolder, key, type, defaultValue, settings);
+		set("newShader", (?fragFile:String, ?vertFile:String) -> {
+			var fragPath = fragFile != null ? Paths.fragment(fragFile) : null;
+			var vertPath = vertFile != null ? Paths.vertex(vertFile) : null;
+			
+			if (fragPath != null)
+			{
+				if (FunkinAssets.exists(fragPath)) fragPath = FunkinAssets.getContent(fragPath);
+			}
+			
+			if (vertPath != null)
+			{
+				if (FunkinAssets.exists(vertPath)) vertPath = FunkinAssets.getContent(vertPath);
+			}
+			
+			return new funkin.backend.FunkinShader.FunkinRuntimeShader(fragPath, vertPath);
 		});
-		set("getOption", funkin.data.ModOptions.getValue);
 	}
 }

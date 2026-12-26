@@ -1,7 +1,6 @@
 package funkin.utils;
 
 import lime.app.Application;
-import lime.graphics.Image;
 
 import openfl.Lib;
 
@@ -297,12 +296,9 @@ class WindowUtil
 		
 		if (window == null) return;
 		
-		#if mac
-		final dpiScale = 1.0;
-		#else
 		final dpi = lime.system.System.getDisplay(0)?.dpi ?? 96;
+		
 		final dpiScale = dpi / 96;
-		#end
 		
 		@:privateAccess
 		{
@@ -311,19 +307,5 @@ class WindowUtil
 		}
 		
 		centerWindow();
-	}
-	
-	/**
-	 * Changes the windows `icon` from a file path
-	 */
-	public static function setIconFromPath(path:String)
-	{
-		if (!FunkinAssets.exists(path))
-		{
-			Logger.log('Could not find Icon $path', ERROR);
-			return;
-		}
-		
-		FlxG.stage.window.setIcon(Image.fromBytes(FunkinAssets.getBytes(path)));
 	}
 }

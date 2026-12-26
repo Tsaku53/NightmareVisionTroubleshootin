@@ -37,59 +37,6 @@ class ControlsSubState extends MusicBeatSubstate
 	
 	public var state:BindState = BindState.NONE;
 	
-	// separated the typedef groups into public static vars so that theyre easily moddable if u have custom keybinds
-	public static var NOTES_GROUP = [];
-	public static var UI_GROUP = [];
-	public static var WINDOW_GROUP = [];
-	public static var VOLUME_GROUP = [];
-	public static var DEBUG_GROUP = [];
-	
-	public static function resetGroups()
-	{
-		NOTES_GROUP = [
-			{label: "Left", action: NOTE_LEFT},
-			{label: "Down", action: NOTE_DOWN},
-			{label: "Up", action: NOTE_UP},
-			{label: "Right", action: NOTE_RIGHT},
-			{label: "Dodge", action: NOTE_DODGE},
-			null,
-		];
-		
-		UI_GROUP = [
-			{label: "Left", action: UI_LEFT},
-			{label: "Down", action: UI_DOWN},
-			{label: "Up", action: UI_UP},
-			{label: "Right", action: UI_RIGHT},
-			null,
-			{label: "Reset", action: RESET},
-			{label: "Accept", action: ACCEPT},
-			{label: "Back", action: BACK},
-			{label: "Pause", action: PAUSE},
-			null,
-		];
-		
-		WINDOW_GROUP = [
-			{label: "Fullscreen", action: FULLSCREEN},
-			null,
-		];
-		
-		VOLUME_GROUP = [
-			{label: "Mute", action: "volume_mute"},
-			{label: "Up", action: "volume_up"},
-			{label: "Down", action: "volume_down"},
-			null,
-		];
-		
-		DEBUG_GROUP = [
-			{label: "Key 1", action: "debug_1"},
-			{label: "Key 2", action: "debug_2"},
-			{label: "Debug Display", action: SWITCH_DEBUG_DISPLAY},
-			{label: "Soft Reload", action: SOFT_RELOAD},
-			{label: "Hard Reload", action: HARD_RELOAD},
-			null,
-		];
-	}
-	
 	var optionsList:Array<ControlsOption> = [];
 	
 	var controlsGroup = new FlxTypedContainer<ControlsGroup>();
@@ -99,11 +46,11 @@ class ControlsSubState extends MusicBeatSubstate
 	var resetKeysLabel:Alphabet;
 	var resetGamepadLabel:Alphabet;
 	
-	public function new()
+	public function new(device:Device)
 	{
 		super();
 		
-		camera = new FunkinCamera();
+		camera = new FlxCamera();
 		FlxG.cameras.add(camera);
 		
 		camPos = new FlxObject();
@@ -121,32 +68,53 @@ class ControlsSubState extends MusicBeatSubstate
 		bg.screenCenter();
 		add(bg);
 		
-		final group = new ControlsGroup("NOTES", NOTES_GROUP, 0);
-		controlsGroup.add(group);
-		
-		final group = new ControlsGroup("UI", UI_GROUP, group.groupLastIndex);
+		final group = new ControlsGroup("NOTES", [
+			{label: "Left", action: NOTE_LEFT},
+			{label: "Down", action: NOTE_DOWN},
+			{label: "Up", action: NOTE_UP},
+			{label: "Right", action: NOTE_RIGHT},
+			null,
+		], 0);
 		controlsGroup.add(group);
 		
 		resetGamepadLabel = new Alphabet(0, 80 * group.groupLastIndex, "Reset to Default Buttons", true);
 		resetGamepadLabel.screenCenter(X);
 		add(resetGamepadLabel);
 		
-		final group = new ControlsGroup("WINDOW", WINDOW_GROUP, group.groupLastIndex);
+		final group = new ControlsGroup("UI", [
+			{label: "Left", action: UI_LEFT},
+			{label: "Down", action: UI_DOWN},
+			{label: "Up", action: UI_UP},
+			{label: "Right", action: UI_RIGHT},
+			null,
+			{label: "Reset", action: RESET},
+			{label: "Accept", action: ACCEPT},
+			{label: "Back", action: BACK},
+			{label: "Pause", action: PAUSE},
+			null,
+		], group.groupLastIndex);
 		controlsGroup.add(group);
 		
-		final group = new ControlsGroup("VOLUME", VOLUME_GROUP, group.groupLastIndex);
+		final group = new ControlsGroup("VOLUME", [
+			{label: "Mute", action: "volume_mute"},
+			{label: "Up", action: "volume_up"},
+			{label: "Down", action: "volume_down"},
+			null,
+		], group.groupLastIndex);
 		controlsGroup.add(group);
 		
-		final group = new ControlsGroup("DEBUG", DEBUG_GROUP, group.groupLastIndex);
+		final group = new ControlsGroup("DEBUG", [
+			{label: "Key 1", action: "debug_1"},
+			{label: "Key 2", action: "debug_2"},
+			null,
+		], group.groupLastIndex);
 		controlsGroup.add(group);
 		
 		resetKeysLabel = new Alphabet(0, 80 * group.groupLastIndex, "Reset to Default Keys", true);
 		resetKeysLabel.screenCenter(X);
 		add(resetKeysLabel);
 		
-		final gamepad = FlxG.gamepads.getFirstActiveGamepad();
-		
-		this.device = gamepad != null ? Gamepad(gamepad.id) : Keys;
+		this.device = device;
 		
 		refreshOptionsList();
 		
@@ -174,7 +142,7 @@ class ControlsSubState extends MusicBeatSubstate
 		optionsList = [];
 		for (group in controlsGroup)
 		{
-			if (device == Keys || group.label.text == "NOTES" || group.label.text == "UI")
+			if (device == Keys || group.label.text == "NOTES")
 			{
 				group.visible = true;
 				for (option in group.options)
@@ -191,7 +159,6 @@ class ControlsSubState extends MusicBeatSubstate
 	
 	var leaving:Bool = false;
 	var bindingTime:Float = 0;
-	var extraTime:Float = 0;
 	
 	override function update(elapsed:Float)
 	{
@@ -224,34 +191,26 @@ class ControlsSubState extends MusicBeatSubstate
 					case d: d;
 				}
 				
-				// controllers are insanely annoying and, for some reason, register the inputs at the same time as the bind.
-				// so. Artificial delay time !
-				if(extraTime > 0)
-					extraTime -= elapsed;
+				handleIndex();
 				
-				if(extraTime <= 0)
+				if (!(controls.UI_LEFT_P && controls.UI_RIGHT_P) && (controls.UI_LEFT_P || controls.UI_RIGHT_P))
 				{
-					handleIndex();
-					
-					if (!(controls.UI_LEFT_P && controls.UI_RIGHT_P) && (controls.UI_LEFT_P || controls.UI_RIGHT_P))
-					{
-						if (controls.UI_LEFT_P) currentBindIndex--;
-						else if (controls.UI_RIGHT_P) currentBindIndex++;
-						FlxG.sound.play(Paths.sound('scrollMenu'));
-					}
-					
-					if (controls.BACK)
-					{
-						ClientPrefs.reloadControls();
-						close();
-						FlxG.sound.play(Paths.sound('cancelMenu'));
-					}
-					
-					if (controls.ACCEPT)
-					{
-						state = REBIND;
-						currentBind.visible = false;
-					}
+					if (controls.UI_LEFT_P) currentBindIndex--;
+					else if (controls.UI_RIGHT_P) currentBindIndex++;
+					FlxG.sound.play(Paths.sound('scrollMenu'));
+				}
+				
+				if (controls.BACK)
+				{
+					ClientPrefs.reloadControls();
+					close();
+					FlxG.sound.play(Paths.sound('cancelMenu'));
+				}
+				
+				if (controls.ACCEPT)
+				{
+					state = REBIND;
+					currentBind.visible = false;
 				}
 				
 			case SELECT_RESET:
@@ -279,22 +238,15 @@ class ControlsSubState extends MusicBeatSubstate
 				}
 				
 			case REBIND:
-				var isGamepad = false;
 				var inputID:Int = switch device
 				{
-					case Keys: 
-						isGamepad = false;
-						FlxG.keys.firstJustPressed();
-					case Gamepad(id): 
-						isGamepad = true; 
-						FlxG.gamepads.getByID(id).firstJustPressedID();
+					case Keys: FlxG.keys.firstJustPressed();
+					case Gamepad(id): FlxG.gamepads.getByID(id).firstJustPressedID();
 				}
 				if (inputID > -1)
 				{
 					currentOption.change(device, inputID);
 					FlxG.sound.play(Paths.sound('confirmMenu'));
-					extraTime = (isGamepad ? 0.2 : 0);
-					trace(extraTime);
 					state = SELECT;
 					currentBind.visible = true;
 				}
@@ -303,7 +255,6 @@ class ControlsSubState extends MusicBeatSubstate
 				
 				if (bindingTime > 5)
 				{
-					currentOption.change(device, -1);
 					FlxG.sound.play(Paths.sound('scrollMenu'));
 					state = SELECT;
 					bindingTime = 0;
@@ -445,13 +396,13 @@ class ControlsGroup extends FlxContainer
 	{
 		super();
 		
-		this.label = new Alphabet(0, (80 * groupIndex++) - 55, label, true);
+		this.label = new Alphabet(0, (80 * groupIndex++) - 55, label);
 		this.label.screenCenter(X);
 		add(this.label);
 		
 		for (option in options)
 		{
-			if (option != null) this.options.add(new ControlsOption(100, (80 * groupIndex), option.label, option.action));
+			if (option != null) this.options.add(new ControlsOption(200, (80 * groupIndex), option.label, option.action));
 			groupIndex++;
 		}
 		add(this.options);
@@ -476,7 +427,7 @@ class ControlsOption extends FlxSpriteContainer
 		this.label = new Alphabet(0, 0, label, true);
 		add(this.label);
 		
-		binds = new FlxTypedSpriteContainer<Alphabet>(700, -55);
+		binds = new FlxTypedSpriteContainer<Alphabet>(400, -55);
 		add(binds);
 		
 		this.action = action;
@@ -512,12 +463,7 @@ class ControlsOption extends FlxSpriteContainer
 		binds.members[index].changeText(switch device
 		{
 			case Keys: InputFormatter.getKeyName(inputID);
-			case Gamepad(id):
-				if (inputID == -1) '---'; else
-				{
-					var gamepad = FlxG.gamepads.getByID(id);
-					gamepad != null ? gamepad.getInputLabel(inputID).toUpperCase() : '---';
-				}
+			case Gamepad(id): FlxG.gamepads.getByID(id).getInputLabel(inputID).toUpperCase();
 		});
 		
 		binds.members[index].alpha = alpha;

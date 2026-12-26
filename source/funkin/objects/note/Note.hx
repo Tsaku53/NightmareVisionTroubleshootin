@@ -1,6 +1,5 @@
 package funkin.objects.note;
 
-import funkin.game.Rating;
 import funkin.backend.math.Vector3;
 
 import flixel.FlxSprite;
@@ -23,99 +22,9 @@ typedef EventNote =
 	value2:String
 }
 
-abstract QueueNote(Array<Dynamic>) to Array<Dynamic>
-{
-	public function new(strumTime:Float, sustainLength:Float, noteData:Int, noteType:Null<String>, isSustainNote:Bool = false, playField:Int = 0)
-	{
-		this = [strumTime, sustainLength, noteData, noteType, isSustainNote, false, playField, false, null];
-	}
-	
-	public var strumTime(get, set):Float;
-	public var sustainLength(get, set):Float;
-	public var noteData(get, set):Int;
-	public var noteType(get, set):Null<String>;
-	public var isSustainNote(get, set):Bool;
-	public var isSustainEnd(get, set):Bool;
-	public var playField(get, set):Int;
-	public var gfNote(get, set):Bool;
-	public var tail(get, set):Null<Array<QueueNote>>;
-	
-	function get_strumTime():Float return this[0];
-	
-	function get_sustainLength():Float return this[1];
-	
-	function get_noteData():Int return this[2];
-	
-	function get_noteType():Null<String> return this[3];
-	
-	function get_isSustainNote():Bool return this[4];
-	
-	function get_isSustainEnd():Bool return this[5];
-	
-	function get_playField():Int return this[6];
-	
-	function get_gfNote():Bool return this[7];
-	
-	function get_tail():Null<Array<QueueNote>> return this[8];
-	
-	function set_strumTime(v:Float):Float return this[0] = v;
-	
-	function set_sustainLength(v:Float):Float return this[1] = v;
-	
-	function set_noteData(v:Int):Int return this[2] = v;
-	
-	function set_noteType(v:Null<String>):Null<String> return this[3] = v;
-	
-	function set_isSustainNote(v:Bool):Bool return this[4] = v;
-	
-	function set_isSustainEnd(v:Bool):Bool return this[5] = v;
-	
-	function set_playField(v:Int):Int return this[6] = v;
-	
-	function set_gfNote(v:Bool):Bool return this[7] = v;
-	
-	function set_tail(v:Null<Array<QueueNote>>):Null<Array<QueueNote>> return this[8] = v;
-}
-
-abstract NoteSharedTailState(Array<Dynamic>) to Array<Dynamic>
-{
-	public function new(parent:Note)
-	{
-		this = [parent, [], null, false, false];
-	}
-	
-	public var parent(get, set):Note;
-	public var tail(get, set):Array<Note>;
-	public var splash(get, set):Null<SustainSplash>;
-	public var active(get, set):Bool;
-	public var missed(get, set):Bool;
-	
-	function get_parent():Note return this[0];
-	
-	function get_tail():Array<Note> return this[1];
-	
-	function get_splash():Null<SustainSplash> return this[2];
-	
-	function get_active():Bool return this[3];
-	
-	function get_missed():Bool return this[4];
-	
-	function set_parent(v:Note):Note return this[0] = v;
-	
-	function set_tail(v:Array<Note>):Array<Note> return this[1] = v; // well this one is useless
-	
-	function set_splash(v:Null<SustainSplash>):Null<SustainSplash> return this[2] = v;
-	
-	function set_active(v:Bool):Bool return this[3] = v;
-	
-	function set_missed(v:Bool):Bool return this[4] = v;
-}
-
-class Note extends funkin.game.modchart.ModchartNote
+class Note extends FunkinSprite implements funkin.game.modchart.IModNote
 {
 	public static var defaultNotes = ['No Animation', 'GF Sing', ''];
-	
-	var queueNote:Null<QueueNote> = null;
 	
 	public var row:Int = 0;
 	public var lane:Int = 0;
@@ -127,7 +36,7 @@ class Note extends funkin.game.modchart.ModchartNote
 	public var typeOffsetX:Float = 0; // used to offset notes, mainly for note types. use in place of offset.x and offset.y when offsetting notetypes
 	public var typeOffsetY:Float = 0;
 	
-	public var noteDiff(get, never):Float;
+	public var noteDiff:Float = 1000;
 	public var quant:Int = 4;
 	
 	public var z:Float = 0;
@@ -142,8 +51,9 @@ class Note extends funkin.game.modchart.ModchartNote
 	public var strumTime:Float = 0;
 	
 	public var mustPress:Bool = false;
+	public var noteData:Int = 0;
 	public var hitPriority:Int = 1;
-	public var canBeHit(get, never):Bool;
+	public var canBeHit:Bool = false;
 	public var tooLate:Bool = false;
 	public var wasGoodHit:Bool = false;
 	public var ignoreNote:Bool = false;
@@ -154,12 +64,11 @@ class Note extends funkin.game.modchart.ModchartNote
 	
 	public var spawned:Bool = false;
 	
-	// shared between a note and its tail to prevent some issues
-	// its kind of  fuking stupid theres probably some other way to fix it but i cant think rn
-	public var tailState:NoteSharedTailState;
-	
 	public var tail:Array<Note> = []; // for sustains
-	public var parent:Null<Note> = null;
+	public var parent:Note;
+	
+	// 0 to 1, 1 = missed
+	public var coyoteProgress:Float = 0;
 	
 	/**
 	 * if true, the note cannot be hit.
@@ -174,6 +83,11 @@ class Note extends funkin.game.modchart.ModchartNote
 	
 	public var alreadyShifted:Bool = false;
 	
+	public var eventName:String = '';
+	public var eventLength:Int = 0;
+	public var eventVal1:String = '';
+	public var eventVal2:String = '';
+	
 	public var rgbGraphics:RGBGraphics;
 	public var rgbEnabled:Bool = true;
 	public var reAssignable:Bool = true;
@@ -182,12 +96,15 @@ class Note extends funkin.game.modchart.ModchartNote
 	public var skipScale:Bool = false;
 	public var gfNote:Bool = false;
 	
-	public var earlyHitMult:Float = 1;
+	private var earlyHitMult:Float = 0.5;
 	
 	@:isVar
 	public var daWidth(get, never):Float;
 	
-	inline function get_daWidth():Float return (playField == null ? Note.swagWidth : playField.swagWidth);
+	public function get_daWidth()
+	{
+		return playField == null ? Note.swagWidth : playField.swagWidth;
+	}
 	
 	public static var swagWidth:Float = 160 * 0.7;
 	
@@ -196,7 +113,6 @@ class Note extends funkin.game.modchart.ModchartNote
 	public var noteSplashSat:Float = 0;
 	public var noteSplashBrt:Float = 0;
 	
-	public var scaleMod:Float = 1; // modify note scale for note types and whatnot
 	public var offsetX:Float = 0;
 	public var offsetY:Float = 0;
 	public var offsetAngle:Float = 0;
@@ -210,17 +126,8 @@ class Note extends funkin.game.modchart.ModchartNote
 	
 	public var hitHealth:Float = 0.023;
 	public var missHealth:Float = 0.0475;
-	public var rating:Null<Rating> = null;
-	
-	@:deprecated("Use Note.rating.ratingMod instead!")
-	public var ratingMod(get, never):Float; // -1 = unknown, 0.25 = shit, 0.5 = bad, 0.75 = good, 1 = sick
-	
-	inline function get_ratingMod():Float
-	{
-		final mod:Float = rating?.ratingMod ?? -1;
-		return mod == 9 ? -1 : mod;
-	}
-	
+	public var rating:String = 'unknown';
+	public var ratingMod:Float = 0; // 9 = unknown, 0.25 = shit, 0.5 = bad, 0.75 = good, 1 = sick
 	public var ratingDisabled:Bool = false;
 	
 	public var texture(default, set):String = null;
@@ -238,11 +145,9 @@ class Note extends funkin.game.modchart.ModchartNote
 	public var player:Int = 0;
 	
 	public var owner:Character = null;
-	public var singers:Array<Character> = null;
 	public var playField(default, set):PlayField;
 	public var sustainSplash:SustainSplash = null;
 	public var noteSplash:NoteSplash = null;
-	public var strum:StrumNote = null;
 	
 	public var skin:NoteSkin;
 	
@@ -272,170 +177,108 @@ class Note extends funkin.game.modchart.ModchartNote
 	{
 		noteScript = null;
 		
-		switch (value)
+		if (noteData > -1 && noteType != value)
 		{
-			case 'Alt Animation':
-				animSuffix = '-alt';
-				
-			case 'Hurt Note':
-				hitPriority = 0;
-				ignoreNote = mustPress;
-				missHealth = isSustainNote ? 0.1 : 0.3;
-				hitCausesMiss = true;
-				setCustomColor([0xFF101010, 0xFFFF0000, 0xFF990022]);
-				
-			case 'No Animation':
-				noAnimation = true;
-				noMissAnimation = true;
-				
-			case 'GF Sing':
-				gfNote = true;
-				
-			case 'Ghost Note':
-				alpha = 0.8;
-				color = 0xffa19f9f;
-				
-			default:
-				if (!inEditor) noteScript = PlayState.instance.noteTypeScripts.getScript(value);
+			switch (value)
+			{
+				case 'Alt Animation':
+					animSuffix = '-alt';
+				case 'Hurt Note':
+					hitPriority = 0;
+					ignoreNote = mustPress;
+					missHealth = isSustainNote ? 0.1 : 0.3;
+					hitCausesMiss = true;
+					rgbGraphics.r = 0xFF101010;
+					rgbGraphics.g = 0xFFFF0000;
+					rgbGraphics.b = 0xFF990022;
+					
+				case 'No Animation':
+					noAnimation = true;
+					noMissAnimation = true;
+				case 'GF Sing':
+					gfNote = true;
+				case 'Ghost Note':
+					alpha = 0.8;
+					color = 0xffa19f9f;
+				default:
+					if (!inEditor) noteScript = PlayState.instance.noteTypeScripts.getScript(value);
+					// else noteScript = ChartEditorState.instance.notetypeScripts.get(value);
+					
+					if (noteScript != null) noteScript.executeFunc("setupNote", [this], this);
+			}
+			noteType = value;
 		}
-		
 		if (hitCausesMiss) canMiss = true;
 		
-		return noteType = value;
+		return value;
 	}
 	
-	public function new(strumTime:Float = 0, noteData:Int = 0, ?prevNote:Note, sustainNote:Bool = false, inEditor:Bool = false, player:Int = 0)
+	public function new(strumTime:Float, noteData:Int, ?prevNote:Note, ?sustainNote:Bool = false, ?inEditor:Bool = false, ?player:Int = 0)
 	{
 		super();
 		
-		this.player = player;
+		if (prevNote == null) prevNote = this;
+		
 		this.prevNote = prevNote;
-		this.isSustainNote = sustainNote;
-		this.strumTime = strumTime;
-		this.noteData = noteData;
+		this.player = player;
+		isSustainNote = sustainNote;
+		
+		if (ClientPrefs.quants && canQuant)
+		{
+			var beat = Conductor.getBeat(strumTime);
+			if (prevNote != null && isSustainNote) quant = prevNote.quant;
+			else quant = NoteUtil.getQuant(beat);
+		}
 		this.inEditor = inEditor;
 		
-		rgbEnabled = (NoteUtil.getSkinFromID(player)?.inEngineColoring ?? false);
+		// MAKE SURE ITS DEFINITELY OFF SCREEN?
+		y -= 2000;
+		this.strumTime = strumTime;
+		if (!inEditor)
+		{
+			this.strumTime += ClientPrefs.noteOffset;
+			visualTime = PlayState.instance.getNoteInitialTime(this.strumTime);
+		}
 		
-		_resetTexture();
-	}
-	
-	public inline function _reset():Void
-	{
-		exists = true;
-		alive = true;
-		garbage = spawned = false;
-		reAssignable = true;
+		this.noteData = noteData;
 		
-		hitPriority = 1;
-		hitHealth = .023;
-		missHealth = .0475;
-		scaleMod = 1;
+		if (noteData > -1)
+		{
+			rgbGraphics = NoteUtil.getCurColors(noteData, quant, player);
+			rgbEnabled = NoteUtil.getSkinFromID(player)?.inEngineColoring ?? false;
+			
+			texture = '';
+			
+			if (!isSustainNote) playAnim(animation.exists('scroll') ? 'scroll' : 'scroll$noteData');
+		}
 		
-		noAnimation = noMissAnimation = ratingDisabled = hitCausesMiss = false;
+		if (prevNote != null) prevNote.nextNote = this;
 		
-		ignoreNote = tooLate = wasGoodHit = noteWasHit = hitByOpponent = false;
-		
-		owner = null;
-		singers?.resize(0);
-		
-		tail.resize(0);
-		sustainSplash = null;
-		noteSplash = null;
-		nextNote = null;
-		clipRect = null;
-		alpha = 1;
-	}
-	
-	inline function get_tail():Array<Note> return tailState.tail;
-	
-	inline function _resetTexture():Void
-	{
-		if (ClientPrefs.quants && canQuant) quant = (prevNote?.quant ?? NoteUtil.getQuant(Conductor.getBeat(strumTime)));
-		
-		rgbGraphics = NoteUtil.getCurColors(noteData, quant, player);
-		rgbEnabled = NoteUtil.getSkinFromID(player)?.inEngineColoring ?? false;
-		
-		updateColors();
-		
-		prefix = suffix = animSuffix = texture = '';
-		
-		playAnim(getDefaultAnim(), true);
-		updateHitbox();
+		if (isSustainNote && prevNote != null)
+		{
+			hitsoundDisabled = true;
+			
+			copyAngle = false;
+			
+			playAnim(animation.exists('holdend') ? 'holdend' : 'holdend$noteData');
+			isSustainEnd = true;
+			updateHitbox();
+			
+			animSuffix = prevNote.animSuffix;
+			
+			missHealth = 0.0475;
+			
+			if (prevNote.isSustainNote)
+			{
+				prevNote.playAnim(animation.exists('hold') ? 'hold' : 'hold$noteData');
+				prevNote.isSustainEnd = false;
+				
+				prevNote.updateHitbox();
+			}
+		}
+		else if (!isSustainNote) earlyHitMult = 1;
 		
 		baseScale.copyFrom(scale);
-	}
-	
-	public function preRecycle(?queueNote:QueueNote, ?parent:Note, ?prevNote:Note):Void
-	{
-		_reset();
-		
-		this.parent = parent;
-		
-		if (parent != null)
-		{
-			tailState = parent.tailState;
-		}
-		else if (tailState == null || tailState.tail.length > 0)
-		{
-			tailState = new NoteSharedTailState(this);
-		}
-		else
-		{
-			tailState.missed = false;
-			tailState.splash = null;
-		}
-		
-		if (prevNote != null)
-		{
-			this.prevNote = prevNote;
-			prevNote.nextNote = this;
-		}
-		
-		if (queueNote != null)
-		{
-			this.queueNote = queueNote;
-			
-			gfNote = queueNote.gfNote;
-			noteData = queueNote.noteData;
-			isSustainEnd = queueNote.isSustainEnd;
-			isSustainNote = queueNote.isSustainNote;
-			player = lane = queueNote.playField;
-			
-			strumTime = queueNote.strumTime;
-			sustainLength = queueNote.sustainLength;
-		}
-		
-		mustPress = (player == 0);
-		blockHit = false;
-		
-		hitsoundDisabled = isSustainNote;
-		
-		_resetTexture();
-		
-		if (queueNote != null) noteType = queueNote.noteType;
-		
-		if (!inEditor) strumTime += ClientPrefs.noteOffset;
-		
-		updateVisualTime();
-	}
-	
-	public function postRecycle():Void
-	{
-		noteScript?.executeFunc('setupNote', [this], this);
-	}
-	
-	public inline function updateVisualTime():Void
-	{
-		visualTime = PlayState.instance.getNoteInitialTime(strumTime);
-		visualLength = (PlayState.instance.getNoteInitialTime(strumTime + sustainLength) - visualTime);
-	}
-	
-	public inline function getDefaultAnim():String
-	{
-		var anim:String = (isSustainNote ? (isSustainEnd ? 'holdend' : 'hold') : 'scroll');
-		
-		return (animation.exists('$anim$noteData') ? '$anim$noteData' : anim);
 	}
 	
 	var lastNoteOffsetXForPixelAutoAdjusting:Float = 0;
@@ -465,7 +308,8 @@ class Note extends funkin.game.modchart.ModchartNote
 			if (_skin == null || _skin.length < 1) _skin = 'NOTE_assets';
 		}
 		
-		var animName:String = (animation.name ?? getDefaultAnim());
+		var animName:String = null;
+		if (animation.curAnim != null) animName = animation.curAnim.name;
 		
 		var arraySkin:Array<String> = _skin.split('/');
 		var lastIndex:Int = arraySkin.length - 1;
@@ -526,7 +370,7 @@ class Note extends funkin.game.modchart.ModchartNote
 			addOffset(anim.anim, anim.offsets[0], anim.offsets[1]);
 		}
 		
-		setGraphicSize(Std.int(width * skin.noteScale * scaleMod));
+		setGraphicSize(Std.int(width * skin.noteScale));
 		
 		baseScale.copyFrom(scale);
 	}
@@ -567,11 +411,9 @@ class Note extends funkin.game.modchart.ModchartNote
 		}
 	}
 	
-	var _cacheRect:Null<FlxRect> = null; // jsut for pooling
-	
 	inline function getRect()
 	{
-		final rect = (clipRect ?? _cacheRect ?? (_cacheRect = FlxRect.get()));
+		final rect = (clipRect ?? new FlxRect());
 		
 		rect.x = 0;
 		rect.y = 0;
@@ -587,7 +429,10 @@ class Note extends funkin.game.modchart.ModchartNote
 		
 		if (!inEditor)
 		{
-			noteScript?.executeFunc("update", [this, elapsed], this);
+			if (noteScript != null)
+			{
+				noteScript.executeFunc("update", [this, elapsed], this);
+			}
 		}
 		
 		if (rgbGraphics != null)
@@ -597,22 +442,21 @@ class Note extends funkin.game.modchart.ModchartNote
 			rgbGraphics.alpha = (alphaMod * alphaMod2) * (playField?.baseAlpha ?? 1.0);
 		}
 		
-		if (tooLate && !inEditor && alpha > 0.3) alpha = 0.3;
-	}
-	
-	public inline function get_noteDiff():Float
-	{
-		return (strumTime - Conductor.songPosition);
-	}
-	
-	public inline function get_canBeHit():Bool
-	{
-		return (Math.abs(noteDiff) <= (hitbox * earlyHitMult));
-	}
-	
-	public inline function isLate():Bool
-	{
-		return (strumTime < Conductor.songPosition - Conductor.safeZoneOffset && !wasGoodHit);
+		var actualHitbox:Float = hitbox * earlyHitMult;
+		
+		var diff = (strumTime - Conductor.songPosition);
+		noteDiff = diff;
+		var absDiff = Math.abs(diff);
+		canBeHit = absDiff <= actualHitbox;
+		
+		if (!isSustainNote) if (strumTime < Conductor.songPosition - Conductor.safeZoneOffset && !wasGoodHit) tooLate = true;
+		else if (parent != null) // coyote timer
+			if (parent.coyoteProgress >= 1 && !wasGoodHit) tooLate = true;
+			
+		if (tooLate && !inEditor)
+		{
+			if (alpha > 0.3) alpha = 0.3;
+		}
 	}
 	
 	override function drawSimple(camera:FlxCamera)
@@ -629,12 +473,8 @@ class Note extends funkin.game.modchart.ModchartNote
 	
 	override public function destroy()
 	{
-		playField?.removeNote(this);
-		
-		prevNote = nextNote = parent = null;
-		tailState = null;
-		
-		_cacheRect?.put();
+		if (playField != null) playField.removeNote(this);
+		prevNote = null;
 		super.destroy();
 	}
 	

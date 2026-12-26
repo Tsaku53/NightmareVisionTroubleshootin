@@ -38,7 +38,6 @@ class Character extends Bopper
 	
 	public var animTimer:Float = 0;
 	public var specialAnim:Bool = false;
-	public var holding(default, set):Bool = false;
 	public var stunned:Bool = false;
 	
 	/**
@@ -113,11 +112,9 @@ class Character extends Bopper
 	public var ghostAlpha:Float = 0.6;
 	
 	/**
-	 * The hit time of the last note in milliseconds.
-	 * 
-	 * Only used for double note ghosts.
+	 * Last hit row index
 	 */
-	public var lastHitTime:Float = -1000;
+	public var mostRecentRow:Int = 0; // for ghost anims n shit
 	
 	// Used on Character Editor
 	public var isPlayerInEditor:Null<Bool> = null;
@@ -184,7 +181,6 @@ class Character extends Bopper
 		
 		this.healthIcon = json.healthicon;
 		this.vSliceSustains = json.vslice_sustains;
-		this.ghostsEnabled = json.ghosts_enabled;
 		this.singDuration = json.sing_duration;
 		this.noAntialiasing = json.no_antialiasing;
 		
@@ -270,7 +266,7 @@ class Character extends Bopper
 			return;
 		}
 		
-		if (animTimer > 0 && !getAnimName().endsWith('-return'))
+		if (animTimer > 0 && !getAnimName().endsWith('-end'))
 		{
 			animTimer -= elapsed;
 			if (animTimer <= 0)
@@ -280,26 +276,38 @@ class Character extends Bopper
 			}
 		}
 		
-		if (specialAnim && isAnimFinished() && !holding)
+		if (specialAnim && isAnimFinished())
 		{
 			specialAnim = false;
 			dance(forceDance);
 		}
-		else if (getAnimName().endsWith('miss') && isAnimFinished() && holdTimer >= Conductor.stepCrotchet * 0.002 * singDuration)
+		else if (getAnimName().endsWith('miss') && isAnimFinished())
 		{
 			dance(forceDance);
 			finishAnim();
 		}
-		else if (getAnimName().endsWith('-return') && isAnimFinished())
+		else if (getAnimName().endsWith('-end') && isAnimFinished())
 		{
 			dance(forceDance);
 		}
 		
-		if (getAnimName().startsWith('sing') || holding) holdTimer += elapsed;
-		
-		if (!holding && holdTimer >= Conductor.stepCrotchet * 0.001 * singDuration)
+		if (getAnimName().startsWith('sing'))
 		{
-			dance(forceDance);
+			holdTimer += elapsed;
+		}
+		else if (isPlayer) holdTimer = 0;
+		
+		if (holdTimer >= Conductor.stepCrotchet * 0.0011 * singDuration)
+		{
+			if (hasAnim(getAnimName() + '-end'))
+			{
+				playAnim(getAnimName() + '-end', true);
+			}
+			else
+			{
+				dance(forceDance);
+			}
+			
 			holdTimer = 0;
 		}
 		
@@ -310,6 +318,7 @@ class Character extends Bopper
 			for (ghost in doubleGhosts)
 				ghost.update(elapsed);
 		}
+		
 		super.update(elapsed);
 	}
 	
@@ -325,33 +334,13 @@ class Character extends Bopper
 		super.draw();
 	}
 	
-	function set_holding(isIt:Bool):Bool
-	{
-		if (!isIt && holding && holdTimer >= Conductor.stepCrotchet * 0.001 * singDuration)
-		{
-			dance(forceDance);
-			holdTimer = 0;
-		}
-		
-		return holding = isIt;
-	}
-	
 	/**
-	 * Plays the characters idle animation.
-	 * First checks if a transition to idle (-return) animation exists,
-	 * then plays the idle animation.
+	 * Plays the characters idle animation
 	 */
 	override function dance(forced:Bool = false)
 	{
 		if (debugMode || specialAnim) return;
-		if (hasAnim(getAnimName() + '-return'))
-		{
-			playAnim(getAnimName() + '-return', true);
-		}
-		else
-		{
-			super.dance(forced);
-		}
+		super.dance(forced);
 	}
 	
 	override function playAnim(animToPlay:String, isForced:Bool = false, isReversed:Bool = false, frame:Int = 0)
@@ -364,7 +353,7 @@ class Character extends Bopper
 	
 	override function onBeatHit(beat:Int)
 	{
-		if (stunned || getAnimName().startsWith('sing') || holding) return;
+		if (stunned || getAnimName().startsWith('sing')) return;
 		super.onBeatHit(beat);
 	}
 	

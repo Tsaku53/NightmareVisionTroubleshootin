@@ -1,6 +1,5 @@
 package funkin.states.options;
 
-import flixel.FlxObject;
 import flixel.group.FlxGroup.FlxTypedGroup;
 import flixel.math.FlxMath;
 import flixel.text.FlxText;
@@ -11,7 +10,6 @@ import flixel.FlxSprite;
 import funkin.objects.*;
 import funkin.backend.MusicBeatSubstate;
 import funkin.objects.Character;
-import funkin.objects.nodes.AttachedNode;
 
 class BaseOptionsMenu extends MusicBeatSubstate
 {
@@ -19,9 +17,9 @@ class BaseOptionsMenu extends MusicBeatSubstate
 	public var curSelected:Int = 0;
 	public var optionsArray:Array<Option>;
 	
-	public var grpOptions:FlxTypedGroup<FlxSprite>; // fix this
+	public var grpOptions:FlxTypedGroup<Dynamic>; // fix this
 	public var checkboxGroup:FlxTypedGroup<CheckboxThingie>;
-	public var grpTexts:FlxTypedGroup<FlxSprite>;
+	public var grpTexts:FlxTypedGroup<Dynamic>;
 	
 	public var bg:FlxSprite;
 	
@@ -52,10 +50,10 @@ class BaseOptionsMenu extends MusicBeatSubstate
 		add(bg);
 		
 		// avoids lagspikes while scrolling through menus!
-		grpOptions = new FlxTypedGroup<FlxSprite>();
+		grpOptions = new FlxTypedGroup<Dynamic>();
 		add(grpOptions);
 		
-		grpTexts = new FlxTypedGroup<FlxSprite>();
+		grpTexts = new FlxTypedGroup<Dynamic>();
 		add(grpTexts);
 		
 		checkboxGroup = new FlxTypedGroup<CheckboxThingie>();
@@ -65,7 +63,7 @@ class BaseOptionsMenu extends MusicBeatSubstate
 		descBox.alpha = 0.6;
 		add(descBox);
 		
-		titleText = new Alphabet(0, 0, title, true, 0.6);
+		titleText = new Alphabet(0, 0, title, true, false, 0, 0.6);
 		titleText.x += 60;
 		titleText.y += 40;
 		titleText.alpha = 0.4;
@@ -79,12 +77,12 @@ class BaseOptionsMenu extends MusicBeatSubstate
 		
 		for (i in 0...optionsArray.length)
 		{
-			var optionText:Alphabet = new Alphabet(0, 70 * i, optionsArray[i].name, false);
+			var optionText:Alphabet = new Alphabet(0, 70 * i, optionsArray[i].name, false, false);
 			optionText.isMenuItem = true;
-			optionText.x += 125;
+			optionText.x += 300;
 			/*optionText.forceX = 300;
 				optionText.yMult = 90; */
-			optionText.xAdd = 125;
+			optionText.xAdd = 200;
 			optionText.targetY = i;
 			grpOptions.add(optionText);
 			
@@ -99,15 +97,11 @@ class BaseOptionsMenu extends MusicBeatSubstate
 			{
 				optionText.x -= 80;
 				optionText.xAdd -= 80;
-				var valueText:Alphabet = new Alphabet(0, 0, Std.string(optionsArray[i].getValue()));
-				
+				var valueText:AttachedAlphabet = new AttachedAlphabet('' + optionsArray[i].getValue(), optionText.width + 80);
+				valueText.sprTracker = optionText;
+				valueText.copyAlpha = true;
 				valueText.ID = i;
 				grpTexts.add(valueText);
-				
-				var attach = new AttachedNode(valueText, optionText);
-				add(attach);
-				attach.positionOffset.x = optionText.width + 80;
-				
 				optionsArray[i].setChild(valueText);
 			}
 			
@@ -333,17 +327,15 @@ class BaseOptionsMenu extends MusicBeatSubstate
 		
 		for (item in grpOptions.members)
 		{
+			if (item is Alphabet) item.targetY = bullShit - curSelected;
 			bullShit++;
 			
 			if (item is Alphabet)
 			{
-				var alphabet:Alphabet = cast item;
-				
-				alphabet.targetY = bullShit - curSelected - 1;
-				alphabet.alpha = 0.6;
-				if (alphabet.targetY == 0)
+				item.set_alpha(0.6);
+				if (item.targetY == 0)
 				{
-					alphabet.alpha = 1;
+					item.set_alpha(1);
 				}
 			}
 		}

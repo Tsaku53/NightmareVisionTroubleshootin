@@ -171,26 +171,11 @@ class ToolKitUtils
 		}
 	}
 	
-	static var _prompt:Null<Dialog> = null;
-	
 	public static function openPrompt(message:String, title:String = '', type:MessageBoxType = 'info', ?callback:DialogButton->Void)
 	{
-		if (_prompt != null)
-		{
-			Logger.log('You cannot open more than 1 prompt at a time');
-			_prompt = FlxDestroyUtil.destroy(_prompt);
-			
-			if (callback != null) callback(DialogButton.APPLY);
-			return;
-		}
-		
-		_prompt = haxe.ui.containers.dialogs.Dialogs.messageBox(message, title, type, true, (button) -> {
+		haxe.ui.containers.dialogs.Dialogs.messageBox(message, title, type, true, (button) -> {
 			if (callback != null) callback(button);
 		});
-		
-		_prompt.onDialogClosed = (ev) -> {
-			_prompt = FlxDestroyUtil.destroy(_prompt);
-		}
 	}
 	
 	public static function playSfx(sfx:EditorSfx, volume:Float = 1)
@@ -257,19 +242,7 @@ class ToolKitUtils
 		}
 	}
 	
-	/**
-	 * Disables haxe ui focus
-	 */
-	public static function forceUnfocus()
-	{
-		iterated.resize(0);
-		currentFocus = null;
-		
-		for (component in Screen.instance.rootComponents)
-			unfocusIter(component, true);
-	}
-	
-	static function unfocusIter(component:Component, ignoreHitTest:Bool = false):Void
+	static function unfocusIter(component:Component):Void
 	{
 		if (iterated.contains(component)) return;
 		
@@ -277,7 +250,7 @@ class ToolKitUtils
 		{
 			_hitTest = FlxG.mouse.getViewPosition(funkin.utils.CameraUtil.lastCamera, _hitTest);
 			
-			if (ignoreHitTest || !component.hasComponentUnderPoint(_hitTest.x, _hitTest.y))
+			if (!component.hasComponentUnderPoint(_hitTest.x, _hitTest.y))
 			{
 				var component:InteractiveComponent = cast component;
 				@:privateAccess component._focus = true;
@@ -286,7 +259,7 @@ class ToolKitUtils
 			}
 		}
 		@:privateAccess if (component._children != null) for (child in component._children)
-			unfocusIter(child, ignoreHitTest);
+			unfocusIter(child);
 	}
 	
 	static function focusIter(component:Component):Void

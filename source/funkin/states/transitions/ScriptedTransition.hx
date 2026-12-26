@@ -5,16 +5,24 @@ import funkin.backend.MusicBeatState;
 
 class ScriptedTransition extends BaseTransitionState
 {
-	public static var scriptKey:String = '';
+	public static var _transition:String = 'default';
+	
+	public static function setTransition(newTransition:String)
+	{
+		if (!FunkinAssets.exists(funkin.scripts.FunkinScript.getPath('scripts/transitions/$newTransition')))
+		{
+			Logger.log('scripted Transition [$newTransition] not found.', WARN);
+			return;
+		}
+		_transition = newTransition;
+		MusicBeatState.transitionInState = ScriptedTransition;
+		MusicBeatState.transitionOutState = ScriptedTransition;
+	}
 	
 	override function create()
 	{
 		scriptPrefix = 'transitions';
-		initStateScript(scriptKey, false);
-		
-		// just in case cuz for some reason its diddy
-		scriptGroup.set('dispatchFinish', dispatchFinish);
-		super.create();
+		initStateScript(_transition, false);
 		
 		scriptGroup.call('onLoad', []);
 	}

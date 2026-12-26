@@ -4,18 +4,17 @@ import funkin.data.*;
 import funkin.objects.Bopper;
 import funkin.game.shaders.RGBShader;
 
-class SustainSplash extends funkin.game.modchart.ModchartNote
+class SustainSplash extends FunkinSprite implements funkin.game.modchart.IModNote
 {
 	public var rgbGraphics:RGBGraphics = new RGBGraphics();
 	
 	public var data(get, set):Int;
+	public var noteData:Int = 0;
 	
 	public var player:Int = 0;
 	
 	private var _note:Note;
 	private var _strum:StrumNote;
-	
-	public var completed:Bool = false; // uhh coudl probably siwtch this up to use tail state
 	
 	// internal thing to optimize loading frames
 	@:noCompletion var _textureLoaded:Null<String> = null;
@@ -31,7 +30,7 @@ class SustainSplash extends funkin.game.modchart.ModchartNote
 	
 	function addAnims(_skin:NoteSkin)
 	{
-		frames = Paths.getAtlasFrames(_skin.sustainSplashTexture);
+		frames = Paths.getSparrowAtlas(_skin.sustainSplashTexture);
 		
 		final animData = _skin.susSplashAnims;
 		
@@ -93,72 +92,34 @@ class SustainSplash extends funkin.game.modchart.ModchartNote
 		
 		baseScale.copyFrom(scale);
 		
-		addAnims(skin);
-		
 		updateHitbox();
 		
 		playAnim('start$data', true);
 		setColors(graphicsInput?.getColors());
+		_position();
 		
-		updatePosition();
-		
-		findTail(note);
-		__isPlayer = isPlayer;
-	}
-	
-	var __tail:Note;
-	var __isPlayer:Bool = false;
-	
-	function findTail(note:Null<Note>)
-	{
-		__tail = note;
-		if (__tail != null && __tail.tail.length > 0)
-		{
-			__tail = __tail.tail[__tail.tail.length - 1];
-		}
-	}
-	
-	function watchTail()
-	{
-		if (__tail == null || (__tail != null && __tail.garbage))
-		{
-			kill(); // die dont even splash jsut die
-			return;
-		}
-		
-		if (__tail.wasGoodHit) completed = true;
-		
-		if (!__tail.alive && !getAnimName().startsWith('end'))
-		{
-			completed = true;
-			
-			if (__isPlayer && (ClientPrefs.noteSplashType == "Both" || ClientPrefs.noteSplashType == "Hold Covers")) playAnim('end$data', true);
+		FlxTimer.wait(time, () -> {
+			if (isPlayer && ClientPrefs.noteSplashes) playAnim('end$data', true);
 			else kill();
-		}
+		});
 	}
 	
-	function updatePosition()
+	function _position()
 	{
-		if (_strum == null) return;
-		
-		final _skin:NoteSkin = NoteUtil.getSkinFromID(player);
-		
-		final offsets = _skin.sustainSplashOffsets != null ? _skin.sustainSplashOffsets[data] : null;
-		
-		setPosition(_strum.x + (_strum.width - width) * .5, _strum.y + (_strum.height - height) * .5);
-		spriteOffset.set(offsets?.x, offsets?.y);
+		if (_strum != null)
+		{
+			final _skin:NoteSkin = NoteUtil.getSkinFromID(player);
+			
+			final offsets = _skin.sustainSplashOffsets != null ? _skin.sustainSplashOffsets[data] : null;
+			
+			setPosition(_strum.x + (_strum.width - width) * .5, _strum.y + (_strum.height - height) * .5);
+			spriteOffset.set(offsets?.x, offsets?.y);
+		}
 	}
 	
 	inline function get_data():Int return noteData;
 	
 	inline function set_data(v:Int):Int return noteData = v;
-	
-	override function update(elapsed:Float)
-	{
-		super.update(elapsed);
-		
-		watchTail();
-	}
 	
 	override function drawSimple(camera:FlxCamera)
 	{

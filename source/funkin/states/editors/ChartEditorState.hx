@@ -1,12 +1,10 @@
 package funkin.states.editors;
 
-import funkin.objects.nodes.AttachedNode;
 import funkin.data.Chart;
 
 import haxe.ds.IntMap;
 import haxe.Json;
 import haxe.io.Bytes;
-import haxe.io.Path;
 
 import lime.media.AudioBuffer;
 
@@ -358,7 +356,7 @@ class ChartEditorState extends haxe.ui.backend.flixel.UIState
 		DiscordClient.changePresence("Chart Editor", "Uhm idk mane burp");
 		
 		FlxG.cameras.reset();
-		camHUD = new FunkinCamera();
+		camHUD = new FlxCamera();
 		camHUD.bgColor = 0x0;
 		FlxG.cameras.add(camHUD, false);
 		
@@ -435,11 +433,12 @@ class ChartEditorState extends haxe.ui.backend.flixel.UIState
 		strumLine = new FlxSprite(0, 50).makeGraphic(Std.int(GRID_SIZE * ((song.keys * song.lanes) + 1)), 4);
 		add(strumLine);
 		
-		quant = cast new AttachedSprite().loadAtlasFrames(Paths.getAtlasFrames('editors/chart_quant'));
+		quant = new AttachedSprite('editors/chart_quant', 'chart_quant');
 		quant.animation.addByPrefix('q', 'chart_quant', 0, false);
 		quant.animation.play('q', true, false, 0);
-		quant.attachedNode.tracked = strumLine;
-		quant.attachedNode.positionOffset.set(-32, 8);
+		quant.sprTracker = strumLine;
+		quant.xAdd = -32;
+		quant.yAdd = 8;
 		add(quant);
 		
 		strumLineNotes = new FlxTypedGroup<StrumNote>();
@@ -970,8 +969,10 @@ class ChartEditorState extends haxe.ui.backend.flixel.UIState
 	function prepareEventsUI():Void
 	{
 		#if MODS_ALLOWED
+		var eventPushedMap:Map<String, Bool> = new Map<String, Bool>();
 		var directories:Array<String> = [];
 		
+		#if MODS_ALLOWED
 		directories.push(Paths.mods('data/events/'));
 		directories.push(Paths.mods(Mods.currentModDirectory + '/data/events/'));
 		for (mod in Mods.globalMods)
@@ -981,41 +982,49 @@ class ChartEditorState extends haxe.ui.backend.flixel.UIState
 		directories.push(Paths.mods(Mods.currentModDirectory + '/events/'));
 		for (mod in Mods.globalMods)
 			directories.push(Paths.mods(mod + '/events/'));
-			
-		var eventExts:Array<String> = FunkinScript.H_EXTS.concat(["txt"]);
+		#end
 		
-		var pushedEvents:Array<String> = [];
-		for (event in eventStuff)
-			pushedEvents.push(event[0]);
-			
+		var eventexts = ['.txt', '.hx', '.hxs', '.hscript'];
+		var removeShit = [4, 3, 4, 8];
+		
 		for (i in 0...directories.length)
 		{
 			var directory:String = directories[i];
-			if (FunkinAssets.exists(directory))
+			if (!FunkinAssets.exists(directory)) continue;
+			
+			for (file in FunkinAssets.readDirectory(directory))
 			{
-				var files = FunkinAssets.readDirectory(directory);
-				files.sort((a, b) -> return Path.extension(a) == "txt" ? 1 : 0);
-				
-				for (file in files)
+				var path = haxe.io.Path.join([directory, file]);
+				for (ext in 0...eventexts.length)
 				{
-					var path = Path.join([directory, file]);
-					if (!FunkinAssets.isDirectory(path) && file != 'readme.txt' && eventExts.contains(Path.extension(file)))
+					if (FunkinAssets.isDirectory(path) || file == 'readme.txt' || !file.endsWith(eventexts[ext])) continue;
+					
+					var fileToCheck:String = file.substr(0, file.length - removeShit[ext]);
+					
+					if (eventPushedMap.exists(fileToCheck)) break;
+					
+					eventPushedMap.set(fileToCheck, true);
+					
+					for (x in ['.hx', '.hxs', '.hscript'])
 					{
-						var fileToCheck:String = Path.withoutExtension(file);
-						if (!pushedEvents.contains(fileToCheck))
+						if (file.endsWith(x))
 						{
-							if (FunkinScript.isHxFile(file)) eventStuff.push([fileToCheck, 'Script Event']);
-							else
-							{
-								final desc = FunkinAssets.getContent(path);
-								eventStuff.push([fileToCheck, desc]);
-							}
+							eventStuff.push([fileToCheck, 'scripted description']);
+							break;
 						}
-						pushedEvents.push(fileToCheck);
+						else
+						{
+							eventStuff.push([fileToCheck, File.getContent(path)]);
+							break;
+						}
 					}
+					
+					break;
 				}
 			}
 		}
+		eventPushedMap.clear();
+		eventPushedMap = null;
 		#end
 		
 		ui.songDialog.eventDropdown.populateList([for (ev in eventStuff) {id: ev[0], text: (ev[0].length == 0 ? 'None' : ev[0])}]);
@@ -1042,7 +1051,7 @@ class ChartEditorState extends haxe.ui.backend.flixel.UIState
 		final instVolume:Float = (audio.inst?.volume ?? 1), playerVolume:Float = audio.playerVolume, opponentVolume:Float = audio.opponentVolume;
 		
 		audio.stop();
-		audio.loadSong(song);
+		audio.populate(song);
 		audio.pause();
 		
 		audio.inst.volume = instVolume;
@@ -1309,8 +1318,9 @@ class ChartEditorState extends haxe.ui.backend.flixel.UIState
 					}
 					else if (FlxG.keys.pressed.ALT)
 					{
-						note.chartData[3] = noteTypeIntMap.get(currentType);
 						selectNote(note);
+						note.chartData[3] = noteTypeIntMap.get(currentType);
+						updateGrid();
 					}
 					else
 					{
@@ -2306,7 +2316,7 @@ class ChartEditorState extends haxe.ui.backend.flixel.UIState
 			}
 		}
 		
-		var note:EditorNote = new EditorNote(daStrumTime, intendedData % song.keys, null, false, true);
+		var note:EditorNote = new EditorNote(daStrumTime, intendedData % song.keys, null, null, true);
 		note.lane = Std.int(Math.max(Math.floor(intendedData / song.keys), 0));
 		note.noteData = intendedData % song.keys;
 		note.alreadyShifted = true;
@@ -2837,7 +2847,7 @@ class ChartingOptionsSubmenu extends MusicBeatSubstate
 		add(grpMenuShit);
 		for (i in 0...menuItems.length)
 		{
-			var item = new Alphabet(0, 70 * i, menuItems[i], true);
+			var item = new Alphabet(0, 70 * i, menuItems[i], true, false);
 			item.isMenuItem = true;
 			item.targetY = i;
 			item.scrollFactor.set();

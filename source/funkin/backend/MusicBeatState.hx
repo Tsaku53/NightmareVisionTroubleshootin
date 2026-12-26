@@ -1,6 +1,6 @@
 package funkin.backend;
 
-import funkin.backend.plugins.ModPlugin;
+import funkin.scripting.PluginsManager;
 
 import flixel.FlxG;
 import flixel.addons.transition.FlxTransitionableState;
@@ -17,20 +17,11 @@ import funkin.input.Controls;
 
 class MusicBeatState extends FlxUIState
 {
-	/**
-	 * The considered Engine default transition. Any `FunkinTransitionState` defined as `ENGINE_DEFAULT` falls back to this.
-	 */
-	public static final DEFAULT_TRANSITION_STATE:FunkinTransitionState = SWIPE;
+	static final _defaultTransState:Class<BaseTransitionState> = SwipeTransition;
 	
-	/**
-	 * The transition type to use whenever exiting the state and entering another.
-	 */
-	public static var transitionInState:FunkinTransitionState = ENGINE_DEFAULT;
-	
-	/**
-	 * The transition type to use whenever entering a new state.
-	 */
-	public static var transitionOutState:FunkinTransitionState = ENGINE_DEFAULT;
+	// change these to change the transition
+	public static var transitionInState:Null<Class<BaseTransitionState>> = null;
+	public static var transitionOutState:Null<Class<BaseTransitionState>> = null;
 	
 	public function new() super();
 	
@@ -65,7 +56,7 @@ class MusicBeatState extends FlxUIState
 		if (FunkinAssets.exists(scriptFile))
 		{
 			var newScript = FunkinScript.fromFile(scriptFile, scriptName);
-			if (newScript.parsingFailed())
+			if (newScript.__garbage)
 			{
 				newScript = FlxDestroyUtil.destroy(newScript);
 				return false;
@@ -90,14 +81,14 @@ class MusicBeatState extends FlxUIState
 	{
 		super.create();
 		
-		if (!FlxTransitionableState.skipNextTransOut && transitionOutState != NONE)
+		if (!FlxTransitionableState.skipNextTransOut)
 		{
-			openSubState(Type.createInstance(BaseTransitionState.getTransitionFromState(transitionOutState), [TransitionStatus.OUT]));
+			openSubState(Type.createInstance(transitionOutState ?? _defaultTransState, [TransitionStatus.OUT]));
 		}
 		
 		FlxTransitionableState.skipNextTransOut = false;
 		
-		ModPlugin.instance.callOnPlugins('onStateCreate');
+		PluginsManager.callOnScripts('onStateCreate');
 	}
 	
 	/**
@@ -119,23 +110,20 @@ class MusicBeatState extends FlxUIState
 		updateCurStep();
 		updateBeat();
 		
-		if (curStep > oldStep)
+		if (oldStep != curStep)
 		{
-			for (step in oldStep...curStep)
-			{
-				curStep = step + 1;
-				
-				updateBeat();
-				
-				if (curStep >= 0) stepHit();
-			}
+			if (curStep > 0) stepHit();
 			
-			if (PlayState.SONG != null) updateSection();
+			if (PlayState.SONG != null)
+			{
+				if (oldStep < curStep) updateSection();
+				else rollbackSection();
+			}
 		}
-		else if (PlayState.SONG != null) rollbackSection();
 		
 		final scriptArgs = [elapsed];
 		scriptGroup.call('onUpdate', scriptArgs);
+		PluginsManager.callOnScripts('onUpdate', scriptArgs);
 		super.update(elapsed);
 	}
 	
@@ -195,19 +183,19 @@ class MusicBeatState extends FlxUIState
 	{
 		if (curStep % 4 == 0) beatHit();
 		scriptGroup.call('onStepHit', []);
-		ModPlugin.instance.callOnPlugins('onStepHit');
+		PluginsManager.callOnScripts('onStepHit');
 	}
 	
 	public function beatHit():Void
 	{
 		scriptGroup.call('onBeatHit', []);
-		ModPlugin.instance.callOnPlugins('onBeatHit');
+		PluginsManager.callOnScripts('onBeatHit');
 	}
 	
 	public function sectionHit():Void
 	{
 		scriptGroup.call('onSectionHit', []);
-		ModPlugin.instance.callOnPlugins('onSectionHit');
+		PluginsManager.callOnScripts('onSectionHit');
 	}
 	
 	function getBeatsOnSection():Float
@@ -223,9 +211,9 @@ class MusicBeatState extends FlxUIState
 		@:nullSafety(Off)
 		if (FlxG.sound != null && FlxG.sound.music != null) FlxG.sound.music.onComplete = null;
 		
-		if (!FlxTransitionableState.skipNextTransIn && transitionInState != NONE)
+		if (!FlxTransitionableState.skipNextTransIn)
 		{
-			openSubState(Type.createInstance(BaseTransitionState.getTransitionFromState(transitionInState), [TransitionStatus.IN, onOutroComplete]));
+			openSubState(Type.createInstance(transitionInState ?? _defaultTransState, [TransitionStatus.IN, onOutroComplete]));
 			return;
 		}
 		

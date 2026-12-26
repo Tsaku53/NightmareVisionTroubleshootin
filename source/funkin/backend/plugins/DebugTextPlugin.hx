@@ -1,7 +1,5 @@
 package funkin.backend.plugins;
 
-import funkin.backend.DebugDisplay.FpsDisplayMode;
-
 import openfl.display.BitmapData;
 
 import flixel.group.FlxGroup.FlxTypedGroup;
@@ -13,163 +11,130 @@ import flixel.addons.transition.FlxTransitionableState;
 @:nullSafety
 class DebugTextPlugin extends FlxTypedGroup<DebugText>
 {
-	@:nullSafety(Off)
-	public static var instance:DebugTextPlugin;
+	static var instance:Null<DebugTextPlugin> = null;
 	
 	public static function init()
 	{
 		if (instance == null)
 		{
 			FlxG.plugins.addPlugin(instance = new DebugTextPlugin());
-			FlxG.signals.preStateSwitch.add(instance.clearTxt);
-			#if debug
-			FlxG.console.registerClass(DebugTextPlugin);
-			#end
+			FlxG.signals.preStateSwitch.add(clearTxt);
 		}
 	}
 	
-	public function repositionTexts()
+	static inline function posText()
 	{
 		if (instance == null) return;
 		
-		var startY:Float = 25;
-		if (DebugDisplay.instance != null && DebugDisplay.instance.visible) startY += DebugDisplay.instance.textUnderlay.height + 5;
-		
-		var count:Int = 0;
+		var count = 0;
 		instance.forEachAlive((temp:DebugText) -> {
-			temp.y = startY + (temp.height * count);
+			temp.y = 25 + (temp.height * count);
 			count++;
 		});
 	}
 	
-	inline function grabText(str:String):DebugText
+	static function grabText(message:String, colour:FlxColor):DebugText
 	{
-		var text:Null<DebugText> = null;
-		for (instance in members)
+		if (!DebugText.map.exists(message) && instance != null)
 		{
-			if (instance?.alive && instance._trace == str)
-			{
-				text = instance;
-				break;
-			}
+			final ret = instance.recycle(DebugText, () -> new DebugText(message, colour));
+			return ret;
 		}
-		return text ?? recycle(DebugText);
+		else
+		{
+			var ret = DebugText.map.get(message);
+			ret?.resetValues();
+			
+			return ret ?? new DebugText(message, colour);
+		}
 	}
 	
-	public function addText(message:String, colour:FlxColor = FlxColor.WHITE)
+	public static function addText(message:String, colour:FlxColor = FlxColor.WHITE)
 	{
 		if (instance == null) return;
 		
-		final text = grabText(message);
-		text.resetText();
-		text.setText(message, colour);
+		final text = grabText(message, colour);
+		text.setText(message);
+		text.disableTime = 4;
+		text.alpha = 1;
 		
-		remove(text, true);
-		insert(0, text);
+		posText();
 		
-		repositionTexts();
+		instance.insert(0, text);
 		
-		camera = CameraUtil.lastCamera;
+		instance.camera = CameraUtil.lastCamera;
 	}
 	
-	function clearTxt()
+	static function clearTxt()
 	{
-		forEach(text -> {
-			text = FlxDestroyUtil.destroy(text);
-		});
-		clear();
+		if (instance == null) return;
+		
+		instance.clear();
+		DebugText.clearMap();
 	}
 }
 
 class DebugText extends FlxText
 {
-	private final UNDERLAY_PADDING = 5;
+	public static var map:Map<String, DebugText> = new Map<String, DebugText>();
 	
 	public var disableTime:Float = 4;
 	public var traceCount:Int = 1;
 	public var markupColor:FlxColor;
 	
-	public var _trace = '';
-	
-	private var _underlay:FlxSprite;
-	
-	var _dirtyText:Bool = false;
+	private var _trace = 'No trace exists';
 	
 	public function new(text:String, color:FlxColor = FlxColor.WHITE)
 	{
 		super(10, 10, FlxG.width, text, 16);
 		
-		// embedded font because fuuck you
-		setFormat(('assets/fonts/consolas.ttf'), 18, FlxColor.WHITE, LEFT, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		setFormat(Paths.DEFAULT_FONT, 16, FlxColor.WHITE, LEFT, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 		scrollFactor.set();
-		borderSize = 1.25;
+		borderSize = 1;
 		this.color = color;
 		
 		this._trace = text;
 		
-		_underlay = new FlxSprite().makeGraphic(1, 1, FlxColor.WHITE);
-		_underlay.color = FlxColor.BLACK;
-		_underlay.alpha = 0;
-		_underlay.scrollFactor.set();
+		if (!map.exists(text)) map.set(text, this);
 	}
 	
-	public inline function setText(input:String, colour:FlxColor = FlxColor.WHITE)
+	public function setText(input:String)
 	{
-		_trace = input;
-		color = colour;
-		_dirtyText = true;
+		this._trace = input;
 	}
 	
-	public function resetText()
+	public function resetValues()
 	{
-		traceCount += 1;
-		disableTime = 4;
-		alpha = 1;
-	}
-	
-	override function kill()
-	{
-		traceCount = 0;
-		super.kill();
+		this.traceCount += 1;
+		this.disableTime = 4;
+		this.alpha = 1;
 	}
 	
 	override function update(elapsed:Float)
 	{
 		super.update(elapsed);
 		
+		if (this != null)
+		{
+			this.text = '${traceCount > 1 ? '[$traceCount] - ' : ''}$_trace';
+		}
+		
 		disableTime -= elapsed;
 		if (y >= FlxG.height) kill();
 		
-		if (disableTime <= 0) kill();
+		if (disableTime <= 0)
+		{
+			map.remove(_trace);
+			kill();
+		}
 		else if (disableTime < 1) alpha = disableTime;
 	}
 	
-	override function draw()
+	public static function clearMap()
 	{
-		if (_underlay.exists)
-		{
-			_underlay.scale.set(this.textField.textWidth + (UNDERLAY_PADDING * 2), height);
-			_underlay.updateHitbox();
+		for (i in map)
+			i?.destroy();
 			
-			_underlay.setPosition(x - (UNDERLAY_PADDING / 2), y);
-			_underlay.camera = this.camera;
-			_underlay.alpha = this.alpha * 0.4;
-			
-			_underlay.draw();
-		}
-		
-		if (_dirtyText)
-		{
-			text = '${traceCount > 1 ? '[$traceCount] - ' : ''}$_trace';
-			_dirtyText = false;
-		}
-		
-		super.draw();
-	}
-	
-	override function destroy()
-	{
-		_underlay.destroy();
-		super.destroy();
+		map.clear();
 	}
 }

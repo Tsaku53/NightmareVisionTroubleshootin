@@ -50,7 +50,7 @@ class MusicBeatSubstate extends FlxSubState
 		if (FunkinAssets.exists(scriptFile))
 		{
 			var _script = FunkinScript.fromFile(scriptFile);
-			if (_script.parsingFailed())
+			if (_script.__garbage)
 			{
 				_script = FlxDestroyUtil.destroy(_script);
 				return false;
