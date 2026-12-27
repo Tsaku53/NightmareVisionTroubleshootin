@@ -103,6 +103,15 @@ typedef StageMenuEntry =
 	var ?divider:Bool;
 }
 
+typedef AlphaMask =
+{
+	var w:Int;
+	var h:Int;
+	var scaleX:Float;
+	var scaleY:Float;
+	var data:haxe.io.Bytes;
+}
+
 class StageEditor extends UIState
 {
 	public static final MAX_UNDO:Int = 100;
@@ -118,6 +127,8 @@ class StageEditor extends UIState
 
 	static final MIN_ZOOM:Float = 0.08;
 	static final MAX_ZOOM:Float = 4.0;
+	static final PICK_ALPHA_MIN:Int = 28;
+	static final MASK_MAX_DIM:Int = 512;
 
 	static final COL_BAR = "background-color: #252629; background-opacity: 0.96; border-bottom: 1px solid #45484E;";
 	static final COL_PANEL = "background-color: #262729; background-opacity: 0.90; border: 1px solid #4A4D53; border-radius: 4px;";
@@ -147,6 +158,9 @@ class StageEditor extends UIState
 	var propLoaded:Map<String, Bool> = [];
 	var scriptOrig:Map<String, StagePropEntry> = [];
 	var cardTitleMap:Map<String, Button> = [];
+	var cardMap:Map<String, VBox> = [];
+	var alphaMasks:Map<String, Null<AlphaMask>> = [];
+	var alphaByteOffset:Int = -1;
 	var charZ:Map<String, Int> = ['girlfriend' => 98, 'opponent' => 99, 'boyfriend' => 100];
 
 	var grid:FlxBackdrop;
@@ -157,11 +171,56 @@ class StageEditor extends UIState
 	var gizmoShape:Shape = new Shape();
 	var gizmoPts:Array<FlxPoint> = [for (_ in 0...9) FlxPoint.get()];
 	var gizmoCenter:FlxPoint = FlxPoint.get();
+	static final HANDLE_MOVE:Int = 9;
+
 	var activeHandle:Int = -1;
 	var hoveredHandle:Int = -1;
+	var draggingCenterHandle:Bool = false;
+	var pendingListRefresh:Bool = false;
 	var dragStartProp:Null<StagePropEntry> = null;
 	var dragCenterWorld = FlxPoint.get();
 	var dragStartAngle:Float = 0;
+	var dragStartScreen = FlxPoint.get();
+	var dragStartScroll = FlxPoint.get();
+	var _mouseScreen = FlxPoint.get();
+	var _lastMouseScreen = FlxPoint.get();
+	var _pickLocal = FlxPoint.get();
+
+	var spawnedBfId:String = '';
+	var spawnedGfId:String = '';
+	var spawnedDadId:String = '';
+
+	var lastGizmoCoords:Array<Float> = [for (_ in 0...20) 0.0];
+	var lastGizmoValid:Bool = false;
+	var lastGizmoDragMode:Int = -1;
+	var lastGizmoIsProp:Bool = false;
+	var lastGizmoActiveHandle:Int = -1;
+	var lastGizmoHoveredHandle:Int = -1;
+	var lastGizmoCenterDrag:Bool = false;
+	var lastGizmoCtrl:Bool = false;
+	var hasPrevGizmoRect:Bool = false;
+	var prevGizmoRect:Rectangle = new Rectangle();
+
+	var lastCamPtrX:Float = Math.NaN;
+	var lastCamPtrY:Float = Math.NaN;
+	var lastCamPtrInv:Float = -1;
+
+	var lastHeaderDirty:Bool = false;
+	var lastHeaderMod:String = '';
+	var lastHeaderStage:String = '';
+	var lastHeaderCount:Int = -1;
+	var lastHeaderPct:Int = -1;
+
+	var lastDragMode:Int = -1;
+	var lastDragMX:Int = 0;
+	var lastDragMY:Int = 0;
+	var lastDragHIdx:Int = -2;
+	var lastDragCtrl:Bool = false;
+
+	var lastHandleCtrl:Bool = false;
+	var lastHandleShift:Bool = false;
+	var lastHandleMX:Float = -1;
+	var lastHandleMY:Float = -1;
 	var camPointer:FlxSprite;
 	var camHUD:FlxCamera;
 
@@ -234,8 +293,6 @@ class StageEditor extends UIState
 	var existingScriptRaw:String = '';
 	var scriptFileName:String = 'script.hx';
 	var propCounter:Int = 1;
-	var lastHeader:String = '';
-	var lastDragTxt:String = '';
 
 	public function new(?stage:String, goToPlayState:Bool = false)
 	{
@@ -249,10 +306,12 @@ class StageEditor extends UIState
 		super.create();
 
 		FlxG.cameras.reset();
-		FlxG.cameras.add(camGizmo = new FlxCamera(), false);
+		FlxG.cameras.add(camGizmo = new FlxCamera(0, 0, FlxG.width, FlxG.height, 1), false);
 		camGizmo.bgColor = 0x0;
-		FlxG.cameras.add(camHUD = new FlxCamera(), false);
+		camGizmo.zoom = 1;
+		FlxG.cameras.add(camHUD = new FlxCamera(0, 0, FlxG.width, FlxG.height, 1), false);
 		camHUD.bgColor = 0x0;
+		camHUD.zoom = 1;
 		FlxG.mouse.visible = true;
 		root.cameras = [camHUD];
 
@@ -454,13 +513,13 @@ class StageEditor extends UIState
 	inline function chkLbl(on:Bool, txt:String):String
 		return '${on ? "[x]" : "[ ]"} $txt';
 
-	inline function hovered(comp:Null<Component>):Bool
+	inline function getMouseScreen(out:FlxPoint):FlxPoint
 	{
-		if (comp == null || !comp.visible) return false;
-		final mx = FlxG.mouse.viewX;
-		final my = FlxG.mouse.viewY;
-		return mx >= comp.screenLeft && mx <= comp.screenLeft + comp.width && my >= comp.screenTop && my <= comp.screenTop + comp.height;
+		return FlxG.mouse.getWorldPosition(camGizmo != null ? camGizmo : FlxG.camera, out);
 	}
+
+	inline function isPointIn(comp:Null<Component>, mx:Float, my:Float):Bool
+		return comp != null && comp.visible && mx >= comp.screenLeft && mx <= comp.screenLeft + comp.width && my >= comp.screenTop && my <= comp.screenTop + comp.height;
 
 	inline function cloneStageData(d:StageJsonData):StageJsonData
 	{
@@ -741,7 +800,11 @@ class StageEditor extends UIState
 		super.onResize(width, height);
 		if (gizmoCanvas != null && FlxG.width > 0 && FlxG.height > 0
 			&& (gizmoCanvas.width != FlxG.width || gizmoCanvas.height != FlxG.height))
+		{
 			gizmoCanvas.makeGraphic(FlxG.width, FlxG.height, 0x0, true);
+			lastGizmoValid = false;
+			hasPrevGizmoRect = false;
+		}
 		layoutUI();
 	}
 
@@ -750,7 +813,7 @@ class StageEditor extends UIState
 		dragMoveBtn.opacity = dragMode == MOVE ? 1.0 : 0.42;
 		dragCamBtn.opacity = dragMode == CAM ? 1.0 : 0.42;
 		dragNoneBtn.opacity = dragMode == NONE ? 1.0 : 0.42;
-		lastDragTxt = '';
+		lastDragMode = -1;
 		updateCamPointer();
 	}
 
@@ -838,6 +901,7 @@ class StageEditor extends UIState
 			stageId = id;
 			stageFolder = '${getActiveStagesRoot(activeModDir)}/$id';
 			clearProps();
+			alphaMasks.clear();
 			scriptOrig.clear();
 			charZ = ['girlfriend' => 98, 'opponent' => 99, 'boyfriend' => 100];
 			stageData = defaultStageData();
@@ -901,6 +965,8 @@ class StageEditor extends UIState
 		stageId = 'new-stage';
 		stageFolder = '${getActiveStagesRoot(activeModDir)}/$stageId';
 		clearProps();
+		alphaMasks.clear();
+		cardMap.clear();
 		scriptOrig.clear();
 		charZ = ['girlfriend' => 98, 'opponent' => 99, 'boyfriend' => 100];
 		stageData = defaultStageData();
@@ -922,9 +988,16 @@ class StageEditor extends UIState
 
 	function spawnCharacters()
 	{
-		for (c in [bfChar, gfChar, dadChar]) if (c != null) { worldLayer.remove(c, true); c.destroy(); }
-		inline function makeChar(id:String, player:Bool, z:Int):Null<Character>
+		inline function ensureChar(cur:Null<Character>, curId:String, id:String, player:Bool, z:Int):Null<Character>
 		{
+			if (cur != null && curId == id)
+			{
+				cur.zIndex = z;
+				cur.alpha = 0.85;
+				cur.debugMode = true;
+				return cur;
+			}
+			if (cur != null) { worldLayer.remove(cur, true); cur.destroy(); }
 			return try
 			{
 				final c = new Character(0, 0, id, player);
@@ -936,25 +1009,30 @@ class StageEditor extends UIState
 			}
 			catch (_:Dynamic) null;
 		}
-		gfChar = makeChar(gfId, false, charZ.get('girlfriend'));
-		dadChar = makeChar(dadId, false, charZ.get('opponent'));
-		bfChar = makeChar(bfId, true, charZ.get('boyfriend'));
+		gfChar = ensureChar(gfChar, spawnedGfId, gfId, false, charZ.get('girlfriend'));
+		spawnedGfId = gfChar != null ? gfId : '';
+		dadChar = ensureChar(dadChar, spawnedDadId, dadId, false, charZ.get('opponent'));
+		spawnedDadId = dadChar != null ? dadId : '';
+		bfChar = ensureChar(bfChar, spawnedBfId, bfId, true, charZ.get('boyfriend'));
+		spawnedBfId = bfChar != null ? bfId : '';
 		positionCharacters();
 		updateCharVisibility();
 		sortWorldLayer();
 	}
 
+	function positionSingleChar(role:String)
+	{
+		final c = getChar(role);
+		if (c == null) return;
+		final p = getCharPosArray(role);
+		final ox = c.positionArray != null && c.positionArray.length >= 2 ? c.positionArray[0] : 0.0;
+		final oy = c.positionArray != null && c.positionArray.length >= 2 ? c.positionArray[1] : 0.0;
+		c.setPosition(p[0] + ox, p[1] + oy);
+	}
+
 	function positionCharacters()
 	{
-		for (role in ROLES)
-		{
-			final c = getChar(role);
-			if (c == null) continue;
-			final p = getCharPosArray(role);
-			final ox = c.positionArray != null && c.positionArray.length >= 2 ? c.positionArray[0] : 0.0;
-			final oy = c.positionArray != null && c.positionArray.length >= 2 ? c.positionArray[1] : 0.0;
-			c.setPosition(p[0] + ox, p[1] + oy);
-		}
+		for (role in ROLES) positionSingleChar(role);
 	}
 
 	function syncInfoUI()
@@ -1181,11 +1259,38 @@ class StageEditor extends UIState
 		}
 	}
 
+	function applyCardStyle(kind:String, id:String, isSel:Bool)
+	{
+		final key = '$kind:$id';
+		final card = cardMap.get(key);
+		if (card != null)
+			card.styleString = '${isSel ? COL_CARD_ON : (kind == 'char' ? COL_CARD_CHAR : COL_CARD_OFF)} padding: 6px; spacing: 6;';
+		if (kind == 'prop')
+		{
+			final title = cardTitleMap.get(key);
+			if (title != null)
+				title.styleString = '$COL_FLAT text-align: left; font-size: 12px; color: ${isSel ? "#FFFFFF" : "#C5C9D0"};';
+		}
+	}
+
+	function selectItem(kind:String, id:String)
+	{
+		if (selectedKind == kind && selectedId == id) return;
+		final prevKind = selectedKind;
+		final prevId = selectedId;
+		selectedKind = kind;
+		selectedId = id;
+		applyCardStyle(prevKind, prevId, false);
+		applyCardStyle(kind, id, true);
+		updateSelBounds();
+	}
+
 	function rebuildList()
 	{
 		final prevScroll = listScroll.vscrollPos;
 		listBox.removeAllComponents();
 		cardTitleMap.clear();
+		cardMap.clear();
 
 		for (role in ROLES)
 		{
@@ -1196,17 +1301,13 @@ class StageEditor extends UIState
 			final card = new VBox();
 			card.percentWidth = 100;
 			card.styleString = '${isSel ? COL_CARD_ON : COL_CARD_CHAR} padding: 6px; spacing: 6;';
+			cardMap.set('char:$role', card);
 
 			final head = mkRow(4);
 			head.percentWidth = 100;
 			final tag = mkLabel('C', 12, '#7AB8FF');
 			tag.width = 14;
-			final title = mkBtn('$role (${Math.round(pos[0])}, ${Math.round(pos[1])})', 0, 24, '$COL_FLAT text-align: left; font-size: 12px; color: #FFFFFF;', () -> {
-				selectedKind = 'char';
-				selectedId = role;
-				updateSelBounds();
-				rebuildList();
-			});
+			final title = mkBtn('$role (${Math.round(pos[0])}, ${Math.round(pos[1])})', 0, 24, '$COL_FLAT text-align: left; font-size: 12px; color: #FFFFFF;', () -> selectItem('char', role));
 			title.percentWidth = 100;
 			cardTitleMap.set('char:$role', title);
 			addAll(head, [tag, title, mkBtn('E', 28, 24, COL_AMBER, () -> { expandedId = expandedId == role ? null : role; rebuildList(); })]);
@@ -1242,17 +1343,13 @@ class StageEditor extends UIState
 			final card = new VBox();
 			card.percentWidth = 100;
 			card.styleString = '${isSel ? COL_CARD_ON : COL_CARD_OFF} padding: 6px; spacing: 6;';
+			cardMap.set('prop:$pid', card);
 
 			final head = mkRow(4);
 			head.percentWidth = 100;
 			final tag = mkLabel(p.isSolid ? 'B' : (p.fromScript ? 'H' : 'S'), 12, p.isSolid ? '#3BB0CE' : (p.fromScript ? '#E0B04A' : '#4CA652'));
 			tag.width = 14;
-			final title = mkBtn('${p.varName} (${Math.round(p.x)}, ${Math.round(p.y)}) [z${p.zIndex}]', 0, 24, '$COL_FLAT text-align: left; font-size: 12px; color: ${isSel ? "#FFFFFF" : "#C5C9D0"};', () -> {
-				selectedKind = 'prop';
-				selectedId = pid;
-				updateSelBounds();
-				rebuildList();
-			});
+			final title = mkBtn('${p.varName} (${Math.round(p.x)}, ${Math.round(p.y)}) [z${p.zIndex}]', 0, 24, '$COL_FLAT text-align: left; font-size: 12px; color: ${isSel ? "#FFFFFF" : "#C5C9D0"};', () -> selectItem('prop', pid));
 			title.percentWidth = 100;
 			cardTitleMap.set('prop:$pid', title);
 			addAll(head, [
@@ -1372,70 +1469,166 @@ class StageEditor extends UIState
 		drawGizmo();
 	}
 
-	function spriteLocalToScreen(sp:FlxSprite, lx:Float, ly:Float, out:FlxPoint):FlxPoint
+	function syncGizmoPoints():Bool
 	{
-		final rad = Math.PI / 180;
-		final sk = Std.downcast(sp, FlxSkewedSprite);
-		final dx = (lx - sp.origin.x) * sp.scale.x;
-		final dy = (ly - sp.origin.y) * sp.scale.y;
-		final kx = sk != null ? sk.skew.x * rad : 0.0;
-		final ky = sk != null ? sk.skew.y * rad : 0.0;
-		final tx = dx + dy * Math.tan(kx);
-		final ty = dy + dx * Math.tan(ky);
-		final c = Math.cos(sp.angle * rad);
-		final s = Math.sin(sp.angle * rad);
-		final ux = sp.x - sp.offset.x + sp.origin.x - FlxG.camera.scroll.x * sp.scrollFactor.x + tx * c - ty * s;
-		final uy = sp.y - sp.offset.y + sp.origin.y - FlxG.camera.scroll.y * sp.scrollFactor.y + tx * s + ty * c;
-		final hw = FlxG.camera.width * 0.5;
-		final hh = FlxG.camera.height * 0.5;
-		final z = FlxG.camera.zoom;
-		return out.set((ux - hw) * z + hw, (uy - hh) * z + hh);
-	}
-
-	function hitHandle(mx:Float, my:Float):Int
-	{
-		if (selectedKind != 'prop' || dragMode != MOVE || propSprites.get(selectedId) == null) return -1;
-		var best = -1;
-		var bestD = 12.0;
-		for (i in 0...9)
-		{
-			final dx = mx - gizmoPts[i].x;
-			final dy = my - gizmoPts[i].y;
-			final d = Math.sqrt(dx * dx + dy * dy);
-			if (d <= bestD) { bestD = d; best = i; }
-		}
-		return best;
-	}
-
-	function drawGizmo()
-	{
-		gizmoCanvas.pixels.fillRect(gizmoCanvas.pixels.rect, 0);
 		final sp = getSelectedSprite();
-		if (sp == null || !sp.visible)
-		{
-			gizmoCanvas.dirty = true;
-			return;
-		}
+		if (sp == null || !sp.visible) return false;
 		final fw:Float = sp.frameWidth;
 		final fh:Float = sp.frameHeight;
-		final coords = [
-			[0.0, 0.0], [fw * 0.5, 0.0], [fw, 0.0], [fw, fh * 0.5],
-			[fw, fh], [fw * 0.5, fh], [0.0, fh], [0.0, fh * 0.5]
-		];
-		for (i in 0...8) spriteLocalToScreen(sp, coords[i][0], coords[i][1], gizmoPts[i]);
-		spriteLocalToScreen(sp, fw * 0.5, fh * 0.5, gizmoCenter);
+		final rad = Math.PI / 180;
+		final sk = Std.downcast(sp, FlxSkewedSprite);
+		final ox = sp.origin.x;
+		final oy = sp.origin.y;
+		final scx = sp.scale.x;
+		final scy = sp.scale.y;
+		final tkx = sk != null ? Math.tan(sk.skew.x * rad) : 0.0;
+		final tky = sk != null ? Math.tan(sk.skew.y * rad) : 0.0;
+		final aRad = sp.angle * rad;
+		final c = Math.cos(aRad);
+		final s = Math.sin(aRad);
+		final cam = FlxG.camera;
+		final baseX = sp.x - sp.offset.x + ox - cam.scroll.x * sp.scrollFactor.x;
+		final baseY = sp.y - sp.offset.y + oy - cam.scroll.y * sp.scrollFactor.y;
+		final hw = cam.width * 0.5;
+		final hh = cam.height * 0.5;
+		final z = cam.zoom;
+
+		inline function mapPt(lx:Float, ly:Float, out:FlxPoint)
+		{
+			final dx = (lx - ox) * scx;
+			final dy = (ly - oy) * scy;
+			final tx = dx + dy * tkx;
+			final ty = dy + dx * tky;
+			final ux = baseX + tx * c - ty * s;
+			final uy = baseY + tx * s + ty * c;
+			out.set((ux - hw) * z + hw, (uy - hh) * z + hh);
+		}
+
+		final hfw = fw * 0.5;
+		final hfh = fh * 0.5;
+		mapPt(0.0, 0.0, gizmoPts[0]);
+		mapPt(hfw, 0.0, gizmoPts[1]);
+		mapPt(fw, 0.0, gizmoPts[2]);
+		mapPt(fw, hfh, gizmoPts[3]);
+		mapPt(fw, fh, gizmoPts[4]);
+		mapPt(hfw, fh, gizmoPts[5]);
+		mapPt(0.0, fh, gizmoPts[6]);
+		mapPt(0.0, hfh, gizmoPts[7]);
+		mapPt(hfw, hfh, gizmoCenter);
 
 		var vx = gizmoPts[1].x - gizmoCenter.x;
 		var vy = gizmoPts[1].y - gizmoCenter.y;
 		var len = Math.sqrt(vx * vx + vy * vy);
 		if (len < 1)
 		{
-			final rad = sp.angle * Math.PI / 180;
-			vx = Math.sin(rad);
-			vy = -Math.cos(rad);
+			vx = Math.sin(aRad);
+			vy = -Math.cos(aRad);
 			len = 1;
 		}
 		gizmoPts[8].set(gizmoPts[1].x + vx / len * 48, gizmoPts[1].y + vy / len * 48);
+		return true;
+	}
+
+	inline function getGizmoMinSideSq():Float
+	{
+		final dx1 = gizmoPts[2].x - gizmoPts[0].x;
+		final dy1 = gizmoPts[2].y - gizmoPts[0].y;
+		final dx2 = gizmoPts[6].x - gizmoPts[0].x;
+		final dy2 = gizmoPts[6].y - gizmoPts[0].y;
+		final s1 = dx1 * dx1 + dy1 * dy1;
+		final s2 = dx2 * dx2 + dy2 * dy2;
+		return s1 < s2 ? s1 : s2;
+	}
+
+	function hitHandle(mx:Float, my:Float):Int
+	{
+		if (dragMode != MOVE) return -1;
+		final sp = getSelectedSprite();
+		if (sp == null || !sp.visible) return -1;
+
+		final minSideSq = getGizmoMinSideSq();
+		final cdx = mx - gizmoCenter.x;
+		final cdy = my - gizmoCenter.y;
+		final cdSq = cdx * cdx + cdy * cdy;
+
+		if (cdSq <= 400.0 && (selectedKind != 'prop' || minSideSq < 4096.0 || cdSq <= 225.0))
+			return HANDLE_MOVE;
+
+		if (selectedKind != 'prop') return -1;
+
+		final allowCorners = minSideSq >= 784.0;
+		final allowEdges = minSideSq >= 3136.0;
+		var best = -1;
+		var bestDSq = 324.0;
+		for (i in 0...9)
+		{
+			final isEdge = i == 1 || i == 3 || i == 5 || i == 7;
+			if (i != 8 && !allowCorners) continue;
+			if (isEdge && !allowEdges) continue;
+			final dx = mx - gizmoPts[i].x;
+			final dy = my - gizmoPts[i].y;
+			final dSq = dx * dx + dy * dy;
+			if (dSq <= bestDSq)
+			{
+				bestDSq = dSq;
+				best = i;
+			}
+		}
+		if (best == -1 && cdSq <= 400.0) return HANDLE_MOVE;
+		return best;
+	}
+
+	function drawGizmo()
+	{
+		final valid = syncGizmoPoints();
+		final isMove = dragMode == MOVE;
+		final isProp = selectedKind == 'prop';
+		final modeInt:Int = cast dragMode;
+		final ctrlHold = isMove && isProp && FlxG.keys.pressed.CONTROL;
+
+		if (!valid)
+		{
+			if (lastGizmoValid)
+			{
+				if (hasPrevGizmoRect)
+				{
+					gizmoCanvas.pixels.fillRect(prevGizmoRect, 0);
+					gizmoCanvas.dirty = true;
+					hasPrevGizmoRect = false;
+				}
+				lastGizmoValid = false;
+			}
+			return;
+		}
+
+		var changed = !lastGizmoValid
+			|| lastGizmoDragMode != modeInt
+			|| lastGizmoIsProp != isProp
+			|| lastGizmoActiveHandle != activeHandle
+			|| lastGizmoHoveredHandle != hoveredHandle
+			|| lastGizmoCenterDrag != draggingCenterHandle
+			|| lastGizmoCtrl != ctrlHold;
+
+		if (!changed)
+		{
+			for (i in 0...9)
+			{
+				final p = gizmoPts[i];
+				final bi = i * 2;
+				if (Math.abs(p.x - lastGizmoCoords[bi]) > 0.01 || Math.abs(p.y - lastGizmoCoords[bi + 1]) > 0.01)
+				{
+					changed = true;
+					break;
+				}
+			}
+			if (!changed && (Math.abs(gizmoCenter.x - lastGizmoCoords[18]) > 0.01 || Math.abs(gizmoCenter.y - lastGizmoCoords[19]) > 0.01))
+				changed = true;
+		}
+
+		if (!changed) return;
+
+		if (hasPrevGizmoRect)
+			gizmoCanvas.pixels.fillRect(prevGizmoRect, 0);
 
 		final g = gizmoShape.graphics;
 		g.clear();
@@ -1446,39 +1639,91 @@ class StageEditor extends UIState
 		g.lineTo(gizmoPts[6].x, gizmoPts[6].y);
 		g.lineTo(gizmoPts[0].x, gizmoPts[0].y);
 
-		if (selectedKind == 'prop' && dragMode == MOVE)
-		{
-			g.moveTo(gizmoPts[1].x, gizmoPts[1].y);
-			g.lineTo(gizmoPts[8].x, gizmoPts[8].y);
-			g.lineStyle(1.5, 0x1A1C20, 1);
-			g.beginFill(0x3BB0CE, 0.9);
-			g.drawCircle(gizmoCenter.x, gizmoCenter.y, 4);
-			g.endFill();
+		var minX = gizmoCenter.x;
+		var maxX = gizmoCenter.x;
+		var minY = gizmoCenter.y;
+		var maxY = gizmoCenter.y;
 
-			final skewHold = FlxG.keys.pressed.CONTROL;
-			for (i in 0...9)
+		for (i in 0...9)
+		{
+			final p = gizmoPts[i];
+			final bi = i * 2;
+			lastGizmoCoords[bi] = p.x;
+			lastGizmoCoords[bi + 1] = p.y;
+			if (p.x < minX) minX = p.x;
+			if (p.x > maxX) maxX = p.x;
+			if (p.y < minY) minY = p.y;
+			if (p.y > maxY) maxY = p.y;
+		}
+		lastGizmoCoords[18] = gizmoCenter.x;
+		lastGizmoCoords[19] = gizmoCenter.y;
+
+		if (isMove)
+		{
+			if (isProp)
 			{
-				final hot = activeHandle == i || hoveredHandle == i;
-				final isEdge = i == 1 || i == 3 || i == 5 || i == 7;
-				final col = i == 8 ? 0x3BB0CE : (isEdge && skewHold ? 0xFF9F43 : 0xFF7B7B);
-				final r = hot ? 7.0 : 5.5;
-				g.lineStyle(2, 0xFFFFFF, 1);
-				g.beginFill(col, 1);
-				g.drawCircle(gizmoPts[i].x, gizmoPts[i].y, r);
-				g.endFill();
+				final minSideSq = getGizmoMinSideSq();
+				final allowCorners = minSideSq >= 784.0;
+				final allowEdges = minSideSq >= 3136.0;
+
+				g.moveTo(gizmoPts[1].x, gizmoPts[1].y);
+				g.lineTo(gizmoPts[8].x, gizmoPts[8].y);
+
+				for (i in 0...9)
+				{
+					final isEdge = i == 1 || i == 3 || i == 5 || i == 7;
+					if (i != 8 && !allowCorners) continue;
+					if (isEdge && !allowEdges) continue;
+					final hot = activeHandle == i || hoveredHandle == i;
+					final baseCol = i == 8 ? 0x3BB0CE : (isEdge && ctrlHold ? 0xFF9F43 : 0xFF7B7B);
+					final col = hot ? 0xFFEB3B : baseCol;
+					final r = hot ? 8.5 : 6.0;
+					g.lineStyle(2, 0xFFFFFF, 1);
+					g.beginFill(col, 1);
+					g.drawCircle(gizmoPts[i].x, gizmoPts[i].y, r);
+					g.endFill();
+				}
 			}
+
+			final centerHot = draggingCenterHandle || hoveredHandle == HANDLE_MOVE;
+			final centerCol = draggingCenterHandle ? 0xFFB74D : (hoveredHandle == HANDLE_MOVE ? 0xFFEB3B : 0x3BB0CE);
+			g.lineStyle(2, 0xFFFFFF, 1);
+			g.beginFill(centerCol, 1);
+			g.drawCircle(gizmoCenter.x, gizmoCenter.y, centerHot ? 10.5 : 8.0);
+			g.endFill();
 		}
 
 		gizmoCanvas.pixels.draw(gizmoShape);
 		gizmoCanvas.dirty = true;
+
+		final cw = gizmoCanvas.pixels.width;
+		final ch = gizmoCanvas.pixels.height;
+		final rx = Math.max(0, Math.floor(minX - 20));
+		final ry = Math.max(0, Math.floor(minY - 20));
+		final rMaxX = Math.min(cw, Math.ceil(maxX + 20));
+		final rMaxY = Math.min(ch, Math.ceil(maxY + 20));
+		if (rMaxX > rx && rMaxY > ry)
+		{
+			prevGizmoRect.setTo(rx, ry, rMaxX - rx, rMaxY - ry);
+			hasPrevGizmoRect = true;
+		}
+		else hasPrevGizmoRect = false;
+
+		lastGizmoValid = true;
+		lastGizmoDragMode = modeInt;
+		lastGizmoIsProp = isProp;
+		lastGizmoActiveHandle = activeHandle;
+		lastGizmoHoveredHandle = hoveredHandle;
+		lastGizmoCenterDrag = draggingCenterHandle;
+		lastGizmoCtrl = ctrlHold;
 	}
 
 	function updateCamPointer()
 	{
-		final show = dragMode == CAM && selectedKind == 'char' && getChar(selectedId) != null;
-		camPointer.visible = show;
+		final c = dragMode == CAM && selectedKind == 'char' ? getChar(selectedId) : null;
+		final show = c != null;
+		if (camPointer.visible != show) camPointer.visible = show;
 		if (!show) return;
-		final c = getChar(selectedId);
 		final mid = c.getMidpoint(_camPt);
 		final sc = getCharCamArray(selectedId);
 		final cc = c.cameraPosition;
@@ -1490,8 +1735,19 @@ class StageEditor extends UIState
 		};
 		final y = (selectedId == 'girlfriend' ? mid.y : mid.y - 100) + cc[1] + sc[1];
 		final inv = FlxMath.bound(1 / Math.max(MIN_ZOOM, FlxG.camera.zoom), 0.35, 6.0);
-		camPointer.scale.set(inv, inv);
-		camPointer.setPosition(x - camPointer.width * 0.5, y - camPointer.height * 0.5);
+		if (inv != lastCamPtrInv)
+		{
+			camPointer.scale.set(inv, inv);
+			lastCamPtrInv = inv;
+		}
+		final px = x - camPointer.width * 0.5;
+		final py = y - camPointer.height * 0.5;
+		if (px != lastCamPtrX || py != lastCamPtrY)
+		{
+			camPointer.setPosition(px, py);
+			lastCamPtrX = px;
+			lastCamPtrY = py;
+		}
 	}
 
 	override function update(elapsed:Float)
@@ -1591,7 +1847,7 @@ class StageEditor extends UIState
 		}
 	}
 
-	function screenToSpriteLocal(sp:FlxSprite, sx:Float, sy:Float):FlxPoint
+	function screenToSpriteLocal(sp:FlxSprite, sx:Float, sy:Float, out:FlxPoint):FlxPoint
 	{
 		final rad = Math.PI / 180;
 		final hw = FlxG.camera.width * 0.5;
@@ -1613,60 +1869,401 @@ class StageEditor extends UIState
 		final dy = Math.abs(det) > 0.001 ? (ty - tx * tky) / det : ty;
 		final scx = Math.abs(sp.scale.x) < 0.0001 ? 0.0001 : sp.scale.x;
 		final scy = Math.abs(sp.scale.y) < 0.0001 ? 0.0001 : sp.scale.y;
-		return FlxPoint.get(sp.origin.x + dx / scx, sp.origin.y + dy / scy);
+		return out.set(sp.origin.x + dx / scx, sp.origin.y + dy / scy);
 	}
 
-	function pickObjectAt(sx:Float, sy:Float):Null<{kind:String, id:String}>
+	function resolveGraphicPath(key:String):Null<String>
 	{
-		final candidates:Array<{kind:String, id:String, z:Int, order:Int, sp:FlxSprite}> = [];
+		#if sys
+		if (key == null || key.trim().length == 0) return null;
+		final clean = key.trim();
+		if (FileSystem.exists(clean) && !FileSystem.isDirectory(clean)) return clean;
+
+		final colon = clean.indexOf(':');
+		if (colon != -1)
+		{
+			final after = clean.substr(colon + 1);
+			if (FileSystem.exists(after) && !FileSystem.isDirectory(after)) return after;
+		}
+
+		for (prefix in ['content/', 'mods/', 'assets/'])
+		{
+			final idx = clean.indexOf(prefix);
+			if (idx > 0)
+			{
+				final sub = clean.substr(idx);
+				if (FileSystem.exists(sub) && !FileSystem.isDirectory(sub)) return sub;
+			}
+		}
+		#end
+		return null;
+	}
+
+	function getAlphaByteOffset():Int
+	{
+		if (alphaByteOffset != -1) return alphaByteOffset;
+		alphaByteOffset = 0;
+		final probe = new openfl.display.BitmapData(1, 1, true, 0xFE0040C0);
+		try
+		{
+			final pb = probe.getPixels(probe.rect);
+			if (pb != null && pb.length >= 4)
+			{
+				pb.endian = openfl.utils.Endian.BIG_ENDIAN;
+				pb.position = 0;
+				for (i in 0...4)
+				{
+					if (pb.readUnsignedByte() == 0xFE)
+					{
+						alphaByteOffset = i;
+						break;
+					}
+				}
+			}
+		}
+		catch (_:Dynamic) {}
+		try { probe.dispose(); } catch (_:Dynamic) {}
+		return alphaByteOffset;
+	}
+
+	function buildAlphaMask(bmp:openfl.display.BitmapData):Null<AlphaMask>
+	{
+		if (bmp == null || bmp.width <= 0 || bmp.height <= 0 || !bmp.readable) return null;
+		final bw = bmp.width;
+		final bh = bmp.height;
+		final maxSide = bw > bh ? bw : bh;
+		var mw = bw;
+		var mh = bh;
+		var src = bmp;
+
+		if (maxSide > MASK_MAX_DIM)
+		{
+			final ratio = MASK_MAX_DIM / maxSide;
+			mw = Std.int(Math.max(1, Math.round(bw * ratio)));
+			mh = Std.int(Math.max(1, Math.round(bh * ratio)));
+			try
+			{
+				src = new openfl.display.BitmapData(mw, mh, true, 0);
+				final mat = new openfl.geom.Matrix();
+				mat.scale(mw / bw, mh / bh);
+				src.draw(bmp, mat, null, null, null, true);
+			}
+			catch (_:Dynamic)
+			{
+				if (src != bmp) try { src.dispose(); } catch (_:Dynamic) {}
+				return null;
+			}
+		}
+
+		final total = mw * mh;
+		var mask:Null<AlphaMask> = null;
+		try
+		{
+			final pb = src.getPixels(src.rect);
+			if (pb != null && pb.length >= total * 4)
+			{
+				pb.endian = openfl.utils.Endian.BIG_ENDIAN;
+				pb.position = 0;
+				final shift = (3 - getAlphaByteOffset()) * 8;
+				final data = haxe.io.Bytes.alloc(total);
+				for (i in 0...total)
+					data.set(i, (pb.readUnsignedInt() >>> shift) & 0xFF);
+				mask = {
+					w: mw,
+					h: mh,
+					scaleX: mw / bw,
+					scaleY: mh / bh,
+					data: data
+				};
+			}
+		}
+		catch (_:Dynamic) {}
+
+		if (src != bmp) try { src.dispose(); } catch (_:Dynamic) {}
+		return mask;
+	}
+
+	function getAlphaMask(sp:FlxSprite):Null<AlphaMask>
+	{
+		if (sp.graphic == null) return null;
+		final key = sp.graphic.key;
+		if (key != null && key.length > 0 && alphaMasks.exists(key))
+			return alphaMasks.get(key);
+
+		var mask:Null<AlphaMask> = null;
+		#if sys
+		if (key != null && key.length > 0)
+		{
+			final path = resolveGraphicPath(key);
+			if (path != null)
+			{
+				var tmp:Null<openfl.display.BitmapData> = null;
+				try
+				{
+					tmp = openfl.display.BitmapData.fromFile(path);
+					if (tmp != null) mask = buildAlphaMask(tmp);
+				}
+				catch (_:Dynamic) {}
+				if (tmp != null)
+					try { tmp.dispose(); } catch (_:Dynamic) {}
+			}
+		}
+		#end
+
+		if (key != null && key.length > 0) alphaMasks.set(key, mask);
+		return mask;
+	}
+
+	function sampleReadableBitmapAlpha(bmp:openfl.display.BitmapData, bx:Float, by:Float, fr:flixel.math.FlxRect, padX:Float, padY:Float, fuzzyPx:Float, spAlpha:Float):Int
+	{
+		final minFX = Std.int(Math.max(0, Math.floor(fr.x)));
+		final maxFX = Std.int(Math.min(bmp.width - 1, Math.floor(fr.x + fr.width - 1)));
+		final minFY = Std.int(Math.max(0, Math.floor(fr.y)));
+		final maxFY = Std.int(Math.min(bmp.height - 1, Math.floor(fr.y + fr.height - 1)));
+		if (minFX > maxFX || minFY > maxFY) return 0;
+
+		final cx = Std.int(FlxMath.bound(Math.floor(bx), minFX, maxFX));
+		final cy = Std.int(FlxMath.bound(Math.floor(by), minFY, maxFY));
+		var maxA = (bmp.getPixel32(cx, cy) >>> 24) & 0xFF;
+
+		if (fuzzyPx > 0 && maxA * spAlpha < PICK_ALPHA_MIN)
+		{
+			final rx = Std.int(Math.max(1, Math.round(padX)));
+			final ry = Std.int(Math.max(1, Math.round(padY)));
+			final minX = Std.int(Math.max(minFX, cx - rx));
+			final maxX = Std.int(Math.min(maxFX, cx + rx));
+			final minY = Std.int(Math.max(minFY, cy - ry));
+			final maxY = Std.int(Math.min(maxFY, cy + ry));
+			final maxR = rx > ry ? rx : ry;
+			final step = maxR > 3 ? Std.int(Math.ceil(maxR / 3)) : 1;
+			var sy = minY;
+			while (sy <= maxY)
+			{
+				var sx = minX;
+				while (sx <= maxX)
+				{
+					final a = (bmp.getPixel32(sx, sy) >>> 24) & 0xFF;
+					if (a > maxA) maxA = a;
+					if (maxA * spAlpha >= PICK_ALPHA_MIN) return Std.int(Math.round(maxA * spAlpha));
+					sx += step;
+				}
+				sy += step;
+			}
+		}
+
+		return Std.int(Math.round(maxA * spAlpha));
+	}
+
+	function sampleLocalAlpha(sp:FlxSprite, lp:FlxPoint, isSolid:Bool, fuzzyPx:Float):Int
+	{
+		final scx = Math.max(0.05, Math.abs(sp.scale.x));
+		final scy = Math.max(0.05, Math.abs(sp.scale.y));
+		final z = Math.max(MIN_ZOOM, FlxG.camera.zoom);
+		final padX = fuzzyPx > 0 ? Math.min(8.0, fuzzyPx / (z * scx)) : 0.0;
+		final padY = fuzzyPx > 0 ? Math.min(8.0, fuzzyPx / (z * scy)) : 0.0;
+
+		if (isSolid)
+		{
+			if (lp.x < -padX || lp.y < -padY || lp.x >= sp.frameWidth + padX || lp.y >= sp.frameHeight + padY) return 0;
+			return Std.int(Math.round(255 * sp.alpha));
+		}
+
+		final f = sp.frame;
+		if (f == null || f.frame == null || f.frame.width <= 0 || f.frame.height <= 0)
+		{
+			if (lp.x < -padX || lp.y < -padY || lp.x >= sp.frameWidth + padX || lp.y >= sp.frameHeight + padY) return 0;
+			return Std.int(Math.round(255 * sp.alpha));
+		}
+
+		final fr = f.frame;
+		final ang:Int = cast f.angle;
+		final dispW = (ang == 90 || ang == -90) ? fr.height : fr.width;
+		final dispH = (ang == 90 || ang == -90) ? fr.width : fr.height;
+
+		final px = (sp.flipX != f.flipX) ? sp.frameWidth - lp.x : lp.x;
+		final py = (sp.flipY != f.flipY) ? sp.frameHeight - lp.y : lp.y;
+		final fx = px - f.offset.x;
+		final fy = py - f.offset.y;
+
+		if (fx < -padX || fy < -padY || fx >= dispW + padX || fy >= dispH + padY) return 0;
+
+		final cfx = FlxMath.bound(fx, 0, dispW - 0.001);
+		final cfy = FlxMath.bound(fy, 0, dispH - 0.001);
+
+		var bx = fr.x + cfx;
+		var by = fr.y + cfy;
+		if (ang == 90)
+		{
+			bx = fr.x + cfy;
+			by = fr.y + fr.height - 1 - cfx;
+		}
+		else if (ang == -90)
+		{
+			bx = fr.x + fr.width - 1 - cfy;
+			by = fr.y + cfx;
+		}
+
+		if (sp.graphic != null)
+		{
+			try
+			{
+				final bmp = sp.graphic.bitmap;
+				if (bmp != null && bmp.readable && bmp.width > 0 && bmp.height > 0)
+					return sampleReadableBitmapAlpha(bmp, bx, by, fr, padX, padY, fuzzyPx, sp.alpha);
+			}
+			catch (_:Dynamic) {}
+		}
+
+		final mask = getAlphaMask(sp);
+		if (mask == null) return Std.int(Math.round(255 * sp.alpha));
+
+		final cx = Std.int(FlxMath.bound(Math.floor(bx * mask.scaleX), 0, mask.w - 1));
+		final cy = Std.int(FlxMath.bound(Math.floor(by * mask.scaleY), 0, mask.h - 1));
+		var maxA = mask.data.get(cy * mask.w + cx);
+
+		if (fuzzyPx > 0 && maxA * sp.alpha < PICK_ALPHA_MIN)
+		{
+			final rx = Std.int(Math.max(1, Math.round(padX * mask.scaleX)));
+			final ry = Std.int(Math.max(1, Math.round(padY * mask.scaleY)));
+			final minX = Std.int(Math.max(0, Math.max(Math.floor(fr.x * mask.scaleX), cx - rx)));
+			final maxX = Std.int(Math.min(mask.w - 1, Math.min(Math.floor((fr.x + fr.width - 1) * mask.scaleX), cx + rx)));
+			final minY = Std.int(Math.max(0, Math.max(Math.floor(fr.y * mask.scaleY), cy - ry)));
+			final maxY = Std.int(Math.min(mask.h - 1, Math.min(Math.floor((fr.y + fr.height - 1) * mask.scaleY), cy + ry)));
+			var sy = minY;
+			while (sy <= maxY)
+			{
+				final row = sy * mask.w;
+				var sx = minX;
+				while (sx <= maxX)
+				{
+					final a = mask.data.get(row + sx);
+					if (a > maxA) maxA = a;
+					if (maxA * sp.alpha >= PICK_ALPHA_MIN) return Std.int(Math.round(maxA * sp.alpha));
+					sx++;
+				}
+				sy++;
+			}
+		}
+
+		return Std.int(Math.round(maxA * sp.alpha));
+	}
+
+	function pickObjectAt(sx:Float, sy:Float, cycleBehind:Bool = false):Null<{kind:String, id:String}>
+	{
+		final candidates:Array<{kind:String, id:String, z:Int, order:Int, sp:FlxSprite, isSolid:Bool}> = [];
 		var order = 0;
 		for (p in props)
 		{
 			final sp = propSprites.get(p.id);
-			if (sp != null && sp.visible) candidates.push({kind: 'prop', id: p.id, z: sp.zIndex, order: order++, sp: sp});
+			if (sp != null && sp.visible && sp.alpha * 255 >= PICK_ALPHA_MIN)
+				candidates.push({kind: 'prop', id: p.id, z: sp.zIndex, order: order++, sp: sp, isSolid: p.isSolid});
 		}
 		if (showCharacters)
 			for (role in ROLES)
 			{
 				final c = getChar(role);
-				if (c != null && c.visible) candidates.push({kind: 'char', id: role, z: c.zIndex, order: order++, sp: c});
+				if (c != null && c.visible && c.alpha * 255 >= PICK_ALPHA_MIN)
+					candidates.push({kind: 'char', id: role, z: c.zIndex, order: order++, sp: c, isSolid: false});
 			}
 		candidates.sort((a, b) -> b.z != a.z ? b.z - a.z : b.order - a.order);
-		for (it in candidates)
+
+		final hits:Null<Array<{kind:String, id:String}>> = cycleBehind ? [] : null;
+		for (passIdx in 0...2)
 		{
-			final lp = screenToSpriteLocal(it.sp, sx, sy);
-			final hit = lp.x >= 0 && lp.x <= it.sp.frameWidth && lp.y >= 0 && lp.y <= it.sp.frameHeight;
-			lp.put();
-			if (hit) return {kind: it.kind, id: it.id};
+			final pass = passIdx == 0 ? 0.0 : 3.0;
+			for (it in candidates)
+			{
+				screenToSpriteLocal(it.sp, sx, sy, _pickLocal);
+				if (sampleLocalAlpha(it.sp, _pickLocal, it.isSolid, pass) >= PICK_ALPHA_MIN)
+				{
+					if (!cycleBehind) return {kind: it.kind, id: it.id};
+					hits.push({kind: it.kind, id: it.id});
+				}
+			}
+			if (hits != null && hits.length > 0) break;
 		}
+
+		if (hits != null && hits.length > 0)
+		{
+			if (hits.length > 1)
+			{
+				var curIdx = -1;
+				for (i in 0...hits.length)
+					if (hits[i].kind == selectedKind && hits[i].id == selectedId) { curIdx = i; break; }
+				return hits[curIdx != -1 ? (curIdx + 1) % hits.length : 1];
+			}
+			return hits[0];
+		}
+
 		return null;
+	}
+
+	function beginDragObject(mx:Float, my:Float, fromCenterHandle:Bool)
+	{
+		if (selectedKind == 'prop')
+		{
+			final p = getPropById(selectedId);
+			if (p == null) return;
+			dragStartProp = cloneProp(p);
+		}
+		else
+		{
+			if (getChar(selectedId) == null) return;
+			final pos = getCharPosArray(selectedId);
+			dragStartObjX = pos[0];
+			dragStartObjY = pos[1];
+		}
+		draggingObject = true;
+		draggingCenterHandle = fromCenterHandle;
+		dragStartScreen.set(mx, my);
+		dragStartScroll.copyFrom(FlxG.camera.scroll);
 	}
 
 	function handleMouse()
 	{
 		final safeZoom = Math.max(MIN_ZOOM, FlxG.camera.zoom);
-		final mx = FlxG.mouse.viewX;
-		final my = FlxG.mouse.viewY;
-		final uiHovered = ToolKitUtils.isHaxeUIHovered(camHUD);
-		final overPanels = hovered(listScroll) || hovered(listPanel) || hovered(infoPanel) || hovered(topBar) || hovered(dragBar);
+		getMouseScreen(_mouseScreen);
+		final mx = _mouseScreen.x;
+		final my = _mouseScreen.y;
 		final blocked = openMenu != null || activeModal != null;
+		final activeDrag = activeHandle != -1 || draggingObject || isCameraDragging || draggingCam;
+		final needUI = !blocked && (!activeDrag || FlxG.mouse.wheel != 0 || FlxG.mouse.justPressed || FlxG.mouse.justPressedMiddle || FlxG.mouse.justPressedRight);
+		final overUI = needUI && (ToolKitUtils.isHaxeUIHovered(camHUD)
+			|| isPointIn(listPanel, mx, my)
+			|| isPointIn(infoPanel, mx, my)
+			|| isPointIn(topBar, mx, my)
+			|| isPointIn(dragBar, mx, my));
 		final spacePan = !isTextFieldFocused && FlxG.keys.pressed.SPACE;
 		FlxG.mouse.getWorldPosition(FlxG.camera, _mouseWorld);
 
-		hoveredHandle = (!uiHovered && !overPanels && !blocked && activeHandle == -1) ? hitHandle(mx, my) : -1;
+		var didSync = false;
+		var gizmoOk = false;
+		if (!overUI && !blocked && activeHandle == -1 && !draggingObject && !isCameraDragging)
+		{
+			didSync = true;
+			gizmoOk = syncGizmoPoints();
+			hoveredHandle = gizmoOk ? hitHandle(mx, my) : -1;
+		}
+		else hoveredHandle = -1;
 
-		if (FlxG.mouse.justPressed && !uiHovered && !overPanels && !blocked)
+		if (FlxG.mouse.justPressed && !overUI && !blocked)
 		{
 			if (spacePan || (dragMode == CAM && selectedKind != 'char')) isCameraDragging = true;
 			else if (dragMode == CAM && selectedKind == 'char' && getChar(selectedId) != null)
 			{
 				draggingCam = true;
 				dragStartCam = getCharCamArray(selectedId).copy();
+				dragStartScreen.set(mx, my);
 			}
 			else if (dragMode == MOVE)
 			{
-				final h = hitHandle(mx, my);
-				if (h != -1)
+				if (!didSync) gizmoOk = syncGizmoPoints();
+				final h = gizmoOk ? hitHandle(mx, my) : -1;
+				if (h == HANDLE_MOVE)
+				{
+					beginDragObject(mx, my, true);
+				}
+				else if (h != -1)
 				{
 					final p = getPropById(selectedId);
 					final sp = propSprites.get(selectedId);
@@ -1675,131 +2272,162 @@ class StageEditor extends UIState
 						activeHandle = h;
 						dragStartProp = cloneProp(p);
 						dragStartMouse.set(mx, my);
+						lastHandleMX = mx;
+						lastHandleMY = my;
+						lastHandleCtrl = FlxG.keys.pressed.CONTROL;
+						lastHandleShift = FlxG.keys.pressed.SHIFT;
 						dragCenterWorld.set(sp.x - sp.offset.x + sp.origin.x, sp.y - sp.offset.y + sp.origin.y);
 						dragStartAngle = Math.atan2(my - gizmoCenter.y, mx - gizmoCenter.x);
 					}
 				}
 				else
 				{
-					final hit = pickObjectAt(mx, my);
+					final hit = pickObjectAt(mx, my, FlxG.keys.pressed.ALT);
 					if (hit != null)
 					{
-						final changedSel = hit.kind != selectedKind || hit.id != selectedId;
+						final prevKind = selectedKind;
+						final prevId = selectedId;
+						final changedSel = hit.kind != prevKind || hit.id != prevId;
 						selectedKind = hit.kind;
 						selectedId = hit.id;
-						draggingObject = true;
-						dragStartMouse.copyFrom(_mouseWorld);
-						if (selectedKind == 'prop') dragStartProp = cloneProp(getPropById(selectedId));
-						else { final pos = getCharPosArray(selectedId); dragStartObjX = pos[0]; dragStartObjY = pos[1]; }
-						if (changedSel) rebuildList();
+						beginDragObject(mx, my, false);
+						if (changedSel)
+						{
+							applyCardStyle(prevKind, prevId, false);
+							applyCardStyle(hit.kind, hit.id, true);
+							syncGizmoPoints();
+						}
 					}
 					else isCameraDragging = true;
 				}
 			}
 			else isCameraDragging = true;
 		}
-		if ((FlxG.mouse.justPressedMiddle || FlxG.mouse.justPressedRight) && !uiHovered && !overPanels && !blocked)
+		if ((FlxG.mouse.justPressedMiddle || FlxG.mouse.justPressedRight) && !overUI && !blocked)
 			isCameraDragging = true;
 
 		if (activeHandle != -1 && FlxG.mouse.pressed && dragStartProp != null)
 		{
-			final p = getPropById(selectedId);
-			final sp = propSprites.get(selectedId);
-			if (p != null && sp != null)
+			final ctrlNow = FlxG.keys.pressed.CONTROL;
+			final shiftNow = FlxG.keys.pressed.SHIFT;
+			if (mx != lastHandleMX || my != lastHandleMY || ctrlNow != lastHandleCtrl || shiftNow != lastHandleShift)
 			{
-				final o = dragStartProp;
-				final rad = Math.PI / 180;
-				final dx = mx - gizmoCenter.x;
-				final dy = my - gizmoCenter.y;
-				if (activeHandle == 8)
+				lastHandleMX = mx;
+				lastHandleMY = my;
+				lastHandleCtrl = ctrlNow;
+				lastHandleShift = shiftNow;
+				final p = getPropById(selectedId);
+				final sp = propSprites.get(selectedId);
+				if (p != null && sp != null)
 				{
-					var deg = o.angle + (Math.atan2(dy, dx) - dragStartAngle) / rad;
-					if (FlxG.keys.pressed.SHIFT) deg = Math.round(deg / 15) * 15;
-					p.angle = FlxMath.roundDecimal(((deg + 180) % 360 + 360) % 360 - 180, 1);
-				}
-				else
-				{
-					final c = Math.cos(o.angle * rad);
-					final s = Math.sin(o.angle * rad);
-					final lx = (dx * c + dy * s) / safeZoom;
-					final ly = (-dx * s + dy * c) / safeZoom;
-					final dsx = dragStartMouse.x - gizmoCenter.x;
-					final dsy = dragStartMouse.y - gizmoCenter.y;
-					final slx = (dsx * c + dsy * s) / safeZoom;
-					final sly = (-dsx * s + dsy * c) / safeZoom;
-					final isEdge = activeHandle == 1 || activeHandle == 3 || activeHandle == 5 || activeHandle == 7;
-					if (isEdge && FlxG.keys.pressed.CONTROL)
+					final o = dragStartProp;
+					final prevX = p.x;
+					final prevY = p.y;
+					final rad = Math.PI / 180;
+					final dx = mx - gizmoCenter.x;
+					final dy = my - gizmoCenter.y;
+					if (activeHandle == 8)
 					{
-						if (activeHandle == 1 || activeHandle == 5)
-						{
-							final den = Math.abs(sly) < 8 ? (sly < 0 ? -8 : 8) : sly;
-							p.skewX = FlxMath.roundDecimal(FlxMath.bound(Math.atan(Math.tan((o.skewX ?? 0) * rad) + (lx - slx) / den) / rad, -75, 75), 1);
-						}
-						else
-						{
-							final den = Math.abs(slx) < 8 ? (slx < 0 ? -8 : 8) : slx;
-							p.skewY = FlxMath.roundDecimal(FlxMath.bound(Math.atan(Math.tan((o.skewY ?? 0) * rad) + (ly - sly) / den) / rad, -75, 75), 1);
-						}
+						var deg = o.angle + (Math.atan2(dy, dx) - dragStartAngle) / rad;
+						if (shiftNow) deg = Math.round(deg / 15) * 15;
+						p.angle = FlxMath.roundDecimal(((deg + 180) % 360 + 360) % 360 - 180, 1);
 					}
 					else
 					{
-						var fx = (activeHandle == 1 || activeHandle == 5 || Math.abs(slx) < 6) ? 1.0 : lx / slx;
-						var fy = (activeHandle == 3 || activeHandle == 7 || Math.abs(sly) < 6) ? 1.0 : ly / sly;
-						if (!isEdge && FlxG.keys.pressed.SHIFT)
+						final c = Math.cos(o.angle * rad);
+						final s = Math.sin(o.angle * rad);
+						final lx = (dx * c + dy * s) / safeZoom;
+						final ly = (-dx * s + dy * c) / safeZoom;
+						final dsx = dragStartMouse.x - gizmoCenter.x;
+						final dsy = dragStartMouse.y - gizmoCenter.y;
+						final slx = (dsx * c + dsy * s) / safeZoom;
+						final sly = (-dsx * s + dsy * c) / safeZoom;
+						final isEdge = activeHandle == 1 || activeHandle == 3 || activeHandle == 5 || activeHandle == 7;
+						if (isEdge && ctrlNow)
 						{
-							final u = (Math.abs(fx) + Math.abs(fy)) * 0.5;
-							fx = fy = u;
+							if (activeHandle == 1 || activeHandle == 5)
+							{
+								final den = Math.abs(sly) < 8 ? (sly < 0 ? -8 : 8) : sly;
+								p.skewX = FlxMath.roundDecimal(FlxMath.bound(Math.atan(Math.tan((o.skewX ?? 0) * rad) + (lx - slx) / den) / rad, -75, 75), 1);
+							}
+							else
+							{
+								final den = Math.abs(slx) < 8 ? (slx < 0 ? -8 : 8) : slx;
+								p.skewY = FlxMath.roundDecimal(FlxMath.bound(Math.atan(Math.tan((o.skewY ?? 0) * rad) + (ly - sly) / den) / rad, -75, 75), 1);
+							}
 						}
-						p.scaleX = FlxMath.roundDecimal(FlxMath.bound(o.scaleX * fx, 0.05, 20), 3);
-						p.scaleY = FlxMath.roundDecimal(FlxMath.bound(o.scaleY * fy, 0.05, 20), 3);
+						else
+						{
+							var fx = (activeHandle == 1 || activeHandle == 5 || Math.abs(slx) < 6) ? 1.0 : lx / slx;
+							var fy = (activeHandle == 3 || activeHandle == 7 || Math.abs(sly) < 6) ? 1.0 : ly / sly;
+							if (!isEdge && shiftNow)
+							{
+								final u = (Math.abs(fx) + Math.abs(fy)) * 0.5;
+								fx = fy = u;
+							}
+							p.scaleX = FlxMath.roundDecimal(FlxMath.bound(o.scaleX * fx, 0.05, 20), 3);
+							p.scaleY = FlxMath.roundDecimal(FlxMath.bound(o.scaleY * fy, 0.05, 20), 3);
+						}
 					}
+					applySpriteVisual(sp, p, propLoaded.get(p.id) == true);
+					p.x = Math.round(dragCenterWorld.x - sp.origin.x + sp.offset.x);
+					p.y = Math.round(dragCenterWorld.y - sp.origin.y + sp.offset.y);
+					sp.setPosition(p.x, p.y);
+					if (p.x != prevX || p.y != prevY) refreshCardTitle('prop', p.id);
 				}
-				applySpriteVisual(sp, p, propLoaded.get(p.id) == true);
-				p.x = Math.round(dragCenterWorld.x - sp.origin.x + sp.offset.x);
-				p.y = Math.round(dragCenterWorld.y - sp.origin.y + sp.offset.y);
-				sp.setPosition(p.x, p.y);
-				refreshCardTitle('prop', p.id);
 			}
 		}
 		else if (draggingCam && FlxG.mouse.pressed)
 		{
 			final cam = getCharCamArray(selectedId);
-			cam[0] = Math.round(cam[0] + FlxG.mouse.deltaViewX / safeZoom);
-			cam[1] = Math.round(cam[1] + FlxG.mouse.deltaViewY / safeZoom);
+			cam[0] = Math.round(dragStartCam[0] + (mx - dragStartScreen.x) / safeZoom);
+			cam[1] = Math.round(dragStartCam[1] + (my - dragStartScreen.y) / safeZoom);
 		}
 		else if (draggingObject && FlxG.mouse.pressed)
 		{
-			final dx = _mouseWorld.x - dragStartMouse.x;
-			final dy = _mouseWorld.y - dragStartMouse.y;
+			final sp = getSelectedSprite();
+			final sfX = sp != null ? sp.scrollFactor.x : 1.0;
+			final sfY = sp != null ? sp.scrollFactor.y : 1.0;
+			final dx = (mx - dragStartScreen.x) / safeZoom + (FlxG.camera.scroll.x - dragStartScroll.x) * sfX;
+			final dy = (my - dragStartScreen.y) / safeZoom + (FlxG.camera.scroll.y - dragStartScroll.y) * sfY;
 			if (selectedKind == 'prop')
 			{
 				final p = getPropById(selectedId);
 				if (p != null && dragStartProp != null)
 				{
-					p.x = Math.round(dragStartProp.x + dx);
-					p.y = Math.round(dragStartProp.y + dy);
-					final sp = propSprites.get(p.id);
-					if (sp != null) sp.setPosition(p.x, p.y);
-					refreshCardTitle('prop', p.id);
+					final nx = Math.round(dragStartProp.x + dx);
+					final ny = Math.round(dragStartProp.y + dy);
+					if (nx != p.x || ny != p.y)
+					{
+						p.x = nx;
+						p.y = ny;
+						if (sp != null) sp.setPosition(nx, ny);
+						refreshCardTitle('prop', p.id);
+					}
 				}
 			}
 			else
 			{
 				final pos = getCharPosArray(selectedId);
-				pos[0] = Math.round(dragStartObjX + dx);
-				pos[1] = Math.round(dragStartObjY + dy);
-				positionCharacters();
-				refreshCardTitle('char', selectedId);
+				final nx = Math.round(dragStartObjX + dx);
+				final ny = Math.round(dragStartObjY + dy);
+				if (nx != pos[0] || ny != pos[1])
+				{
+					pos[0] = nx;
+					pos[1] = ny;
+					positionSingleChar(selectedId);
+					refreshCardTitle('char', selectedId);
+				}
 			}
 		}
 
 		final panHeld = FlxG.mouse.pressed || FlxG.mouse.pressedMiddle || FlxG.mouse.pressedRight;
-		if (isCameraDragging && panHeld && FlxG.mouse.justMoved)
+		if (isCameraDragging && panHeld && (mx != _lastMouseScreen.x || my != _lastMouseScreen.y))
 		{
-			targetScroll.x -= FlxG.mouse.deltaViewX / safeZoom;
-			targetScroll.y -= FlxG.mouse.deltaViewY / safeZoom;
+			targetScroll.x -= (mx - _lastMouseScreen.x) / safeZoom;
+			targetScroll.y -= (my - _lastMouseScreen.y) / safeZoom;
 		}
-		if (FlxG.mouse.wheel != 0 && !uiHovered && !overPanels && !blocked)
+		if (FlxG.mouse.wheel != 0 && !overUI && !blocked)
 		{
 			final w = FlxMath.bound(FlxG.mouse.wheel, -3, 3);
 			if (FlxG.keys.pressed.SHIFT) targetScroll.x -= (110 / safeZoom) * w;
@@ -1814,7 +2442,7 @@ class StageEditor extends UIState
 				if (p != null && dragStartProp != null)
 				{
 					pushUndo(CPropTransform(p.id, dragStartProp, cloneProp(p)));
-					if (expandedId == p.id) rebuildList();
+					if (expandedId == p.id) pendingListRefresh = true;
 				}
 				activeHandle = -1;
 				dragStartProp = null;
@@ -1825,7 +2453,7 @@ class StageEditor extends UIState
 				if (cam[0] != dragStartCam[0] || cam[1] != dragStartCam[1])
 				{
 					pushUndo(CCharCam(selectedId, dragStartCam.copy(), cam.copy()));
-					if (expandedId == selectedId) rebuildList();
+					if (expandedId == selectedId) pendingListRefresh = true;
 				}
 				draggingCam = false;
 			}
@@ -1837,7 +2465,7 @@ class StageEditor extends UIState
 					if (p != null && dragStartProp != null && (p.x != dragStartProp.x || p.y != dragStartProp.y))
 					{
 						pushUndo(CPropTransform(p.id, dragStartProp, cloneProp(p)));
-						if (expandedId == p.id) rebuildList();
+						if (expandedId == p.id) pendingListRefresh = true;
 					}
 					dragStartProp = null;
 				}
@@ -1847,14 +2475,21 @@ class StageEditor extends UIState
 					if (pos[0] != dragStartObjX || pos[1] != dragStartObjY)
 					{
 						pushUndo(CCharPos(selectedId, [dragStartObjX, dragStartObjY], pos.copy()));
-						if (expandedId == selectedId) rebuildList();
+						if (expandedId == selectedId) pendingListRefresh = true;
 					}
 				}
 				draggingObject = false;
+				draggingCenterHandle = false;
+			}
+			if (pendingListRefresh)
+			{
+				pendingListRefresh = false;
+				rebuildList();
 			}
 			if (!panHeld) isCameraDragging = false;
 		}
 		if ((FlxG.mouse.justReleasedMiddle || FlxG.mouse.justReleasedRight) && !panHeld) isCameraDragging = false;
+		_lastMouseScreen.set(mx, my);
 	}
 
 	function stepZoom(delta:Float, atCursor:Bool = false)
@@ -1863,7 +2498,7 @@ class StageEditor extends UIState
 		targetZoom = FlxMath.bound(Math.pow(2, zoomLevel), MIN_ZOOM, MAX_ZOOM);
 		if (atCursor)
 		{
-			zoomAnchor.set(FlxG.mouse.viewX, FlxG.mouse.viewY);
+			getMouseScreen(zoomAnchor);
 			useZoomAnchor = true;
 		}
 		else useZoomAnchor = false;
@@ -1979,26 +2614,55 @@ class StageEditor extends UIState
 		if (nextZoom == targetZoom) useZoomAnchor = false;
 
 		final sLerp = FlxMath.getElapsedLerp(isCameraDragging ? 0.72 : 0.45, elapsed);
-		FlxG.camera.scroll.set(
-			FlxMath.lerp(FlxG.camera.scroll.x, targetScroll.x, sLerp),
-			FlxMath.lerp(FlxG.camera.scroll.y, targetScroll.y, sLerp)
-		);
+		var nextSX = FlxMath.lerp(FlxG.camera.scroll.x, targetScroll.x, sLerp);
+		var nextSY = FlxMath.lerp(FlxG.camera.scroll.y, targetScroll.y, sLerp);
+		if (Math.abs(targetScroll.x - nextSX) < 0.01) nextSX = targetScroll.x;
+		if (Math.abs(targetScroll.y - nextSY) < 0.01) nextSY = targetScroll.y;
+		FlxG.camera.scroll.set(nextSX, nextSY);
 		FlxG.camera.zoom = nextZoom;
 	}
 
 	function updateHeaderStatus()
 	{
-		final modTag = activeModDir.length > 0 ? '[$activeModDir] ' : '';
+		final dirty = hasUnsavedChanges();
 		final pct = Std.int(Math.round(FlxG.camera.zoom * 100));
-		final txt = '${hasUnsavedChanges() ? "* " : ""}$modTag"$stageId" (${props.length})  |  $pct%';
-		if (txt != lastHeader) headerStatus.text = lastHeader = txt;
+		final count = props.length;
+		if (dirty == lastHeaderDirty && pct == lastHeaderPct && count == lastHeaderCount && activeModDir == lastHeaderMod && stageId == lastHeaderStage)
+			return;
+		lastHeaderDirty = dirty;
+		lastHeaderPct = pct;
+		lastHeaderCount = count;
+		lastHeaderMod = activeModDir;
+		lastHeaderStage = stageId;
+		final modTag = activeModDir.length > 0 ? '[$activeModDir] ' : '';
+		headerStatus.text = '${dirty ? "* " : ""}$modTag"$stageId" ($count)  |  $pct%';
 	}
 
 	function updateDragBarStatus()
 	{
+		final modeInt:Int = cast dragMode;
+		final mx = Math.round(_mouseWorld.x);
+		final my = Math.round(_mouseWorld.y);
+		final hIdx = activeHandle != -1 ? activeHandle : (draggingCenterHandle ? HANDLE_MOVE : hoveredHandle);
+		final isEdge = hIdx == 1 || hIdx == 3 || hIdx == 5 || hIdx == 7;
+		final ctrl = isEdge && FlxG.keys.pressed.CONTROL;
+		if (modeInt == lastDragMode && mx == lastDragMX && my == lastDragMY && hIdx == lastDragHIdx && ctrl == lastDragCtrl)
+			return;
+		lastDragMode = modeInt;
+		lastDragMX = mx;
+		lastDragMY = my;
+		lastDragHIdx = hIdx;
+		lastDragCtrl = ctrl;
 		final name = switch (dragMode) { case MOVE: 'MOVE'; case CAM: 'CAM'; case NONE: 'NONE'; };
-		final txt = '$name [M]  |  ${Math.round(_mouseWorld.x)}, ${Math.round(_mouseWorld.y)}';
-		if (txt != lastDragTxt) dragModeLabel.text = lastDragTxt = txt;
+		final hTag = switch (hIdx)
+		{
+			case 0, 2, 4, 6: '  |  [SCALE]';
+			case 1, 3, 5, 7: ctrl ? '  |  [SKEW]' : '  |  [STRETCH]';
+			case 8: '  |  [ROTATE]';
+			case 9: '  |  [CENTER]';
+			default: '';
+		};
+		dragModeLabel.text = '$name [M]  |  $mx, $my$hTag';
 	}
 
 	inline function hasUnsavedChanges():Bool
@@ -2306,75 +2970,110 @@ class StageEditor extends UIState
 			});
 		}
 
+		final hasMakeGraphic = body.indexOf('.makeGraphic') != -1;
+		final hasByPrefix = body.indexOf('ByPrefix') != -1;
+
 		for (v in order)
 		{
 			final p = map.get(v);
-			final mImg = new EReg(v + '\\.(?:loadGraphic\\(\\s*Paths\\.image|frames\\s*=\\s*Paths\\.getSparrowAtlas|loadAtlas)\\(\\s*[\'"]([^\'"]+)[\'"]', '');
-			if (mImg.match(body)) p.image = mImg.matched(1);
+			final dotPrefix = '$v.';
 
-			final mSolid = new EReg(v + '(?:\\s*=\\s*[^;\\n]*)?\\.makeGraphic\\(\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^)\\s]+)', '');
-			if (mSolid.match(body))
+			if (body.indexOf(dotPrefix + 'loadGraphic') != -1 || body.indexOf(dotPrefix + 'frames') != -1 || body.indexOf(dotPrefix + 'loadAtlas') != -1)
 			{
-				final w = parseNum(mSolid.matched(1));
-				final h = parseNum(mSolid.matched(2));
-				final col = FlxColor.fromString(mSolid.matched(3).trim());
-				p.isSolid = true;
-				if (w != null) p.solidW = Std.int(w);
-				if (h != null) p.solidH = Std.int(h);
-				if (col != null) p.solidColor = col;
+				final mImg = new EReg(v + '\\.(?:loadGraphic\\(\\s*Paths\\.image|frames\\s*=\\s*Paths\\.getSparrowAtlas|loadAtlas)\\(\\s*[\'"]([^\'"]+)[\'"]', '');
+				if (mImg.match(body)) p.image = mImg.matched(1);
 			}
 
-			final mAnim = new EReg(v + '\\.(?:animation\\.)?add(?:Anim)?ByPrefix\\(\\s*[\'"][^\'"]+[\'"]\\s*,\\s*[\'"]([^\'"]+)[\'"]\\s*(?:,\\s*([0-9]+))?\\s*(?:,\\s*(true|false))?', '');
-			if (mAnim.match(body))
+			if (hasMakeGraphic && body.indexOf(v) != -1)
 			{
-				p.animPrefix = mAnim.matched(1);
-				final fps = mAnim.matched(2) != null ? Std.parseInt(mAnim.matched(2)) : null;
-				if (fps != null) p.animFps = fps;
-				if (mAnim.matched(3) != null) p.animLoop = mAnim.matched(3) == 'true';
+				final mSolid = new EReg(v + '(?:\\s*=\\s*[^;\\n]*)?\\.makeGraphic\\(\\s*([^,]+)\\s*,\\s*([^,]+)\\s*,\\s*([^)\\s]+)', '');
+				if (mSolid.match(body))
+				{
+					final w = parseNum(mSolid.matched(1));
+					final h = parseNum(mSolid.matched(2));
+					final col = FlxColor.fromString(mSolid.matched(3).trim());
+					p.isSolid = true;
+					if (w != null) p.solidW = Std.int(w);
+					if (h != null) p.solidH = Std.int(h);
+					if (col != null) p.solidColor = col;
+				}
 			}
 
-			final mPos = new EReg(v + '\\.setPosition\\(\\s*([^,]+)\\s*,\\s*([^)]+)\\)', '');
-			if (mPos.match(body)) { final nx = parseNum(mPos.matched(1)); final ny = parseNum(mPos.matched(2)); if (nx != null) p.x = nx; if (ny != null) p.y = ny; }
-			final mScale = new EReg(v + '\\.scale\\.set\\(\\s*([^,]+)\\s*,\\s*([^)]+)\\)', '');
-			if (mScale.match(body)) { final sx = parseNum(mScale.matched(1)); final sy = parseNum(mScale.matched(2)); if (sx != null) p.scaleX = sx; if (sy != null) p.scaleY = sy; }
-			final mSkew = new EReg(v + '\\.skew\\.set\\(\\s*([^,]+)\\s*,\\s*([^)]+)\\)', '');
-			if (mSkew.match(body)) { final kx = parseNum(mSkew.matched(1)); final ky = parseNum(mSkew.matched(2)); if (kx != null) p.skewX = kx; if (ky != null) p.skewY = ky; }
-			final mScroll = new EReg(v + '\\.scrollFactor\\.set\\(\\s*([^,]+)\\s*,\\s*([^)]+)\\)', '');
-			if (mScroll.match(body)) { final sx = parseNum(mScroll.matched(1)); final sy = parseNum(mScroll.matched(2)); if (sx != null) p.scrollX = sx; if (sy != null) p.scrollY = sy; }
-
-			inline function axisVal(prop:String, setter:Float->Void)
+			if (hasByPrefix && body.indexOf(dotPrefix) != -1)
 			{
-				final r = new EReg('(?:^|[;\\n])[ \\t]*' + v + '\\.' + prop + '[ \\t]*=[ \\t]*([^;\\n]+)', '');
-				if (r.match(body)) { final val = parseNum(r.matched(1)); if (val != null) setter(val); }
+				final mAnim = new EReg(v + '\\.(?:animation\\.)?add(?:Anim)?ByPrefix\\(\\s*[\'"][^\'"]+[\'"]\\s*,\\s*[\'"]([^\'"]+)[\'"]\\s*(?:,\\s*([0-9]+))?\\s*(?:,\\s*(true|false))?', '');
+				if (mAnim.match(body))
+				{
+					p.animPrefix = mAnim.matched(1);
+					final fps = mAnim.matched(2) != null ? Std.parseInt(mAnim.matched(2)) : null;
+					if (fps != null) p.animFps = fps;
+					if (mAnim.matched(3) != null) p.animLoop = mAnim.matched(3) == 'true';
+				}
 			}
-			axisVal('x', (v2) -> p.x = v2);
-			axisVal('y', (v2) -> p.y = v2);
-			axisVal('scale\\.x', (v2) -> p.scaleX = v2);
-			axisVal('scale\\.y', (v2) -> p.scaleY = v2);
-			axisVal('scrollFactor\\.x', (v2) -> p.scrollX = v2);
-			axisVal('scrollFactor\\.y', (v2) -> p.scrollY = v2);
-			axisVal('angle', (v2) -> p.angle = v2);
-			axisVal('alpha', (v2) -> p.alpha = v2);
-			axisVal('zIndex', (v2) -> p.zIndex = Math.round(v2));
+
+			if (body.indexOf(dotPrefix + 'setPosition') != -1)
+			{
+				final mPos = new EReg(v + '\\.setPosition\\(\\s*([^,]+)\\s*,\\s*([^)]+)\\)', '');
+				if (mPos.match(body)) { final nx = parseNum(mPos.matched(1)); final ny = parseNum(mPos.matched(2)); if (nx != null) p.x = nx; if (ny != null) p.y = ny; }
+			}
+			if (body.indexOf(dotPrefix + 'scale.set') != -1)
+			{
+				final mScale = new EReg(v + '\\.scale\\.set\\(\\s*([^,]+)\\s*,\\s*([^)]+)\\)', '');
+				if (mScale.match(body)) { final sx = parseNum(mScale.matched(1)); final sy = parseNum(mScale.matched(2)); if (sx != null) p.scaleX = sx; if (sy != null) p.scaleY = sy; }
+			}
+			if (body.indexOf(dotPrefix + 'skew.set') != -1)
+			{
+				final mSkew = new EReg(v + '\\.skew\\.set\\(\\s*([^,]+)\\s*,\\s*([^)]+)\\)', '');
+				if (mSkew.match(body)) { final kx = parseNum(mSkew.matched(1)); final ky = parseNum(mSkew.matched(2)); if (kx != null) p.skewX = kx; if (ky != null) p.skewY = ky; }
+			}
+			if (body.indexOf(dotPrefix + 'scrollFactor.set') != -1)
+			{
+				final mScroll = new EReg(v + '\\.scrollFactor\\.set\\(\\s*([^,]+)\\s*,\\s*([^)]+)\\)', '');
+				if (mScroll.match(body)) { final sx = parseNum(mScroll.matched(1)); final sy = parseNum(mScroll.matched(2)); if (sx != null) p.scrollX = sx; if (sy != null) p.scrollY = sy; }
+			}
+
+			inline function axisVal(rawProp:String, pat:String, setter:Float->Void)
+			{
+				if (body.indexOf(dotPrefix + rawProp) != -1)
+				{
+					final r = new EReg('(?:^|[;\\n])[ \\t]*' + v + '\\.' + pat + '[ \\t]*=[ \\t]*([^;\\n]+)', '');
+					if (r.match(body)) { final val = parseNum(r.matched(1)); if (val != null) setter(val); }
+				}
+			}
+			axisVal('x', 'x', (v2) -> p.x = v2);
+			axisVal('y', 'y', (v2) -> p.y = v2);
+			axisVal('scale.x', 'scale\\.x', (v2) -> p.scaleX = v2);
+			axisVal('scale.y', 'scale\\.y', (v2) -> p.scaleY = v2);
+			axisVal('scrollFactor.x', 'scrollFactor\\.x', (v2) -> p.scrollX = v2);
+			axisVal('scrollFactor.y', 'scrollFactor\\.y', (v2) -> p.scrollY = v2);
+			axisVal('angle', 'angle', (v2) -> p.angle = v2);
+			axisVal('alpha', 'alpha', (v2) -> p.alpha = v2);
+			axisVal('zIndex', 'zIndex', (v2) -> p.zIndex = Math.round(v2));
 
 			inline function boolVal(prop:String, setter:Bool->Void)
 			{
-				final r = new EReg('(?:^|[;\\n])[ \\t]*' + v + '\\.' + prop + '[ \\t]*=[ \\t]*(true|false)', '');
-				if (r.match(body)) setter(r.matched(1) == 'true');
+				if (body.indexOf(dotPrefix + prop) != -1)
+				{
+					final r = new EReg('(?:^|[;\\n])[ \\t]*' + v + '\\.' + prop + '[ \\t]*=[ \\t]*(true|false)', '');
+					if (r.match(body)) setter(r.matched(1) == 'true');
+				}
 			}
 			boolVal('flipX', (b) -> p.flipX = b);
 			boolVal('flipY', (b) -> p.flipY = b);
 			boolVal('antialiasing', (b) -> p.antialiasing = b);
 			boolVal('visible', (b) -> p.visible = b);
 
-			final mGS = new EReg(v + '\\.setGraphicSize\\(\\s*(?:Std\\.int\\(\\s*)?([^,\\n)]+)', '');
-			if (mGS.match(body))
+			if (body.indexOf(dotPrefix + 'setGraphicSize') != -1)
 			{
-				final expr = mGS.matched(1).trim();
-				final mulA = new EReg('([0-9]*\\.?[0-9]+)\\s*\\*\\s*' + v + '\\.width', '');
-				final mulB = new EReg(v + '\\.width\\s*\\*\\s*([0-9]*\\.?[0-9]+)', '');
-				if (mulA.match(expr)) { final f = parseNum(mulA.matched(1)); if (f != null) p.graphicSizeFactor = f; }
-				else if (mulB.match(expr)) { final f = parseNum(mulB.matched(1)); if (f != null) p.graphicSizeFactor = f; }
+				final mGS = new EReg(v + '\\.setGraphicSize\\(\\s*(?:Std\\.int\\(\\s*)?([^,\\n)]+)', '');
+				if (mGS.match(body))
+				{
+					final expr = mGS.matched(1).trim();
+					final mulA = new EReg('([0-9]*\\.?[0-9]+)\\s*\\*\\s*' + v + '\\.width', '');
+					final mulB = new EReg(v + '\\.width\\s*\\*\\s*([0-9]*\\.?[0-9]+)', '');
+					if (mulA.match(expr)) { final f = parseNum(mulA.matched(1)); if (f != null) p.graphicSizeFactor = f; }
+					else if (mulB.match(expr)) { final f = parseNum(mulB.matched(1)); if (f != null) p.graphicSizeFactor = f; }
+				}
 			}
 
 			if (p.image.trim().length > 0 || p.isSolid)
@@ -2668,6 +3367,8 @@ class StageEditor extends UIState
 	override function destroy()
 	{
 		clearProps();
+		alphaMasks.clear();
+		cardMap.clear();
 		for (c in [bfChar, gfChar, dadChar]) if (c != null) { worldLayer.remove(c, true); c.destroy(); }
 		for (pt in gizmoPts) pt.put();
 		gizmoCenter.put();
@@ -2675,6 +3376,11 @@ class StageEditor extends UIState
 		targetScroll.put();
 		zoomAnchor.put();
 		dragStartMouse.put();
+		dragStartScreen.put();
+		dragStartScroll.put();
+		_mouseScreen.put();
+		_lastMouseScreen.put();
+		_pickLocal.put();
 		_mouseWorld.put();
 		_camPt.put();
 		super.destroy();
